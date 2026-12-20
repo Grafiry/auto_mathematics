@@ -1,0 +1,8 @@
+upper phase ratios in 1e-9 units at d=1/2 and 3/10 953480081 983001438
+exterior area in 1e-12 units 31294552242
+transform L1 upper in 1e-12 units 748583167148
+areas [Fraction(1, 15), Fraction(1, 400), Fraction(1, 450)] optimal indicators [Fraction(229010565, 255833887), Fraction(273672000, 255833887), Fraction(248832000, 255833887)]
+marked integral lower 87767548397/100000000000000
+limsup bound in 1e-12 units 772480823519
+exact upper comparison 874946851347/1132645400000 positive difference 249863/1415806750000
+PASS

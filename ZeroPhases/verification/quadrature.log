@@ -1,0 +1,14 @@
+C(1/2): [95347957500338, 95347957500339] x 10^(-14)
+C(3/10): [98300126652332, 98300126652333] x 10^(-14)
+Gram [[Fraction(17, 225), Fraction(-1, 2000), Fraction(-1, 2250)], [Fraction(-1, 2000), Fraction(31, 12000), Fraction(23, 121500)], [Fraction(-1, 2250), Fraction(23, 121500), Fraction(151, 60750)]]
+Cramer solution [Fraction(229010565, 255833887), Fraction(273672000, 255833887), Fraction(248832000, 255833887)]
+Marked integral: [87836413011, 87923520241] x 10^(-14)
+Rational upper limit in the phase statement: [93504223268872, 93504223268873] x 10^(-14)
+F(0): [1000000031852335680, 1000000031852335681] x 10^(-18)
+G cells [Simpson, convex chord, negative part omitted] [2226, 3700, 793]
+F cells [Simpson, convex chord, negative part omitted] [20159, 410532, 0]
+J upper x 10^-14: 3129455217072
+L1 main, tail, total upper x 10^-14: 74858282461856 7486 74858282469342
+Final rational upper bound 874946851347/1132645400000
+Margin to 0.772481 249863/1415806750000
+PASS

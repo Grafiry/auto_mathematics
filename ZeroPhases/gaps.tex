@@ -1,0 +1,1297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{\rm d\!}}
+\newcommand{\ov}{\overline}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\title{Arithmetic cancellation on zeta zeros\\and gaps between consecutive primes}
+\author{Grant C, Astra and Opus}
+\date{20 December 2026}
+\hypersetup{pdfauthor={Grant C, Astra and Opus},pdftitle={Arithmetic cancellation on zeta zeros and gaps between consecutive primes}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the generalized Riemann hypothesis for Dirichlet $L$-functions,
+we bound the modulus of the average of $X^{i\gamma}$ over zeta zeros
+of height comparable with $T$. A multiplier built from the phase of
+the functional equation and rational frequencies gives a uniform
+saving for $T^2\le X\le T^{2+\tau}$ at every fixed $0\le\tau<1/2$.
+Marking a prime divisor yields a bound of $0.935043+o(1)$ for
+$X\ge T^2$ with $X=T^{2+o(1)}$. In the prime-gap application we
+combine this estimate with a separate unconditional upper bound
+on primes in intervals of square-root length. We obtain
+$\limsup (p_{n+1}-p_n)/(\sqrt{p_n}\log p_n)<0.772481$.
+\end{abstract}
+
+\section{Results}
+
+Write $\rho=1/2+i\gamma$ for the nontrivial zeros of the Riemann zeta
+function counted with multiplicities. Put $e(u)=\exp(2\pi i u)$.
+The estimates on the zeros and their prime-gap application use
+the Dirichlet generalized Riemann hypothesis, including RH for
+zeta. An external verification record for this input is given in
+\cite{GRH}. The separate upper sieve used in the gap application
+is unconditional. It is needed only for Corollary~\ref{gap}.
+Throughout, $\log$ denotes the natural logarithm.
+
+For $0<d\le1/2$ put $a=2d/3$ and
+\begin{equation}\label{profile}
+ r(t)=\min(a-t,d-2t),\qquad m(t)=-r'(t),\qquad
+ C(d)=\left(1+\int_0^{d/2}
+ \frac{m(t)t}{(1-t)(1+r(t))^2}\,\dd t\right)^{-1}.
+\end{equation}
+The value of $m$ at $d/3$ is immaterial.
+
+\begin{theorem}\label{th}
+Assume Dirichlet GRH. Let $0\le\tau<1/2$ be fixed. For each fixed nonnegative
+$w\in C_c^\infty(0,\infty)$ with positive integral, uniformly
+for real $T^2\le X\le T^{2+\tau}$,
+\[
+ \left|\frac{\sum_{\gamma>0} w(\gamma/(2\pi T))X^{i\gamma}}
+                   {\sum_{\gamma>0} w(\gamma/(2\pi T))}\right|
+ \le C(1/2-\tau)+o(1)\qquad(T\to\infty).
+\]
+The assertion also holds with $w=\mathbf 1_{[1,2]}$. In particular
+$C(3/10)<0.983002$ and $C(1/2)<0.953481$.
+\end{theorem}
+\begin{theorem}\label{strong}
+Assume Dirichlet GRH. Along any sequence $T\to\infty$ with $X\ge T^2$ and
+$X=T^{2+o(1)}$, the normalized modulus in
+Theorem~\ref{th} is at most $0.935043+o(1)$ for the same weights,
+including the sharp interval.
+\end{theorem}
+
+\begin{corollary}\label{gap}
+Assume Dirichlet GRH. Let $p_n$ be the $n$th prime. Then
+\[
+  \limsup_{n\to\infty}\frac{p_{n+1}-p_n}{\sqrt{p_n}\log p_n}
+         <0.772481.
+\]
+\end{corollary}
+
+The argument starts with an oscillating factor modeled on the
+functional equation, as in the Landau--Gonek setting of
+Durkan, Hughes and Pearce-Crump \cite{DHP}. Multiplying this factor
+by $(a/b)^{it}$ makes the average on the zeros depend on primes with
+the additive phase $e(-mb/a)$. For coprime $a,b$ these have a
+predictable main term from primes in residue classes. Multiplication
+by $X^{-it}$ moves the stationary point to the opposite side of the
+explicit formula. A two-dimensional set of rational frequencies makes
+the first average large while the shifted first and second moments
+are small. For the second moment a spacing bound on differences of
+square roots gives the required cancellation. We then solve the
+integral equation for the weights on that set. To enlarge the set,
+we decompose the prime coefficient in the first shifted moment,
+use a second spacing estimate for reciprocals, and allow the
+weights to depend on a prime divisor of the numerator.
+
+The prime-gap application uses the method of Carneiro, Milinovich
+and Soundararajan \cite{CMS}. The exterior prime count comes from
+the companion paper \cite[Theorem~1]{sieve}. The arithmetic square in the recent
+work of Meng Tong \cite{Tong} is related to the use of two shifted
+moments here. Our multiplier includes the oscillation of the gamma
+factor, and its two stationary-phase sums are treated separately.
+We use only the idea of introducing an arithmetic square from
+that preprint. The bounds here are asymptotic
+and do not give a finite starting height.
+
+\section{A smooth formula for each rational frequency}
+
+Put $L=\log T$, $W=\int w(v)\,\dd v$, and
+\[
+ E(t)=\exp\big(i(t\log(t/(2\pi))-t-\pi/4)\big)\quad(t>0).
+\]
+We work directly with this phase. In the rest of the proof $w$ is
+smooth. Write $X=T^{2+\sigma}$, $0\le\sigma\le\tau$, and fix
+$0<\eta<(1/2-\tau)/3$. For positive coprime integers $a,b$ put
+\[
+    x=\log a/L,\qquad y=\log b/L,\qquad r=a/b .
+\]
+In the next three sections $r$ will denote this ratio. The function
+in \eqref{profile} will reappear in the optimization. Use
+\begin{equation}\label{region}
+ R=\{(x,y):x-y\ge\sigma+\eta,\quad x+y\le1/2-2\eta,
+           \quad 0\le y,\quad x\le(1+\sigma)/3-\eta\}.
+\end{equation}
+All estimates are uniform in $\sigma$. Implied constants can depend
+on $w,\eta,\tau$. We may use bounded real coefficients on this region
+of the form $f(x,y)=P(x)-Q(y)$ with uniformly bounded, piecewise
+continuous first derivatives and continuous $P,Q$. They may depend
+on $\sigma$ and $\eta$. Extend the separated functions by their
+endpoint values beyond their intervals whenever needed in
+intermediate sums. The number of pieces will be bounded
+independently of these parameters.
+
+\begin{lemma}\label{osc}
+For $C=1$ or $C=X$ write
+\[
+ Z_C(r)=\sum_{\gamma>0} w(\gamma/(2\pi T)) E(\gamma)(r/C)^{i\gamma}.
+\]
+Uniformly for \eqref{region}, one has
+\begin{align}
+ Z_1(r)&=-r^{-1/2}\sum_{m\ge1}\Lambda(m)e(-m/r)w(m/(Tr))
+                  +O(\sqrt r\log T),\label{small}\\
+ Z_X(r)&=-\sqrt{X/r}\sum_{m\ge1}\frac{\Lambda(m)}{m}
+                      e(-X/(rm))w(X/(Trm))
+                  +O\big(\sqrt{X/r}\,T^{-1}\log T\big).
+                  \label{large}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In the angular Fourier convention
+$\widehat h(\xi)=\int h(t)e^{-it\xi}\,\dd t$, the Guinand--Weil
+formula \cite[Lemma 6]{CMS} reads
+\begin{align*}
+ \sum_\gamma h(\gamma)&=h(i/2)+h(-i/2)
+ +\frac1{2\pi}\int h(t)
+   \left(\Re\frac{\Gamma'}{\Gamma}(1/4+it/2)-\log\pi\right)\dd t\\
+ &\quad-\frac1{2\pi}\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}
+              \big(\widehat h(\log m)+\widehat h(-\log m)\big).
+\end{align*}
+It is used for entire test functions with smooth compactly supported
+Fourier transforms, which decay faster than any power on each fixed
+horizontal strip. Complex values follow by linearity.
+
+We explain the frequency cutoff since the unmodified weight on the
+real line need not be analytic. Start with
+$h(t)=w(t/(2\pi T))E(t)(r/C)^{it}$ on $t>0$ and zero elsewhere.
+Put $u=e^\xi C/(Tr)$ and $\xi_0=\log(Tr/C)$. Its transform equals
+\[
+  2\pi T e^{-i\pi/4}\int_0^\infty w(v)
+    \exp\big(2\pi iT(v\log(v/u)-v)\big)\,\dd v.
+\]
+Choose a fixed smooth compactly supported cutoff $\psi(\xi-\xi_0)$,
+equal to one on a neighborhood of $\log(\operatorname{supp}w)$.
+Replace $h$ in the formula by the inverse transform of
+$\psi(\xi-\xi_0)\widehat h(\xi)$. For any fixed nonnegative integers
+$j,N$, repeated integration by parts where the cutoff differs from one
+bounds the $j$th derivative of the omitted transform by
+$O_{j,N}(T^{-N}(1+|\xi-\xi_0|)^{-N})$. Indeed the derivative of the
+phase divided by $2\pi T$ is $\log v-(\xi-\xi_0)$, bounded away
+from zero there, and differentiating in $\xi$ costs at most $O(T)$
+per derivative. The resulting real-line error is
+$O_N(T^{-N}(1+t^2)^{-1})$. Thus the zero sum and the integral may
+use the original $h$ to arbitrary power accuracy, by the
+Riemann--von Mangoldt estimate and Stirling's formula.
+The pole evaluations of the modified function are also $O_N(T^{-N})$.
+In fact inserting the original integral for $\widehat h$ at these
+evaluations pairs $h(t)$ with a rapidly decreasing function of $t$,
+times a factor of modulus $e^{\pm\xi_0/2}$, at most polynomial in $T$.
+The original gamma integral is $O_N(T^{-N})$ by integration by
+parts since $|\xi_0+\log v|\gg L$ on the support. The needed
+derivative estimates follow by differentiating Stirling's expansion
+away from the negative real axis.
+
+On the retained compact range of $u$, one-dimensional stationary
+phase gives, uniformly,
+\[
+ \psi(\xi-\xi_0)\widehat h(\xi)
+       =2\pi\sqrt{Tu}\,e(-Tu)w(u)+O_w(T^{-1/2}).
+\]
+For clarity, the change of variable
+$z=\operatorname{sgn}(v-u)\sqrt{2(v\log(v/u)-v+u)}$ is smooth with
+$\dd v/\dd z=\sqrt u$ at zero. The transformed amplitudes $A_u(z)$
+are smooth, compactly supported with uniform derivative bounds,
+using zero extension where necessary. Fourier inversion and the
+Gaussian integral give
+\[
+ \int A_u(z)e^{\pi iTz^2}\,\dd z
+ =\frac{e^{\pi i/4}}{\sqrt T}
+       \int \widehat A_u(2\pi s)e^{-\pi i s^2/T}\,\dd s
+ =\frac{e^{\pi i/4}}{\sqrt T}\big(A_u(0)+O_w(T^{-1})\big).
+\]
+One can first insert a Gaussian damping factor and then take its
+parameter to zero. The last error follows by integrating
+$s^2|\widehat A_u(2\pi s)|$.
+
+For $C=1$ only $\xi=\log m$ can be retained, with $m\asymp Tr$.
+For $C=X$ only $\xi=-\log m$ can be retained, with
+$m\asymp X/(Tr)$. Substitute $u=m/(Tr)$ or $X/(Trm)$ respectively.
+Summing the errors with $\Lambda(m)\le\log m$ proves the lemma.
+\end{proof}
+
+\section{Mean and shifted mean}
+
+For the pairs in \eqref{region} take
+\[
+ c(a,b)=\frac{\mu(a)\sqrt a}{\varphi(a)\sqrt b},\qquad
+ H(t)=-\frac{E(t)}L\sum_{a,b}c(a,b) f(x,y)(a/b)^{it}.
+\]
+The pair sum always includes the coprimality condition and the
+restriction to $R$. Denote the
+average over positive zeros with weights $w(\gamma/(2\pi T))$
+by $\mathbb E_T$. Its denominator is $TLW+O(T)$ by the classical
+zero-count formula.
+
+We need the following two-variable harmonic density. For bounded
+Riemann integrable $f$ on a fixed compact rectangle in the first
+quadrant, extended by zero outside it,
+\begin{equation}\label{density}
+ \frac1{L^2}\sum_{(a,b)=1}c(a,b)^2
+               f(\log a/L,\log b/L)\longrightarrow \iint f(x,y)\,\dd x\,\dd y .
+\end{equation}
+Indeed, the Dirichlet series with the additional factor $a^{-s}b^{-t}$
+has Euler factor
+\[
+    (1-p^{-1-t})^{-1}+p^{1-s}/(p-1)^2 .
+\]
+Removing $\zeta(1+s)\zeta(1+t)$ leaves an absolutely convergent
+Dirichlet series at $(0,0)$ with each local factor equal to one.
+The nonconstant coefficients after removal have total absolute
+value $O(1/p^2)$ at each prime. Convolve with the two harmonic sums,
+use dominated convergence for rectangular indicators, and approximate
+by rectangular step functions using positivity. These limits hold
+uniformly over the regions and weights used here. On a fixed fine grid
+of rectangles the total area of the cells touching the finitely many
+moving edges is uniformly small. The oscillation on the remaining
+cells is uniformly small by bounded derivatives. First pass to the
+limit with fixed grid, and then let the mesh tend to zero.
+
+\begin{lemma}\label{means}
+Uniformly for the indicated range of $X$,
+\[
+       \mathbb E_T H(\gamma)=\iint_R f(x,y)\,\dd x\,\dd y+o(1),\qquad
+       \mathbb E_T\!\left[H(\gamma)X^{-i\gamma}\right]=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+The Dirichlet generalized Riemann hypothesis gives, for $P=Tr$,
+\begin{equation}\label{ram}
+ \sum_m\Lambda(m)e(-bm/a) w(m/P)
+   =\frac{\mu(a)}{\varphi(a)}PW+
+       O_w(\sqrt{aP}\log^2(2aP)).
+\end{equation}
+Here are the details of the input. For a primitive character
+$\chi$ of conductor $q\mid a$, smooth Mellin inversion of $-L'/L$ against
+$P^s\int w(t)t^{s-1}\,\dd t$ gives the pole term $PW$ for the principal character and
+zero for other characters, with error $O_w(\sqrt P\log(2q))$.
+Indeed the nontrivial zeros cost at most
+$C_w\sqrt P\sum_\rho(1+|\Im\rho|)^{-2}$.
+The completed logarithmic derivative at 2, taking real parts in
+the Hadamard product, bounds this sum by $O(\log(2q))$.
+To see the constant cancellation, for the entire completed function
+(including $s(s-1)$ in the zeta case) the functional equation makes
+its logarithmic derivative purely imaginary on the critical line
+away from zeros. There each $1/(s-\rho)$ is purely imaginary on
+the hypothesis. Hence the real part of the exponential constant
+plus the convergent sum of $\Re(1/\rho)$ is zero. At 2 the remaining
+terms are the conductor term, a bounded digamma term, the absolutely
+convergent logarithmic derivative, and possible pole factors.
+The trivial zeros in the inversion contribute $O_w(1)$ by the
+support away from zero. Equivalently one may integrate the paired
+Hadamard and digamma series on $\Re s=2$ against the rapidly
+decreasing Mellin transform. The support of $w(m/P)$ lies above
+one for large $P$, so integrating a constant gives zero and
+integrating $1/(s-z)$ gives the Mellin transform at $z$.
+The paired terms are absolutely integrable in sum by the zero
+bound just obtained and rapid decay. Omitting powers of primes
+dividing $a$ costs $O_w(\log(2a)\log(2P))$.
+Finally expand the additive exponential on the reduced residues
+in the orthonormal character basis for the probability measure
+there. The principal coefficient is $\mu(a)/\varphi(a)$ by the
+Ramanujan sum. Parseval and Cauchy give total absolute coefficient
+at most $\sqrt{\varphi(a)}$, proving \eqref{ram}.
+
+In a dyadic block $a\asymp A$, $b\asymp B$ meeting the region
+we have $AB\ll T^{1/2-\eta}$ and $A/B\gg T^{\sigma+\eta}$.
+In all estimates below factors $T^{o(1)}$ absorb logarithms,
+$a/\varphi(a)$, and the number of dyadic blocks. After multiplication
+by $-c(a,b)f(x,y)$, the main term of \eqref{small} with \eqref{ram}
+is $TW c(a,b)^2 f(x,y)$. The errors per block are bounded by
+$T^{o(1)}(A+A\sqrt{BT})=o(T)$ with a power saving.
+Summing and applying \eqref{density} proves the first assertion.
+
+In \eqref{large} put $M=XB/(TA)$. The errors per block after
+multiplication by $c(a,b)f(x,y)$ total at most
+$T^{o(1)}B\sqrt X/T=o(T)$. It remains to estimate
+\[
+ \sqrt X \sum_{m\asymp M}\frac{\Lambda(m)}m
+   \sum_{a,b}\frac{\mu(a)}{\varphi(a)} f(x,y)
+             w\left(\frac{X b}{T a m}\right)e\left(-\frac{X b}{a m}\right)
+\]
+over the block intersected with $R$.
+Cauchy in $m$ bounds its square by $T^{o(1)}X/(A^2M)$ times
+\[
+ \sum_{m\asymp M}\left|\sum_{a,b}\frac{A\mu(a)}{\varphi(a)}f(x,y)
+        w\left(\frac{X b}{T a m}\right)e\left(-\frac{X b}{a m}\right)
+                    \right|^2 .
+\]
+The diagonal costs $T^{o(1)}MAB$. For two different reduced
+fractions put $\theta=|b/a-b'/a'|A/B$. Then $\theta\ll1$ and
+the scaled fractions are spaced by at least $1/(4AB)$. For this
+pair the second derivative of the phase as a function of $m$
+has absolute value $\asymp T\theta/M^2$. The elementary second
+derivative estimate and partial summation give
+\[
+  O_w\left(\sqrt{T\theta}+M/\sqrt{T\theta}\right)
+\]
+for the corresponding sum apart from the coefficients. For
+completeness, if $|f''|\asymp\lambda$ on an interval of length
+$O(M)$, the assertion $O(M\sqrt\lambda+1/\sqrt\lambda)$ is
+trivial for $\lambda\ge1/4$. Otherwise split where the monotone
+$f'$ lies within $\sqrt\lambda$ of an integer. There are
+$O(1+M\lambda)$ such intervals, each of length $O(1/\sqrt\lambda)$.
+On each intervening piece the first derivative bound follows by
+telescoping $e(f(n+1))-e(f(n))$ divided by
+$e(f(n+1)-f(n))-1$. The increments are monotone modulo one on
+that piece and separated from integers by $\sqrt\lambda$, so the
+reciprocal has size and total variation $O(1/\sqrt\lambda)$.
+The smooth weights have bounded variation independently of the block.
+
+By spacing, summing $\theta^{-1/2}$ from one fraction to all the
+others costs $O(AB)$, by ordering distances on each side.
+Consequently the square of the block contribution is at most
+\[
+ T^{1+o(1)}\big(M+AB\sqrt T+ABM/\sqrt T\big) .
+\]
+Here $X/(A^2M)=T/(AB)$ and
+$M\ll T^{1-\eta}$. Each term in parentheses is
+$O(T^{1-\eta})$. This proves the shifted assertion.
+\end{proof}
+
+\section{The norm at the zeros}
+
+Let $a_f(y)$ and $b_f(x)$ be the integrals of $f$ over the
+horizontal and vertical sections of $R$, respectively.
+We claim that
+\begin{equation}\label{norm}
+      \mathbb E_T|H(\gamma)|^2
+  =\iint_R f^2+\int_0^\infty a_f(y)^2\,\dd y
+        -\int_0^\infty b_f(x)^2\,\dd x+o(1).
+\end{equation}
+Here the common factor $E$ has absolute value one. For two
+reduced pairs write $q=(a/b)/(c/e_1)=ae_1/(bc)$. The numerator and
+denominator before reduction are at most $T^{1-2\eta}$, since
+each of the four entries is at most $T^{1/2-\eta}$.
+Apply the smooth formula from the proof of Lemma~\ref{osc} to
+$w(t/(2\pi T))q^{it}$. Use a cutoff in frequency centered at $\log q$
+with radius $T^{-1+\eta}$, equal to one on the middle half.
+The omitted transform and its first two derivatives have $L^1$
+norms $O_N(T^{-N})$ for every $N$ by rapid decay after rescaling.
+For the pole evaluations use the same argument as in that lemma.
+Here the cutoff width times $t$ is $\gg T^\eta$, which still gives
+arbitrary power decay after integration by parts.
+For $q\ne1$, $|\log q|\gg T^{-1+2\eta}$, so the gamma integral
+is negligible by integration by parts.
+Any nonzero distance between $\log q$ and $\pm\log m$, $m\ge2$,
+is also $\gg T^{-1+2\eta}$ by comparing the two integers in the
+ratio when their quotient is near one. We obtain exactly the
+following main terms up to arbitrary power accuracy for $q\ne1$.
+\[
+ \sum_{\gamma>0}w(\gamma/(2\pi T))q^{i\gamma}
+ =\begin{cases}
+ -TW\Lambda(m)/\sqrt m+O_N(T^{-N}),
+       &q=m\text{ or }q=1/m,\quad m\in\mathbb Z,\ m\ge2,\\
+ O_N(T^{-N}),&\text{otherwise}.
+ \end{cases}
+\]
+For $q=1$ equality of the reduced pairs gives the diagonal in
+\eqref{norm} by \eqref{density}.
+
+We detail the remaining counting, first omitting the bounded
+factors $f$ for the two pairs from each product. Starting at $a/b$, multiply by
+a prime $p$. There are two cases for the pair of nonzero coefficients.
+If $p\nmid ab$, the other pair is $(ap,b)$. The product of the
+two coefficients times $-\log p/\sqrt p$ is
+$+c(a,b)^2\log p/(p-1)$. If $p$ cancels a denominator factor,
+orient the pair instead as $(a,b),(a,bp)$ with $p\nmid a$.
+The corresponding product is $-c(a,b)^2\log p/p$.
+Each such contribution is counted twice in the squared norm.
+
+The higher prime powers contribute $O(L^2)$ to the sum of
+coefficient products with their $\Lambda(m)/\sqrt m$ factors,
+before multiplication by $TW/L^2$. In fact, multiplying $a/b$ by
+$p^k$, $k\ge2$, can preserve a squarefree numerator only if
+$p^{k-1}\mid b$. If $p^k\mid b$, the product has absolute value
+$c(a,b)^2\log p$. Otherwise it is $c(a,b)^2\log p/(p-1)$ or zero.
+The mass of terms with $p^j\mid b$ is at most $O(L^2/p^j)$ by
+removing $p^j$ and enlarging the rectangle. Thus the estimate
+follows by $\sum_{p,k\ge2}(\log p)/p^k<\infty$, with $p$ prime
+and $k\ge2$. In the two prime cases we may omit the exclusions of
+primes dividing the original variables with the same error. Indeed
+$p\mid a$ has mass $O(L^2/p)$ by the factor $p/(p-1)^2$, and
+$p\mid b$ has mass $O(L^2/p)$. We may also use $\log p/p$
+in place of $\log p/(p-1)$.
+
+By the elementary Mertens estimate
+$\sum_{p\le z}(\log p)/p=\log z+O(1)$ for $z\ge1$, the prime
+shifts can be integrated in the corresponding coordinate. One proof
+uses $\log(\lfloor z\rfloor!)=\sum_{m\le z}\Lambda(m)\lfloor z/m\rfloor$,
+the Chebyshev estimate $\sum_{m\le z}\Lambda(m)=O(z)$ and convergence
+of the higher-power tail. For example at a fixed $(x,y)\in R$,
+uniformly in that point,
+\[
+ \sum_{p:(x+\log p/L,y)\in R} \frac{\log p}{p}
+                       f(x+\log p/L,y)
+ = L\int_{u\ge x:(u,y)\in R}f(u,y)\,\dd u+O(1)
+\]
+by partial summation. In this integral the condition below the
+integral sign means that $u\ge x$ and $(u,y)\in R$. The other
+coordinate gives the corresponding vertical formula.
+Apply \eqref{density} after multiplying by the original $f(x,y)$.
+Twice the integral over the ordered pairs on a section equals the
+square of the integral on that section, which proves \eqref{norm}.
+
+\section{The shifted square and the spacing estimate}
+
+We now prove
+\begin{equation}\label{second}
+                  \mathbb E_T H(\gamma)^2 X^{-i\gamma}=o(1).
+\end{equation}
+On expanding the square, let $a_i,b_i$, $i=1,2$, denote the two
+pairs. Put $R_*=a_1a_2/(b_1b_2)$. We have
+$T^2 R_*/X\ge T^{\sigma+2\eta}$. The calculation of Lemma~\ref{osc}
+with $E^2$ now has stationary coordinate
+$z=(Xm/(T^2R_*))^{1/2}$. Only positive prime frequencies occur.
+It gives
+\begin{align*}
+ &\sum_{\gamma>0}w(\gamma/(2\pi T))E(\gamma)^2(R_*/X)^{i\gamma}\\
+ &\qquad=-\sum_{m\ge1}\frac{\Lambda(m)}{\sqrt m}
+       \sqrt{Tz/2}\,w(z)e(-2Tz-1/8)
+       +O\big(T^{-1/2}\sqrt{T^2R_*/X}\log T\big).
+\end{align*}
+The earlier phase is doubled in the $v$ integral. Thus the
+stationary-phase factor is divided by $\sqrt2$ and the residual
+constant angle is $-\pi/4$. Choose the compact cutoff equal to one
+near $2\log(\operatorname{supp}w)$ in the variable
+$\xi-\log(T^2 R_*/X)$. The same integration by parts applies since
+the absolute value of the center is $\gg_\eta L$.
+
+On a dyadic block $a_i\asymp A_i$, $b_i\asymp B_i$, write
+\[
+ U=A_1 A_2,\quad V=B_1 B_2,\quad
+ M=T^2 U/(XV),\quad K=MV=T^{-\sigma}U .
+\]
+Then $m\asymp M$ on the support, and
+\begin{equation}\label{ranges}
+ U\ll T^{2(1+\sigma)/3-2\eta},\qquad
+ K\ll T^{(2-\sigma)/3-2\eta},\qquad K\sqrt U\ll T^{1-3\eta}.
+\end{equation}
+The total error in this block, including the pair coefficients and
+ignoring the saving from $L^{-2}$, is
+$O(T^{o(1)}\sqrt{UK/T})=o(T)$ with a power saving.
+
+\subsection{Separation of coefficients}
+Impose $(a_i,b_i)=1$ by the identity
+$\sum_{q_i\mid a_i,\ q_i\mid b_i}\mu(q_i)$.
+The condition $b_i\le a_i T^{-\sigma-\eta}$ has a separated
+representation with total absolute coefficient $O(\log T)$.
+To see this, merge the two ordered lists of $b_i$ and
+$a_i T^{-\sigma-\eta}$, placing $b_i$ first in a tie. The
+difference of the second rank and the first rank must be positive.
+For combined list length $D$, expand the indicator of
+$1,\ldots,D$ on the cyclic group of order $2D+1$. Each character
+of a rank difference separates. Its normalized Fourier coefficient
+has magnitude $O(1/(1+|k|))$ for $|k|\le D$ by the geometric series.
+The restriction $b_i\le T^{1/2-2\eta}/a_i$ is handled by a second
+such expansion. All other restrictions and the factor $f$ are
+bounded sums of separated terms.
+
+Fix $q_1,q_2$ and set $g=q_1q_2$. Replace $a_i,b_i$ by $q_i a'_i,q_i b'_i$
+and put $n=a'_1a'_2$, $k=m b'_1b'_2$. Write $U'=U/g$, $K'=K/g$.
+Then $n\asymp U'$, $k\asymp K'$. For every nonempty block
+$U',K'\gg1$ and $z=(Xk/(T^2 n))^{1/2}$. We can restrict $m$
+before separation to a fixed interval $m\asymp M$ containing its
+possible support on the whole block. The factor $\sqrt{z/2}w(z)$
+is a fixed smooth function of $(k/K')/(n/U')$. Mellin inversion
+on the imaginary axis separates it with integrable coefficient
+of bounded $L^1$ norm.
+
+Thus apart from factors of total absolute weight $T^{o(1)}$, the
+sum on the block has prefactor $\sqrt{T/(UK)}$ times
+\begin{equation}\label{bilchirp}
+      \mathcal S=\sum_{n\asymp U'}\alpha_n
+        \sum_{k\asymp K'}\beta_k e(-2\sqrt{Xk/n}),
+\end{equation}
+where $|\alpha_n|,|\beta_k|\le T^{o(1)}$. Indeed, $c(a_i,b_i)$
+is $1/\sqrt{A_i B_i}$ times separated factors of size at most
+$T^{o(1)}$, and $\Lambda(m)/\sqrt m$ costs $T^{o(1)}/\sqrt M$.
+The numbers of decompositions of $n$ and $k$ are bounded by
+the two- and three-divisor functions, both $T^{o(1)}$ on this
+range. These bounds follow on prime powers by absorbing a fixed
+small power of each sufficiently large prime and using a fixed
+constant at each remaining prime.
+
+\subsection{An averaged estimate for the square-root phases}
+
+We give the details of the improvement over a separate second
+derivative bound for each pair. Divide the $k$ range into a
+bounded number of dyadic ranges $D<k\le2D$, taking $D$ an integer
+comparable with $K'$ and extending the coefficients by zero.
+A singleton at $1$ may be treated trivially in the spacing estimate.
+Cauchy in $n$ on one such range and extension of the resulting
+nonnegative sum of squares to a full interval give
+\[
+ |\mathcal S_D|^2\le T^{o(1)}U'
+        \sum_{k,k'}|A(v_k-v_{k'})|,\quad
+ A(v)=\sum_{n\asymp U'} e(-2T v\sqrt{U'/n}),\quad
+ v_k=\sqrt{k/K'} .
+\]
+Here $X K'/U'=T^2$. Divide the bounded difference range into cells
+$J_j$ of length $1/T$ and let $R_j$ count ordered pairs with
+$v_k-v_{k'}\in J_j$. Then
+\[
+ \sum_j R_j^2\ll T^{o(1)}\left(K'^2+\frac{K'^4}T\right).
+\]
+Indeed two such differences in one cell give a four-term sum of
+square roots bounded in modulus by $\sqrt{K'}/T$.
+Use Robert and Sargos \cite[Theorem 2]{RS} with power $1/2$,
+integer parameter $D\ge2$, and tolerance
+$\sqrt{K'/D}/T$. Their bound is $O_\epsilon(D^{2+\epsilon}+
+D^{4+\epsilon}\sqrt{K'/D}/T)$. Bounded $D$ is immediate.
+
+On any fixed bounded interval containing all these cells,
+\[
+ \int\left(|A(v)|^2+T^{-2}|A'(v)|^2\right)\dd v
+         \ll T^{o(1)}U' .
+\]
+In fact the frequencies are separated by $\gg T/U'$ by the
+mean value theorem. Both exponential sums have bounded coefficients
+after division of the derivative by $T$. Integration term by term
+and summation over the index difference give
+$O(U'+(U')^2\log(2+U')/T)$, and $U'\ll T$ by \eqref{ranges}.
+On each cell of length $1/T$, integration from a point where
+$|A|^2$ is at most its average, followed by Cauchy, bounds the
+squared maximum by $2T\int_{J_j}(|A|^2+T^{-2}|A'|^2)$.
+Consequently
+\[
+ \sum_j \sup_{v\in J_j}|A(v)|^2\ll T^{1+o(1)}U'.
+\]
+Cauchy over the cells and summation over the bounded number
+of ranges give
+\[
+ |\mathcal S|^2\ll
+ T^{o(1)}(U')^{3/2}\big(K'\sqrt T+(K')^2\big).
+\]
+After multiplication by $\sqrt{T/(UK)}$ and division by $T$
+this yields
+\begin{equation}\label{saving}
+ T^{o(1)}\left(
+      \frac{U^{1/4}}{T^{1/4}g^{5/4}}+
+      \frac{U^{1/4}\sqrt K}{T^{1/2}g^{7/4}}\right).
+\end{equation}
+By \eqref{ranges} both terms have power savings, and
+$\sum_{q_1,q_2\ge1}(q_1q_2)^{-5/4}<\infty$. This proves
+\eqref{second}.
+
+\section{Solving for the weights}
+
+Translating the horizontal coordinate by $\sigma+\eta$ gives
+$u=x-\sigma-\eta$. The region is precisely
+\[
+    0\le y\le u,\qquad u+y\le d_*,\qquad u\le a_*,
+ \quad d_*=1/2-\sigma-3\eta,\quad a_*=2d_*/3 .
+\]
+In this section
+write $d=d_*$, $a=a_*$, and use $r,m$ from \eqref{profile}.
+
+A vertical section at $u$ has length $\ell(u)=\min(u,d-u)$.
+For $0\le t\le d/2$ a horizontal section at height $t$ has length
+$r(t)$, and $m(t)$ is the number of branches with $\ell(u)=t$,
+except at the corners. For real functions on the region let
+\[
+ (Kf)(u,y)= f(u,y)+\int_y^{\min(a,d-y)} f(z,y)\,\dd z
+                      -\int_0^{\ell(u)}f(u,z)\,\dd z .
+\]
+This is a bounded symmetric operator in area measure.
+The leading term in \eqref{norm} is $\langle f,Kf\rangle$.
+It is at least $(1-d/2)\|f\|_2^2$ by Cauchy on each vertical
+section.
+
+Put $C=C(d)$ and define on $[0,d/2]$
+\[
+ D(t)=\frac{C}{(1-t)(1+r(t))},\quad
+ P(t)=1+\int_0^t\frac{D(v)}{1-v}\,\dd v,\qquad
+ Q(t)=\int_t^{d/2}\frac{m(v)D(v)}{1+r(v)}\,\dd v.
+\]
+Then $P-Q=D$. Indeed the derivatives agree on both pieces, and
+at zero the assertion is
+\[
+ 1=C\left(\frac1{1+a}+\int_0^{d/2}
+             \frac{m(t)\,\dd t}{(1-t)(1+r(t))^2}\right),
+\]
+which follows from \eqref{profile} and
+$\int_0^{d/2} m(t)(1+r(t))^{-2}\dd t=1-1/(1+a)$.
+The weight $f(u,y)=P(\ell(u))-Q(y)$ has the required separated
+form with uniformly bounded piecewise derivatives. Its section
+integrals are
+\begin{align*}
+ \int_0^{\ell(u)} f(u,z)\,\dd z&=P(\ell(u))-1,\\
+ \int_y^{\min(a,d-y)} f(z,y)\,\dd z&=Q(y).
+\end{align*}
+For the first, differentiate $tP(t)-\int_0^t Q(v)\,\dd v$
+and use $(1-t)P'=P-Q$. For the second write the left side as
+$\int_y^{d/2}m(v)P(v)\,\dd v-r(y)Q(y)$ and use
+$(1+r)Q'=-m(P-Q)$ and $Q(d/2)=0$.
+Thus $Kf=1$ and
+\[
+ \langle f,Kf\rangle=\iint f
+  =\int_0^{d/2}Q(t)\,\dd t
+  =C\int_0^{d/2}\frac{m(t)t\,\dd t}{(1-t)(1+r(t))^2}=1-C.
+\]
+This is the exact minimizer of
+$1-2\langle f,1\rangle+\langle f,Kf\rangle$,
+as one also sees by completing the quadratic form.
+
+By Lemma~\ref{means} and \eqref{second}, inserting
+$(1-H(\gamma))^2$ in the average of $X^{-i\gamma}$ changes it
+by $o(1)$. Taking absolute values gives
+\[
+ |\mathbb E_T X^{-i\gamma}|
+     \le \mathbb E_T |1-H(\gamma)|^2+o(1)
+     =C(d)+o(1).
+\]
+The function $C(d)$ decreases continuously. Indeed in
+\eqref{profile} substitute $t=dv$ and write
+$r(dv)=d\min(2/3-v,1-2v)$. Both $d/(1+r(dv))$ and
+$1/(1-dv)$ are nondecreasing. Since $d\ge1/2-\tau-3\eta$,
+taking a uniform limsup followed by $\eta\downarrow0$ proves
+Theorem~\ref{th} for smooth weights. For the sharp interval take
+smooth minorants between zero and one supported in $[1,2]$, with
+integrals tending to one. The omitted mass divided by $T\log T$
+tends to one minus the integral by the zero-count formula.
+
+\section{A larger set of rational frequencies}\label{larger}
+
+We turn to Theorem~\ref{strong}, so $\sigma=\log X/L-2=o(1)$
+is nonnegative. Write $c(a,b)$ for the signed coefficient in
+Section 3. Here we may use weights $f_{a,b}$ that depend on prime
+divisors of the numerator. For brevity write
+\[
+ H_f(t)=-\frac{E(t)}L\sum_{(a,b)=1}c(a,b) f_{a,b}(a/b)^{it},
+ \qquad
+ S(f)=\frac1{L^2}\sum_{(a,b)=1}c(a,b)^2 f_{a,b}.
+\]
+All supports below are in the variables $x=\log a/L$, $y=\log b/L$.
+Use the following three open regions.
+\begin{align*}
+ R_0&=\{0<x<1/3,\quad 0<y<1/5\},\\
+ R_1&=\{1/5<y<1/4,\quad y<x<1/2-y\},\\
+ R_2&=\{1/5<y<2/9,\quad 5y-1<x<1-4y\}.
+\end{align*}
+Our fourth region $R_3$ consists of
+\[
+ 1/5<y<2/9,\qquad
+             \big(1-4y<x<y\quad\text{or}\quad 1/2-y<x<1/3\big).
+\]
+On $R_3$ mark a prime divisor $p$ of $a$ with
+$5y-1<\log p/L<1-4y$. The other regions have no such condition.
+
+We describe precisely the order in which the limits are taken.
+First use finite unions of disjoint rectangles with closure in each
+indicated region, each side parallel to an axis and endpoints fixed
+independently of $T$. Intervals may be half-open. On each rectangle
+of $R_0,R_1,R_2$ the weight is constant. On each rectangle of $R_3$
+fix $0<l<h$ with
+\begin{equation}\label{mark}
+       5y-1<l<h<1-4y<x
+\end{equation}
+on the closure. There take the weight to be a fixed nonnegative
+multiple of
+\[
+     N_{l,h}(a)=\#\{p\mid a:\ p\text{ prime},\ T^l<p\le T^h\}.
+\]
+These weights are bounded for a fixed choice of rectangles, since
+$N_{l,h}(a)\le x/l$. We take the upper limit in $T$ before refining
+the rectangles or the marking intervals. Thus all strict exponent
+inequalities below have positive margins on the closures in use.
+
+\subsection{The moment conditions}
+
+We will prove
+\begin{align}
+ \mathbb E_T H_f(\gamma)&=S(f)+o(1),\nonumber\\
+ \mathbb E_T\big[X^{-i\gamma}H_f(\gamma)\big]
+   &=o(1),\qquad
+ \mathbb E_T\big[X^{-i\gamma}H_f(\gamma)^2\big]=o(1).
+ \label{extended}
+\end{align}
+Lemma~\ref{osc} applies throughout. Indeed now $Tr\ge T^{3/4}$
+and $X/(Tr)\ge T^{2/3}$, so both Fourier centers still have
+absolute value of order $L$. The unshifted estimate in
+Lemma~\ref{means} only needed $A\sqrt{BT}$ to have a power saving
+over $T$. This follows from $2x+y\le 11/12<1$.
+The estimates there allow arbitrary bounded coefficients and give
+the first formula directly.
+
+For the shifted square, the coefficient $f_{a,b}$ on a fixed
+rectangle separates as a function of $a$ times a function of $b$.
+For pairs of blocks put $U=A_1A_2$, $V=B_1B_2$,
+$K=T^{-\sigma}U$, $M=K/V$ as in Section 5. Now $U\ll T^{2/3-\epsilon}$
+and $V\ll T^{1/2-\epsilon}$ for some fixed $\epsilon>0$.
+If $M$ exceeds a sufficiently large constant depending only on
+the fixed support of $w$ and the dyadic endpoint factors, the
+calculation there goes through. Indeed
+$\log(T^2R_*/X)$ then puts the cutoff wholly on the positive side
+and the phase derivative in the gamma integral is bounded away
+from zero. Repeated integration by parts still gives arbitrary
+power decay. The bounds $U\ll T^{2/3-\epsilon}$, $K\le U$
+give the strict savings in \eqref{saving}.
+
+For bounded $M$ we give the estimate on the other side of the
+transition as well. Write $M_*=T^2 R_*/X\asymp M$.
+The absolute contribution of the zero sum for an individual pair,
+before multiplying by the pair coefficients, is
+\[
+       O_w\big(\sqrt T (1+M^{-1/2})\log T\big).
+\]
+To see this use the same Fourier truncation around $\log M_*$,
+on either side of zero. At all retained prime frequencies the
+stationary estimate is $O(\sqrt T)$. The positive frequencies have
+$m\asymp M$ and the negative ones $m\asymp1/M$. The gamma integral
+is $O_w(\sqrt T\log T)$ by the same nondegenerate stationary-phase
+bound on the support, including the case of a stationary point in
+that support. In detail, for $|\log M_*|$ bounded the digamma
+amplitude and a fixed number of its derivatives in the scaled
+coordinate $v$ are $O_w(\log T)$ by Stirling's formula, and for
+large $|\log M_*|$ use integration by parts. The pole bounds are
+unchanged. The total including the coefficients is thus at most
+\[
+ T^{1/2+o(1)}\sqrt{UV}(1+M^{-1/2})
+      \ll T^{1/2+o(1)} V=o(T)
+\]
+because $U=T^\sigma MV$ and $\sigma=o(1)$.
+This proves the last formula in \eqref{extended}.
+
+It remains to treat the shifted first moment. On $R_1$ the original
+second derivative bound applies since $x>y$ and $x+y<1/2$.
+On $R_0,R_2,R_3$ we use the next argument.
+
+\subsection{A product decomposition for the shifted first moment}
+
+As in Section 3 fix a dyadic block $a\asymp A$, $b\asymp B$.
+Write $M=XB/(TA)$ so $m\asymp M$ on the support.
+The error in \eqref{large} still totals
+$O(T^{o(1)}B\sqrt X/T)=o(T)$. The leading sum, ignoring its
+constant sign, is
+\begin{equation}\label{leader}
+ \sqrt X\sum_{a,b,m}\frac{\mu(a)\Lambda(m) f_{a,b}}{\varphi(a)m}
+     w\left(\frac{Xb}{Tam}\right)e\left(-\frac{Xb}{am}\right),
+\end{equation}
+on the rectangle and the dyadic block, with $(a,b)=1$. From now
+on write a size $T^{u+o(1)}$ as having exponent $u$. The exponents
+of $A,B$ can be taken as $x,y$ with an $O(1/L)$ change. We give
+the savings with strict margins, so this convention does not
+affect the estimates.
+
+We include the short Heath-Brown decomposition used here. For
+$Z=T^{1/5}$ put $M_Z(s)=\sum_{n\le Z}\mu(n)n^{-s}$. The coefficients
+of $-\zeta'/\zeta$ below $T^{7/5}$ agree with those of
+\[
+ -\zeta'(s)\sum_{j=1}^{7}(-1)^{j-1}\binom7j
+                      \zeta(s)^{j-1}M_Z(s)^j .
+\]
+Indeed the difference is $(-\zeta'/\zeta)(1-\zeta M_Z)^7$,
+and $1-\zeta M_Z$ vanishes on integers at most $Z$. This covers
+$m\ll M\le T^{5/4+o(1)}$. Divide each factor variable into dyadic
+intervals. Each variable longer than $T^{1/5}$ from this
+decomposition carries weight one or a logarithm, with no
+arithmetic restriction.
+
+For the marked weight expand $a=p a'$ over the indicated primes. Use dyadic intervals also for $p,a'$, with $p\nmid a'$, imposing $(p,b)=(a',b)=1$. The two numerator
+weights separate using $\mu(pa')=-\mu(a')$ and
+$\varphi(pa')=(p-1)\varphi(a')$ under this restriction.
+The condition on $pa'$ is a product interval, separable with
+total coefficient $O(\log^2 T)$ by the rank expansion of Section 5.
+One can separate all coprimality conditions here without changing
+any sizes. Indeed
+\begin{equation}\label{coprime}
+ \mathbf 1_{(j,k)=1}=
+ \int_0^1\left(\sum_{d\mid j}\mu(d)e(dv)\right)
+          \left(\sum_{d'\mid k}e(-d'v)\right)\dd v.
+\end{equation}
+The separated factors are $T^{o(1)}$ by the divisor bound.
+The condition $p\nmid a'$ is the same coprimality test.
+We use the same device on unmarked rectangles for $(a,b)=1$.
+
+The denominator variables in the exponential of \eqref{leader}
+now have product $am$ with total exponent $1+y+o(1)$. The
+numerator variable $b$ has exponent $y$. In a block meeting the
+support, after scaling the coefficients by the sizes $A$ and $M$,
+the trivial estimate for \eqref{leader} is $T^{1+y+o(1)}$.
+The number of blocks is $T^{o(1)}$. Thus a saving of more than
+$T^y$ by a fixed power in every block suffices.
+
+\paragraph{Grouping criterion.}
+Suppose some subset of the denominator variables has product
+$k\asymp K$ with exponent $\kappa$ satisfying
+\begin{equation}\label{split}
+               2y<\kappa<1-2y .
+\end{equation}
+Let $v\asymp V$ denote the remaining product, $R=VB$.
+Then $R$ has exponent $1+2y-\kappa+o(1)<1$.
+Separate the smooth weight by Mellin inversion as in Section 5.
+In each dyadic block touching the support take the entire block.
+The size condition on $m$ in the original sum follows from $w$,
+so there is no extra product cutoff in the separated sums.
+The resulting exponential sums, after removing the prefactor
+$\sqrt X/(AM)$, have the form
+\[
+      \sum_{r}\alpha_r\sum_{k\asymp K}\beta_k
+                    e(-cT r K/k),\qquad
+      r=\frac{Vb}{Bv},\qquad c=\frac{XB}{TKV}\asymp1.
+\]
+The ratios are collected by distinct value. The weights satisfy
+$|\beta_k|\le T^{o(1)}$ and
+$\sum_r|\alpha_r|^2\le R T^{o(1)}$.
+The second estimate counts $bv'=b'v$ with multiplicities bounded
+by fixed-order divisor functions. The common integer is $O(R)$,
+and each integer has only $T^{o(1)}$ representations. Distinct
+ratios are separated by $\gg1/R$.
+
+Cauchy in $r$ and the argument of Section 5.2, now applied to
+differences of $K/k$ with power $-1$ in \cite[Theorem 2]{RS},
+bound the squared sum by
+\[
+                  T^{o(1)} R^{3/2}(K\sqrt T+K^2).
+\]
+In more detail, the frequencies of the unweighted sum after Cauchy
+are $cTr$, separated by $\gg T/R$ and of size $O(T)$, so its
+squared cell maxima sum to $O(T^{1+o(1)}R)$. Differences of $K/k$
+are counted on the same $1/T$ mesh. On a dyadic piece
+$D<k\le2D$, $D\asymp K$, use tolerance $D/(TK)$ for the
+reciprocal powers in the spacing theorem. A bounded number of
+pieces suffices. Dividing by $(RK)^2$ gives a squared relative bound
+\[
+       T^{o(1)}R^{-1/2}(1+\sqrt T/K)
+          \ll T^{-2y-\epsilon}
+\]
+for some $\epsilon>0$. The two required inequalities on $\kappa$
+are exactly \eqref{split} with strict margins.
+
+\paragraph{A long single variable.}
+Alternatively suppose one unrestricted variable from the
+Heath-Brown decomposition has exponent at least $1-y-o(1)$.
+Before separating the smooth weight in \eqref{leader}, fix the
+other variables. On an interval of size $N$ for this variable,
+the second derivative has magnitude $\asymp T/N^2$ and the
+weight, after normalization, has bounded variation up to logarithms.
+The second derivative estimate gives a relative bound
+$T^{o(1)}(\sqrt T/N+1/\sqrt T)\le T^{-1/2+y+o(1)}$.
+Here the comparison is with the full dyadic length $N$,
+even if the support intersects only part of the block.
+This is sufficient since $y<1/4$ with a fixed margin.
+
+\paragraph{Why one alternative applies.}
+We use an elementary grouping observation. Let a list of
+nonnegative numbers have total $D$ and suppose
+$0<\alpha<\beta$, $3\alpha<D<2\beta$. If no subset has sum in
+$(\alpha,\beta)$, some individual entry is at least $D-\alpha$.
+Indeed merge any two entries of size at most $\alpha$ whenever
+their sum is at most $\alpha$. At termination each pair of small
+entries has sum at least $\beta$. Four small entries or two
+large ones would have total at least $2\beta$, as would a large
+one and two small ones. At most three small entries alone cannot
+reach $D$. The large entry was never merged.
+
+For $R_0$ take all denominator factors, including $a$, and apply
+this observation with $\alpha=2y$, $\beta=1-2y$, $D=1+y$.
+The strict inequalities hold for $y<1/5$. In $R_2$ set $t=x$
+and omit $a$ temporarily. In $R_3$ let $t$ be the exponent of
+the marked prime and omit just that prime. In both cases
+$5y-1<t<1-4y$. Apply the observation to the remaining factors with
+\[
+     D=1+y-t,\qquad \alpha=2y-t,\qquad \beta=1-2y .
+\]
+Here $\alpha>0$, $D<2\beta$ and $D-3\alpha=1-5y+2t>0$.
+A subset in $(\alpha,\beta)$ gives \eqref{split} with or without
+the omitted factor because $t<1-4y$. If there is no such subset,
+the long entry has exponent at least $D-\alpha=1-y$.
+It cannot be $a$ or $a'$, which have exponent at most $1/3$,
+or a truncated Möbius variable. Hence it is unrestricted.
+
+For formal uniformity one may argue by subsequences. If a fixed
+power saving failed, choose blocks approaching failure with all
+their finitely many exponents converging and the number of variables
+fixed. The limiting list gives either a strict split, persisting
+with a positive margin, or a single unrestricted variable of
+exponent at least $1-y$, with a strict saving since $y<1/4$.
+Both contradict failure. This proves \eqref{extended}.
+\subsection{The norm with a marked prime}
+
+Write $\mathcal Q(f,g)=\Re\mathbb E_T H_f(\gamma)\overline{H_g(\gamma)}$.
+For weights on the first three regions constant on each rectangle,
+\eqref{norm} applies by exactly the same proof, using the bounded
+variation of step functions on sections. The frequencies are
+separated as required since all products $ab'$ are at most
+$T^{7/12}$. On passing from finitely many rectangles to the whole
+regions, area integrals and the integrals of squared section
+lengths converge by dominated convergence. For nonnegative weights
+this yields particularly simple upper bounds for the cross terms
+with $R_3$.
+
+First take constant weights on the three regions $R_0,R_1,R_2$,
+approximated from within as above. Denote this weight by $f$.
+The area vector and limiting norm matrix in the indicator basis are
+\[
+ A=\begin{pmatrix}1/15\\1/400\\1/450\end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 17/225&-1/2000&-1/2250\\
+ -1/2000&31/12000&23/121500\\
+ -1/2250&23/121500&151/60750
+ \end{pmatrix}.
+\]
+Here are details of the integration. In $R_0$ the horizontal
+and vertical lengths are $1/3$ and $1/5$. Set $t=1/20$,
+$u=1/45$, $b=1/5$. At $y=b+s$ the other horizontal lengths are
+$2(t-s)_+$ and $(b-9s)_+$ for $s\ge0$. The two vertical profiles
+are triangular with base and height $(2t,t)$ and $(b,u)$,
+with disjoint interiors of their bases. The integral of a squared
+triangular profile of base $v$ and height $h$ is $vh^2/3$. The
+cross term of the two upper profiles is
+$\int_0^u 2(t-s)(b-9s)\,\dd s=23/121500$.
+Use for $f$ the entries of
+\[
+   z=B^{-1}A=\frac1{255833887}
+         (229010565,273672000,248832000)^{\!\top}.
+\]
+All lie in $[0,1.07]$. Thus the limiting value of
+$1-2S(f)+\mathcal Q(f,f)$ is
+\begin{equation}\label{base-cost}
+           1-z^\top A=239329376/255833887.
+\end{equation}
+
+Let $g$ be any of the fixed nonnegative marked weights on $R_3$.
+The following upper bounds are valid for each finite choice of
+rectangles:
+\begin{equation}\label{marked-cost}
+ \mathcal Q(f,g)\le\frac{1.07}{3}S(g)+o(1),\qquad
+ \mathcal Q(g,g)\le\frac43 S(g^2)+o(1).
+\end{equation}
+To verify this return to the prime-shift calculation of Section 4.
+The higher prime powers give $o(1)$ for each fixed bounded weight,
+and the shifts of the denominator have a nonpositive sign. For a
+fixed vertex $(a,b)$ of nonzero coefficient, the total numerator
+edge coefficients divided by $c(a,b)^2$ are at most
+\[
+ \sum_{p\le T^{1/3}/a}\frac{\log p}{p-1}
+   +\sum_{p\mid a}\frac{p-1}{p}\log p\le L/3+O(1).
+\]
+The second expression in the sum is obtained by reversing the edge
+from $a/p$ to $a$. The inequality uses Mertens and
+$\sum_{p\mid a}\log p\le\log a$.
+The mixed diagonal is zero by disjoint support. Multiplying the
+row bound by $1.07$ proves the mixed estimate after normalization.
+For the quadratic estimate apply $2vw\le v^2+w^2$ on each
+numerator edge and include the diagonal. This proves \eqref{marked-cost}.
+
+On one rectangle $E$ in $R_3$ with a marking interval $(l,h]$
+satisfying \eqref{mark}, put $m=\log(h/l)$, $N=N_{l,h}(a)$.
+Then
+\begin{equation}\label{primecounts}
+ S(\mathbf1_E N)=|E|m+o(1),\qquad
+ S(\mathbf1_E N^2)\le |E|(m+m^2)+o(1).
+\end{equation}
+For one marked prime remove $p$ from $a$. Its factor in $c^2$
+is $p/(p-1)^2$. The remaining rectangle is translated to the left
+by $\log p/L$, retaining its area since $x>h$. Excluding further
+occurrences of $p$ in the two coordinates costs $O(1/p)$ in
+normalized mass, uniformly in the rectangle. This follows by
+removing one factor of $p$ in either coordinate as in Section 4.
+Thus \eqref{density} applies uniformly, and the prime factors
+sum to $m+o(1)$ by partial summation of Mertens. For two distinct
+ordered prime divisors remove both. The translated rectangle may
+be cut at zero and hence has area at most $|E|$. Dropping both
+coprimality exclusions gives the upper estimate $|E|m^2+o(1)$
+for the distinct part of the square, proving \eqref{primecounts}.
+
+We retain the shifts of the denominator from the bottom rectangle.
+Let $z_0$ be the first entry of $z$ and fix the rectangles for $g$.
+In $R_0$ take a rectangle whose horizontal projection contains
+all their horizontal projections and whose vertical interval
+is $J=(\epsilon,1/5-\epsilon)$. This is possible with its closure
+in $R_0$. For a marked rectangle $E=I\times Y$ above it, write
+$g=\lambda N_{l,h}(a)$ on $E$. Start at $(a,b')$ over $I\times J$
+and shift the denominator to $pb'$ with $p\nmid a$ and
+$\log(pb')/L\in Y$. The edge has the negative sign of Section 4,
+and
+\[
+ \sum_{\substack{p\nmid a\\\log(pb')/L\in Y}}\frac{\log p}{p}
+          =L|Y|+o(L)
+\]
+uniformly. The omitted primes cost at most $T^{-\epsilon}\log a$
+because $Y$ lies above $1/5$. In the real mixed form each such
+edge occurs once with the indicated orientation. By
+\eqref{primecounts} on the lower rectangle, where the same
+condition $x>h$ holds, its whole family therefore contributes
+\[
+   -z_0\lambda |Y|\,S(\mathbf1_{I\times J}N_{l,h})+o(1)
+       = -z_0 |J|\,S(\mathbf1_E g)+o(1).
+\]
+All remaining denominator contributions are nonpositive.
+Consequently in \eqref{marked-cost} one may replace the mixed
+coefficient $1.07/3$ by $1.07/3-z_0|J|$. The limit $|J|\to1/5$
+is taken before refining the marked rectangles.
+Put $a_0=0.82236$. Already for $0<\epsilon\le10^{-6}$ one has
+$a_0<1-1.07/3+z_0(1/5-2\epsilon)$ by rational substitution.
+Take $g=\frac34a_0 N/(1+m)$ on each such rectangle.
+By \eqref{extended}, inserting $(1-H_{f+g})^2$ in the shifted
+average costs $o(1)$. After absolute values the resulting bound is
+$1-2S(f+g)+\mathcal Q(f+g,f+g)+o(1)$.
+By \eqref{marked-cost} and \eqref{primecounts}, each rectangle
+decreases the upper bound with $f$ alone by at least
+\[
+           \frac34a_0^2
+                       |E|\frac{m}{1+m}+o(1),
+\]
+in the indicated limit. The row estimate for $g$ already
+allows all interactions between its rectangles.
+
+Refine the rectangles inside $R_3$ with $l$ decreasing towards
+$5y-1$ and $h$ increasing towards $1-4y$ at each interior point,
+maintaining \eqref{mark} on each closure. For instance exclude a
+strip of width $\epsilon$ at all boundaries, use squares of side
+less than $\epsilon^2$, and choose $l,h$ just inside the worst
+bounds on each square. The ratio $m/(1+m)$ lies between zero and
+one. Thus by bounded convergence the limiting sum of the areas
+times this ratio is
+\begin{equation}\label{int-mark}
+ I=\int_{1/5}^{2/9}
+    (6y-7/6)\frac{\log((1-4y)/(5y-1))}
+                   {1+\log((1-4y)/(5y-1))}\,\dd y>0.00087767 .
+\end{equation}
+The width used here is $(y-(1-4y))+(1/3-(1/2-y))$.
+To check the strict lower bound, split into 2000 equal pieces.
+Use the width at the left endpoint and the decreasing ratio at
+the right endpoint. At each right endpoint the logarithm is bounded
+below by $2\sum_{j=0}^{31}v^{2j+1}/(2j+1)$, $v=(2-9y)/y\in[0,1)$.
+Rounding each contribution down in units of $10^{-14}$ gives a
+sum $0.00087767548397$.
+
+Therefore, using \eqref{base-cost},
+\begin{equation}\label{strongcost}
+ \limsup |\mathbb E_T X^{-i\gamma}|\le
+ \frac{239329376}{255833887}-
+             \frac34a_0^2 0.00087767
+      <0.935043 .
+\end{equation}
+The limit is along any sequence with $\sigma\ge0$, $\sigma\to0$,
+and $T\to\infty$. Since all uses of the zero-count formula apply
+to fixed smooth weights, the same minorant argument as above
+gives the sharp-interval assertion. This proves Theorem~\ref{strong}.
+
+\section{The prime-gap application}\label{primegaps}
+
+We now prove Corollary~\ref{gap}. We use the following
+unconditional result of the companion paper \cite[Theorem~1]{sieve}.
+For $\pi(y)=\#\{p\le y:p\text{ prime}\}$ one has, through all
+positive real $z$,
+\begin{equation}\label{iw}
+ \limsup_{z\to\infty}
+ \frac{\bigl(\pi(z+\sqrt z)-\pi(z)\bigr)\log z}{\sqrt z}\le 3.
+\end{equation}
+In particular, for any fixed $\varepsilon>0$ the constant $3+\varepsilon$
+is admissible for every sufficiently large real starting point.
+This uniformity permits a covering by consecutive intervals with
+varying left endpoints. Neither of the two estimates on the zeta
+zeros uses \eqref{iw}.
+
+Use the real even function
+\[
+ G(v)=\mathbf 1_{|v|\le5/2}\sum_{j=0}^{14}
+            b_j\cos((2j+1)\pi v/5),\qquad
+ F(y)=\int_{\R}G(v)e(-yv)\,\dd v.
+\]
+The entries of $10^{11}b_j$ are
+\begin{verbatim}
+38015079399   24585557946    8018076601   -1316394334  -2092591209
+  -40144054     571751866      80653952    -116426902    -14732447
+   13393581      -1327755        410765       -258991      -844868
+\end{verbatim}
+The last section verifies
+\begin{equation}\label{four}
+ F(0)>1,\qquad \|F\|_1<0.7485832,\qquad
+       J=\int_{|v|>1}\max(G(v),0)\,\dd v <0.03129456 .
+\end{equation}
+
+Suppose that arbitrarily large $z$ have no prime in
+$(z,z+c\sqrt z\log z)$ for a fixed $c>0$. Set
+\[
+ X=\sqrt{z(z+c\sqrt z\log z)},\quad
+ D=\tfrac12\log(1+c\log z/\sqrt z),\qquad T=1/D.
+\]
+The gap is $(Xe^{-D},Xe^D)$, $D\sqrt X\sim(c/2)\log X$ and
+$\log T\sim(\log X)/2$. For every fixed $0<\tau<1/2$,
+$T^2\le X\le T^{2+\tau}$ eventually. Consequently
+\begin{equation}\label{scaled}
+ D\left|\sum_\gamma F(D\gamma/(2\pi)) X^{i\gamma}\right|
+ \le \big(0.935043\|F\|_1+o(1)\big)\log T .
+\end{equation}
+To justify this use first a smooth nonnegative weight of compact
+support in the positive half-line. Divide the bound of
+Theorem~\ref{strong} by the scale $T\log T$ after multiplying it
+by the denominator of the mean. The bound on the positive side
+is then $0.935043$ times the integral of the weight, up to $o(1)$.
+On any fixed compact subinterval of $(0,\infty)$ approximate the
+positive and negative parts of $F$ separately in integral by such
+weights. The approximation error in the normalized zero sum is
+controlled by the same ordinary integral of the absolute error,
+by the Riemann--von Mangoldt formula and approximation by step
+functions. Near zero the normalized contribution up to $\epsilon$
+is $O(\epsilon)+o(1)$ by boundedness. Beyond $B\ge2$ the
+$O((1+|y|)^{-2})$ decay of $F$ gives
+$O((1+\log B)/B)$ on summing dyadic intervals. The decay follows
+by two integrations by parts using the zero boundary values of
+$G$ and its piecewise smooth derivative. Reflect the negative
+ordinates. This proves \eqref{scaled}.
+
+Apply the angular explicit formula used in Lemma~\ref{osc} to
+$h(t)=F(Dt/(2\pi))X^{it}$. Its transform is
+$(2\pi/D)G((\log X-\xi)/D)$ by Fourier inversion.
+The function is entire with quadratic decay on each horizontal
+strip, as required by \cite[Lemma 6]{CMS}. Thus
+\begin{align*}
+ D\sqrt X F(0)&=
+    D\sum_\gamma F(D\gamma/(2\pi))X^{i\gamma}\\
+ &\quad+\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}
+              G(\log(m/X)/D)+o(\log X).
+\end{align*}
+The pole terms here use $F(\pm iD/(4\pi))=F(0)+O(D^2)$.
+For the gamma integral replace the real part of the digamma factor
+by the average of its two analytic expressions with arguments
+$1/4\pm it/2$. Shift to $\Im t=1/4$, where the gamma factors
+are regular and the multiplier $X^{it}$ gains $X^{-1/4}$.
+Two integrations by parts give
+$F(Dt/(2\pi))\ll (1+D|\Re t|)^{-2}$ there, uniformly in small
+$D$. Thus after multiplication by $D$ this integral is
+$O(X^{-1/4}\log(2/D))$ by Stirling's formula.
+
+Prime powers of exponent at least two cost $o(1)$, since there
+are $O(\log X)$ possible exponents and the bases at each exponent
+lie in an interval of length $O(D\sqrt X)=O(\log X)$. Endpoint
+primes also cost $o(1)$. For any fixed interval of $v$ of length
+$\delta>0$ on the two exterior parts, its image under $v\mapsto Xe^{Dv}$
+has length $(1+o(1))\delta DX$. Cover the image successively by
+intervals $(q,q+\sqrt q]$, with $q\sim X$ uniformly. Including a
+possible left endpoint, the number of primes is at most
+$(3+o(1))\delta DX/\log X$ by \eqref{iw}, since
+$D\sqrt X\to\infty$. Each has $(\log p)/\sqrt p\sim(\log X)/\sqrt X$.
+Use upper step sums for $\max(G,0)$ and then decrease the mesh.
+This bounds the prime contribution by
+$(3J+o(1))D\sqrt X$.
+
+Combining these estimates gives
+\[
+ c\left(F(0)-3J\right)\le 0.935043\|F\|_1,
+ \qquad c\le
+ \frac{0.935043\cdot0.7485832}{1-3\cdot0.03129456}
+ <0.772481 .
+\]
+Apply this to any positive $c$ below the limsup in
+Corollary~\ref{gap}, taking $z=p_n$. This proves the corollary,
+including the strict numerical inequality.
+
+\section{Verification of the numerical constants}
+
+The accompanying script \texttt{verify.py} uses integers and
+rational arithmetic. For \eqref{profile}, the integrand is
+increasing on each of the intervals cut at $d/3$. Use 50,000 equal
+pieces on each interval and a left sum, rounding down each
+contribution in units of $10^{-20}$. The resulting upper bounds
+for $10^9 C(d)$ rounded up are $953480081$ at $d=1/2$ and
+$983001438$ at $d=3/10$.
+
+Here are details of the check of \eqref{four}. Put $S=10^{20}$.
+Machin's identity with 40 terms in each alternating series for
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and the first omitted terms
+give $314159265358979323846< S\pi <314159265358979323847$.
+Compute a unit rotation by Taylor expansion through degree 31
+at each required step angle, which is at most $5\pi/50000$,
+using the lower bound for $\pi$. Truncate both components at
+scale $S$. The initial error is less than $3/S$ by the Taylor
+remainder and the angle bound. Each rotation followed by a floor
+in both coordinates incurs at most $2/S$ of additional rounding.
+The error at step $k\le10^6$ is at most $8k/S$, by iterating
+$e_{k+1}\le(1+3/S)e_k+5/S$.
+
+We have $\sum|b_j|<0.8$. On the exterior grid of step $10^{-5}$,
+compute $G$ by the rotation table with step angle $\pi/500000$,
+using periodic reduction of the indices. The point error after
+truncation to $10^{-12}$ is less than $1.1\cdot10^{-12}$.
+The second derivative on the interior of the support is bounded
+by $\sum |b_j|((2j+1)\pi/5)^2<4$. Thus the chord through the two
+computed endpoints increased by $52\cdot10^{-12}$ bounds $G$
+on each closed cell. By convexity of the positive part one may
+take the positive part at the two raised endpoints and integrate
+their linear interpolant. Doubling gives $J\le0.031294552242$.
+
+For $k_j=2j+1$, $a_j=(-1)^j k_j b_j$, direct integration yields
+\[
+ F(y)=\frac{10}{\pi}\cos(5\pi y)
+       \sum_j\frac{a_j}{k_j^2-100y^2},\qquad
+ F(\pm k_j/10)=5 b_j/2.
+\]
+At zero use rational substitution for $\pi$. On $[0,8]$ take a
+grid of step $1/50000$, using the same unit-rotation method with
+period 20000. The cosine error is less than $2\cdot10^{-14}$.
+Off the removable poles every denominator has absolute value at
+least $10/50000$, so the sum of absolute values in the rational
+expression is below $10^4$. Put $\pi_-=\lfloor S\pi\rfloor/S$.
+The error from using $10/\pi_-$ is at most $10^5/(\pi_-\pi S)$.
+This and the fifteen truncations at scale $10^{11}S$ cost less
+than $20000/S$. With the cosine calculation and the final floor
+the point error is below
+$4\cdot10^4\cdot2\cdot10^{-14}+20000/S+10^{-12}<10^{-8}$. The integral formula gives
+$|F''|<400$, hence the chord between adjacent computed values of
+$|F|$ increased by $10^{-8}+400/(8\cdot50000^2)$ majorizes
+$|F|$. For $y\ge8$, expand the denominators to give
+\[
+ |F(y)|\le \frac{10}{\pi}\left(
+ \sum_{l=0}^2 \frac{|\sum_j a_j k_j^{2l}|}{(100y^2)^{l+1}}
+ +\frac{\sum_j |a_j| k_j^6}
+ {(100y^2)^4(1-29^2/6400)}\right).
+\]
+Integrating this bound and adding the grid estimate on both
+halves gives $\|F\|_1\le0.748583167148$. In particular the last gap comparison uses
+\[
+ \frac{935043}{10^6}\cdot
+ \frac{7485832}{10^7}
+ \left(1-3\cdot\frac{3129456}{10^8}\right)^{-1}
+  =\frac{874946851347}{1132645400000}<0.772481 .
+\]
+The difference from $0.772481$ is $249863/1415806750000$.
+The primary check and two independent computations of the integrals
+are included. Running \texttt{python3 -E -B check.py} checks the
+constants, the signs of the prime-shift terms on finite examples
+and the exact last comparison. All asymptotic estimates here use
+fixed weights and supply no finite starting index.
+
+\begin{thebibliography}{9}
+\bibitem{GRH} A. Sutherland,
+\href{https://math.mit.edu/~drew/grh/}{Verification files for the Lean proof
+of the Riemann Hypothesis},
+2026.
+\bibitem{CMS} E. Carneiro, M. B. Milinovich and K. Soundararajan,
+\href{https://arxiv.org/pdf/1708.04122}{Fourier optimization and prime gaps},
+Comment. Math. Helv. 94 (2019), 533--568,
+Lemma 5.1 (Lemma 6 of the linked arXiv version).
+\bibitem{sieve} Grant C, Astra and Opus,
+\href{https://github.com/Grafiry/auto_mathematics/blob/main/SquareRoot/paper/sieve.pdf}
+{An upper bound for primes in intervals
+of square-root length}, companion manuscript, Theorem~1.
+\bibitem{DHP} B. Durkan, C. Hughes and A. Pearce-Crump,
+\href{https://arxiv.org/abs/2601.18025}{Generalisations of the
+Landau--Gonek Theorem and applications to mean values of zeta},
+2026, especially Theorem 5.
+\bibitem{RS} O. Robert and P. Sargos,
+\href{https://perso.univ-st-etienne.fr/rool6510/robert-2006-crelle.pdf}
+{Three-dimensional exponential sums with monomials},
+J. Reine Angew. Math. 591 (2006), 1--20, Theorem 2.
+\bibitem{Tong} M. Tong,
+\href{https://hexagonmath.org/pdf/2612.01804v1}
+{Arithmetic weights for prime gaps on the $\sqrt x\log x$ scale},
+preprint, December 2026.
+\end{thebibliography}
+\end{document}

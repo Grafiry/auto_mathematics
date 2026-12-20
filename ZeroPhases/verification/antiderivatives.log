@@ -1,0 +1,15 @@
+All 15 coefficient numerators in source and verification agree
+F(0) [1.0000000318523356803, 1.0000000318523356804]
+C(1/2) [0.953479575003384, 0.953479575003385]
+C(3/10) [0.983001266523322, 0.983001266523323]
+Polygon areas, Gram entries, positive-definiteness, minimizer and base cost verified
+Marked integral [0.000878526309433, 0.000879071259061]
+Strong phase using reported lower bound [0.935042232688725, 0.935042232688726]
+Interior zeros splitting G on [1,5/2] 4
+Exterior positive area [0.0312945521523443376, 0.0312945521523443377]
+F numerator roots on [0,8] 7 all interior zeros 32
+Integral |F| on [-8,8] [0.7485826785644750715, 0.7485826785644750716]
+Upper bound on both F tails [0.0000000001323756717, 0.0000000001323756718]
+Independent upper bound on full L1 [0.7485826786968507433, 0.7485826786968507434]
+Gap using stated rounded inputs [0.7724808235189936762, 0.7724808235189936763]
+PASS

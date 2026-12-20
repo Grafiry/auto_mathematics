@@ -2,14 +2,15 @@
 
 [简体中文](README_CN.md)
 
-How can a proof about every real interval be checked by a computer? This repository follows two arguments from analytic number theory through their numerical estimates to formal statements in Lean 4.
+Three studies in analytic number theory. The first two include Lean 4 formalizations. The third includes a mathematical proof and reproducible numerical checks.
 
-| Result | Paper | Formal proof | Computations |
+| Result | Paper | Lean 4 | Computations |
 | --- | --- | --- | --- |
 | [Almost primes between real squares](RealSquares/) | [PDF](RealSquares/paper/squares.pdf) · [TeX](RealSquares/paper/squares.tex) | [Ptwo.lean](RealSquares/Ptwo.lean) | [Reproduce](RealSquares/paper/) |
 | [Primes in square-root intervals](SquareRoot/) | [PDF](SquareRoot/paper/sieve.pdf) · [TeX](SquareRoot/paper/sieve.tex) | [SqrtBound.lean](SquareRoot/SqrtBound.lean) | [Reproduce](SquareRoot/paper/) |
+| [Arithmetic cancellation on zeta zeros and prime gaps](ZeroPhases/) | [PDF](ZeroPhases/gaps.pdf) · [TeX](ZeroPhases/gaps.tex) | Not yet formalized | [Reproduce](ZeroPhases/) |
 
-## The two results
+## The three results
 
 **Almost primes.** For every real $x\ge 1$ there is an integer $m$ satisfying
 
@@ -31,6 +32,12 @@ $$
 
 This is an asymptotic upper bound. The first result, in contrast, includes every base starting at one.
 
+**Zeta zeros and prime gaps.** Under Dirichlet GRH, the modulus of the phase average in the paper is at most $0.935043+o(1)$ as $T\to\infty$ with $X\ge T^2$ and $X=T^{2+o(1)}$. Combining this estimate with the square-root interval bound above gives the following asymptotic inequality for consecutive primes.
+
+$$
+\limsup_{n\to\infty}\frac{p_{n+1}-p_n}{\sqrt{p_n}\log p_n}<0.772481.
+$$
+
 ## How the research worked
 
 The [P₂ research prompt](prompt.txt) preserves the original integer problem and states the later real-variable goal separately. The square-root bound is an independent result from the wider research effort.
@@ -42,9 +49,9 @@ The [P₂ research prompt](prompt.txt) preserves the original integer problem an
 
 ## What is formalized
 
-Each project proves an implication from explicit literature inputs. This is the project's **L2** standard. The [five almost-prime inputs](RealSquares/DEPENDENCIES.md) and [four prime-bound inputs](SquareRoot/DEPENDENCIES.md) remain parameters. Neither theorem assumes RH or GRH. The numerical checks in the papers can be reproduced independently of Lean.
+Each of the first two projects proves an implication from explicit literature inputs. This is the project's **L2** standard. The [five almost-prime inputs](RealSquares/DEPENDENCIES.md) and [four prime-bound inputs](SquareRoot/DEPENDENCIES.md) remain parameters. Neither of these two theorems assumes RH or GRH. The numerical checks in the papers can be reproduced independently of Lean.
 
-## Build both projects
+## Build the two Lean projects
 
 Install Git, Python 3.10+ and [elan](https://github.com/leanprover/elan). Each project pins Lean 4.34.0-rc2 and its own Lake dependencies. Run from the repository root.
 
@@ -60,3 +67,9 @@ done
 ~~~
 
 Each verifier builds its project, replays the declarations in the Lean kernel and checks the reported axioms. The first run downloads dependencies. For CPU verification of the papers see the [almost-prime guide](RealSquares/paper/README.md) and [prime-bound guide](SquareRoot/paper/README.md).
+
+The third study needs only Python 3.10+ for its numerical checks. From the repository root run
+
+~~~sh
+python3 -E -B ZeroPhases/check.py --sieve SquareRoot/paper/sieve.tex
+~~~

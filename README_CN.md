@@ -2,14 +2,15 @@
 
 [English](README.md)
 
-怎样让计算机检查一个对所有实数区间都成立的证明？这里收录两项解析数论研究，展示从数学论证、数值估计到 Lean 4 形式化的完整过程。
+这里收录三项解析数论研究。前两项附 Lean 4 形式化证明，第三项附数学论文和可复现的数值验算。
 
-| 结果 | 论文 | 形式化证明 | 数值验算 |
+| 结果 | 论文 | Lean 4 | 数值验算 |
 | --- | --- | --- | --- |
 | [实数平方区间内的二殆素数](RealSquares/README_CN.md) | [PDF](RealSquares/paper/squares.pdf) · [TeX](RealSquares/paper/squares.tex) | [Ptwo.lean](RealSquares/Ptwo.lean) | [复现方法](RealSquares/paper/README_CN.md) |
 | [平方根长度区间的素数上界](SquareRoot/README_CN.md) | [PDF](SquareRoot/paper/sieve.pdf) · [TeX](SquareRoot/paper/sieve.tex) | [SqrtBound.lean](SquareRoot/SqrtBound.lean) | [复现方法](SquareRoot/paper/README_CN.md) |
+| [零点算术相位抵消与素数间隙](ZeroPhases/README_CN.md) | [PDF](ZeroPhases/gaps.pdf) · [TeX](ZeroPhases/gaps.tex) | 暂未形式化 | [复现方法](ZeroPhases/README_CN.md) |
 
-## 两项结果
+## 三项结果
 
 **二殆素数。** 对每个实数 $x\ge 1$，都存在整数 $m$ 满足
 
@@ -31,6 +32,12 @@ $$
 
 这是渐近上界。前一项二殆素数定理则从底数 1 起覆盖全部实数。
 
+**零点算术相位抵消与素数间隙。** 在狄利克雷 $L$ 函数的广义黎曼假设（Dirichlet GRH）下，当 $T\to\infty$、$X\ge T^2$ 且 $X=T^{2+o(1)}$ 时，论文中零点相位平均值的模至多为 $0.935043+o(1)$。结合上面的平方根长度区间上界，得到相邻素数间隙的渐近估计
+
+$$
+\limsup_{n\to\infty}\frac{p_{n+1}-p_n}{\sqrt{p_n}\log p_n}<0.772481.
+$$
+
 ## 自动研究策略
 
 [P₂ 研究提示词](prompt.txt) 分别列出后来提出的实数目标和最初整数问题的英文原文。平方根长度区间上界是研究过程中得到的另一项独立成果。
@@ -42,9 +49,9 @@ $$
 
 ## 形式化范围
 
-两项工程均按项目约定的 **L2** 标准，从明确列出的既有文献命题推出结论。[二殆素数的五项输入](RealSquares/DEPENDENCIES.md)和[素数上界的四项输入](SquareRoot/DEPENDENCIES.md)仍作为参数。两项证明均不假设 RH 或 GRH。论文数值验算可以独立于 Lean 运行。
+前两项工程均按项目约定的 **L2** 标准，从明确列出的既有文献命题推出结论。[二殆素数的五项输入](RealSquares/DEPENDENCIES.md)和[素数上界的四项输入](SquareRoot/DEPENDENCIES.md)仍作为参数。两项证明均不假设 RH 或 GRH。论文数值验算可以独立于 Lean 运行。
 
-## 构建两个工程
+## 构建两个 Lean 工程
 
 安装 Git、Python 3.10 以上版本和 [elan](https://github.com/leanprover/elan)。每个工程分别锁定 Lean 4.34.0-rc2 和 Lake 依赖。在仓库根目录运行以下命令。
 
@@ -60,3 +67,9 @@ done
 ~~~
 
 验证程序依次构建工程、在 Lean 内核中重放声明并检查公理依赖。首次运行需要下载依赖。CPU 数值复算见[二殆素数指南](RealSquares/paper/README_CN.md)和[素数上界指南](SquareRoot/paper/README_CN.md)。
+
+第三项工作的数值检查只需 Python 3.10 以上版本。在仓库根目录运行以下命令。
+
+~~~sh
+python3 -E -B ZeroPhases/check.py --sieve SquareRoot/paper/sieve.tex
+~~~
