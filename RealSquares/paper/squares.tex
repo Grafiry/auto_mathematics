@@ -1,0 +1,1581 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\hypersetup{pdfauthor={Grant C, Astra and Opus},pdftitle={Almost primes between the squares of real numbers one unit apart},
+pdfsubject={An effective two-factor theorem for all real bases at least one}}
+
+\newcommand{\dd}{\mathop{\rm d\!}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\papertitle}{Almost primes between the squares\\[3pt]of real numbers one unit apart}
+\begin{document}
+\begin{center}
+{\LARGE \papertitle\par}
+\vspace{7pt}
+{\large Grant C, Astra and Opus\par}
+\end{center}
+
+\begin{abstract}
+For every real $x\ge1$ the open interval $(x^2,(x+1)^2)$ contains
+a prime or a product of two primes, possibly equal. When
+$\log(x+1)\ge14$, we obtain more than $(x+1/2)/(210\log(x+1))$
+such integers. We use the order of the prime factors to impose
+one-prime constraints on Selberg squares. A quadratic minimization
+controls their main terms and, for blocks of large primes, also
+a bilinear remainder. A comparison with a Poisson process on
+logarithmic intervals reduces the range $\log(x+1)\ge600$ to a
+fixed numerical calculation. We cover the remaining range by
+validated inequalities on closed intervals of logarithms and by
+a finite search in pairs of open subintervals.
+\end{abstract}
+
+\section{Statement and strategy}
+
+Write $\Omega(m)$ for the number of prime factors of a positive
+integer $m$, counted with multiplicity. Thus $\Omega(p^2)=2$ and
+$\Omega(p^2q)=3$ for primes $p,q$, including $p=q$.
+Write $\omega(m)$ for the number of distinct prime divisors
+and $u_+=\max(u,0)$. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+For every real $x\ge1$ there exists an integer $m$ satisfying
+\[
+ x^2<m<(x+1)^2,\qquad \Omega(m)\le2.
+\]
+More precisely, if $L=\log(x+1)\ge14$, then
+\[
+ \mathcal N(x):=\#\{m\in\mathbb Z:x^2<m<(x+1)^2,\ \Omega(m)\le2\}
+ >\frac{x+1/2}{210L}.
+\]
+\end{theorem}
+
+For integer $x$ this gives a two-factor version of Legendre's
+conjecture. Iwaniec and Laborde \cite[Theorem 2]{IL} obtain an
+integer with at most two prime factors in an interval of length
+$y^{9/20}$ for sufficiently large $y$. Campbell
+\cite[Theorem 1.1]{Campbell} proves an explicit three-factor result
+between consecutive integer squares. Greaves \cite{Greaves} studied
+weighted linear sieves based on Selberg squares. The argument below
+is unconditional and gives an explicit count for a continuously
+varying interval.
+
+We exploit the order of the prime factors.
+When a marked prime is the second smallest distinct prime, its cofactor
+has just one smaller prime divisor if that divisor occurs once. A sieve
+square supported on earlier primes then sees at most two coefficients.
+Imposing the required lower bounds only on those coefficients leaves all
+coefficients at composite indices free for minimization. Repeated factors
+receive separate terms. We bound the resulting dual problem by
+a nonnegative matrix and a convergent series.
+
+Using a common divisor sum for a block of marked primes lets us
+bound the multiplicities of the rational frequencies in terms of
+the original norm. This permits a larger support. In the unbounded
+range we construct a smaller measure on squarefree integers. Its
+one-prime and two-prime marginals are enclosed using the same continuous
+distribution for every logarithm in the range.
+
+Sections~\ref{sec:projection}--\ref{section:bilinear} establish the
+pointwise and analytic inequalities. Section~\ref{sec:finite}
+treats $35\le L\le600$. Section~\ref{sec:lower} covers $L\le35$,
+including the passage from finitely many witnesses to all real
+bases in the initial range. Section~\ref{sec:ray} treats $L\ge600$.
+We assemble the count in Section~\ref{sec:conclusion}.
+
+\section{Quadratic weights and ordered prime divisors}
+\label{sec:projection}
+
+Fix a real $x\ge1$. Put
+\[
+ N=x+1,\qquad L=\log N,\qquad H=x+\tfrac12,\qquad X=H^2+\tfrac14.
+\]
+Then $X-H=x^2$ and $X+H=N^2$. For $\ell\ge L$ the same upper
+bound $m<e^{2\ell}$ holds throughout a panel of values of $L$
+ending at $\ell$. Define
+\[
+ W(v)=\cos^2(\pi v/2)\,\mathbf 1_{|v|\le1},
+ \qquad w(m)=W((m-X)/H).
+\]
+
+Thus $0\le w(m)\le1$, with positive weight precisely when
+$x^2<m<N^2$. The translate $X$ need not be an integer. With the
+Fourier kernel $\exp(-2\pi iuv)$, Poisson summation gives
+\[
+ \frac{1}{H}\sum_{m\in\mathbb Z}w(m)
+ =\sum_{j\in\mathbb Z}\widehat W(jH)e^{-2\pi i j X}
+ \ \ge\ 1-\frac{0.16\zeta(3)}{H^3}
+ >1-\frac{0.2}{H^3}.
+\]
+Indeed $\widehat W(0)=1$, $\zeta(3)<1.203$ and the cubic decay in
+\eqref{eq:wh} below ensures absolute convergence. This estimate
+is uniform in the translation.
+
+\subsection{A pointwise majorant}
+
+Partition the primes into consecutive groups in increasing order.
+An initial segment of groups is designated small. We may use singleton
+groups and choose the small primes to be all those below a cutoff.
+For each $p<e^\ell$ use a real divisor sum
+\[
+ U_p(b)=\sum_{d\mid b}\lambda_{p,d},
+\]
+supported on squarefree $d\le R_p<e^{\ell/2}$ composed entirely
+of primes in groups preceding that of $p$. We take $R_p\ge1$.
+Write $A_p=\lambda_{p,1}\ge0$. Require $A_p^2\ge\ell$ for small
+$p$, and for other $p$ require
+\begin{align}
+ A_p^2&\ge\ell-\log p,\label{eq:head}\\
+ A_p+\lambda_{p,q}&\ge\min(A_p,\sqrt{\log q})
+ \quad(q\le R_p\text{ a non-small prime in a preceding group}).
+ \label{eq:one-prime}
+\end{align}
+The second condition applies to a single smaller prime factor at a time.
+There are no further constraints on coefficients indexed by composite
+divisors.
+
+\begin{lemma}\label{lem:charge}
+Let $1<Z_2\le e^{\ell/2}$. For each non-small prime $p<Z_2$, let $V_p$
+be a divisor sum supported on squarefree divisors composed of primes
+in preceding groups, with constant coefficient at least
+$\sqrt{\log p}$. If $x^2<m<N^2$ and $\Omega(m)\ge3$, then
+\begin{align}
+ \ell\le
+ &\sum_{\substack{p\mid m\\p<e^\ell}} U_p(m/p)^2+
+ \sum_{\substack{p^2\mid m\\p<Z_2,\ p\ {\rm non\text{-}small}}}
+          V_p(m/p^2)^2 \notag\\
+ &\hspace{25mm}+\ell\,\mathbf 1_{\exists p\ge Z_2:\,p^2\mid m}.
+ \label{eq:charge}
+\end{align}
+Adding more nonnegative square terms is harmless.
+\end{lemma}
+\begin{proof}
+List the first three prime factors, with multiplicity, as
+$p_1\le p_2\le p_3$ and put $y_i=\log p_i$. We have
+$y_1+y_2+y_3<2\ell$, so $y_1,y_2<\ell$.
+We may suppose that no square $p^2$ with $p\ge Z_2$ divides $m$.
+The contribution from $p_1$ is $A_{p_1}^2$. This suffices when
+$p_1$ is small. If $p_1=p_2$ the additional square term for $p_1$
+is at least $y_1$, which also suffices. Hence take $p_1<p_2$, with
+both non-small.
+
+For $p_2$ the only possible nonconstant divisor in $U_{p_2}(m/p_2)$
+is $p_1$. Its contribution after squaring is therefore at least
+$\min(\ell-y_2,y_1)$, including the case that $p_1$ is absent from
+the support. If $y_1+y_2\le\ell$, the first two contributions suffice.
+
+In the remaining case $y_1+y_2>\ell$ we have
+$\ell/2<y_2\le y_3<\ell$. Since $p_2>Z_2$, our assumption on square divisors excludes $p_2=p_3$.
+Now $p_2>R_{p_3}$, so the only possible nonconstant divisor for the
+third term is again $p_1$. This gives at least
+$\min(\ell-y_3,y_1)=\ell-y_3$. The three terms together contribute
+at least $3\ell-y_1-y_2-y_3>\ell$.
+\end{proof}
+
+Write $\mathcal C(m)$ for the right side of \eqref{eq:charge} and
+$\mathcal B=H^{-1}\sum_{m\in\mathbb Z}w(m)\mathcal C(m)$ for
+its normalized cost. We may restrict this sum to the open interval.
+Every integer counted by $\mathcal N(x)$ has weight at most one.
+The complementary integers in the interval have charge at least
+$\ell$, so
+\[
+ \mathcal N(x)\ge\sum_m w(m)-\frac{H\mathcal B}{\ell}
+ > H\left(1-\frac{\mathcal B}{\ell}-\frac{0.2}{H^3}\right).
+\]
+We will construct a majorant with $\ell-\mathcal B>0.005$ whenever
+$L\ge14$.
+
+The last term of \eqref{eq:charge} contributes at most
+\begin{equation}\label{eq:power-tail}
+ \ell\left(\frac{2}{Z_2-1}+\frac{2e^{2\ell/3}}H\right).
+\end{equation}
+Indeed, up to $p\le e^{2\ell/3}$ count at most $2H/p^2+1$ multiples
+per prime and use the integral bound for the sum of reciprocal squares.
+For larger $p$ write $m=bp^2$ with $b<e^{2\ell/3}$. For each $b$
+the open interval $(x/\sqrt b,N/\sqrt b)$ has length
+$1/\sqrt b\le1$, so it contains at most one integer. This also
+covers $b=1$ when an endpoint is integral.
+
+\subsection{An exact finite-dimensional minimization}
+
+Fix $p$, abbreviate $R=R_p$, and let $\mathcal D$ be the squarefree
+integers up to $R$ with prime factors in the permitted earlier groups.
+Write $c_d(b)=\sum_{a\bmod d,\ (a,d)=1}\exp(2\pi iab/d)$, with $c_1=1$.
+Use coordinates $y_d$ defined by
+\[
+ U_p(b)=\sum_{d\in\mathcal D}\mu(d)y_d c_d(b).
+\]
+Since $c_d(b)=\sum_{h\mid(d,b)}h\mu(d/h)$, this is an invertible
+triangular change of variables and
+\[
+ \lambda_{p,h}=h\mu(h)\sum_{h\mid d}y_d .
+\]
+Here and below in this subsection the $d$-sums run over $\mathcal D$.
+Let $g_d>0$ and set
+\[
+ Q(y)=\sum_d y_d^2/g_d,\quad G=\sum_d g_d,\quad
+ J_q=q\sum_{q\mid d}g_d,\quad H_{qv}=qv\sum_{qv\mid d}g_d\quad(q\ne v).
+\]
+The indices $q,v$ range over the primes constrained in
+\eqref{eq:one-prime}. For fixed $A=A_p$ put
+\[
+ \Delta_q=\frac A G-\frac{(A-\sqrt{\log q})_+}{J_q}.
+\]
+
+\begin{lemma}\label{lem:gram}
+With $\lambda_{p,1}=A$ and constraints \eqref{eq:one-prime}, the exact
+minimum of $Q$ is
+\begin{equation}\label{eq:gram-exact}
+ \frac{A^2}G+
+ \max_{\alpha_q\ge0}
+ \left[
+ 2\sum_q\Delta_q\alpha_q-\sum_q\frac q{J_q}\alpha_q^2
+ +\frac{(\sum_q\alpha_q)^2}G
+ -\sum_{q\ne v}\frac{H_{qv}}{J_qJ_v}\alpha_q\alpha_v
+ \right].
+\end{equation}
+The last sum is over ordered pairs. With no constraints the minimum
+is simply $A^2/G$.
+\end{lemma}
+\begin{proof}
+In the inner product associated with $Q$ the vector $y^0_d=Ag_d/G$
+is orthogonal to the subspace $\sum_d u_d=0$. Writing $y=y^0+u$,
+the constraints become $\langle u,v_q\rangle\ge\Delta_q$, where
+\[
+ (v_q)_d=g_d\left(\frac1G-\frac{q\mathbf 1_{q\mid d}}{J_q}\right).
+\]
+Each $v_q$ lies in that subspace. Their Gram matrix $K$ has diagonal
+$q/J_q-1/G$ and off-diagonal $H_{qv}/(J_qJ_v)-1/G$.
+The vectors are independent, as seen by comparing coordinates $d=1$
+and $d=q$ after division by $g_d$. Thus $K$ is positive definite.
+The strictly concave quadratic $2\Delta^t\alpha-\alpha^t K\alpha$
+has a maximum on the closed positive orthant, and differentiation
+in each coordinate gives
+$K\alpha\ge\Delta$ and $\alpha^t(K\alpha-\Delta)=0$ there.
+The vector $u=\sum_q\alpha_q v_q$ is feasible and attains the stated
+value. Every feasible $u'$ satisfies
+$\|u'\|^2\ge2\langle u',u\rangle-\|u\|^2
+ \ge 2\Delta^t\alpha-\alpha^tK\alpha$, proving equality.
+\end{proof}
+
+This optimization permits a different penalty whenever a marked prime
+has a smaller prime divisor. Only that one-divisor condition carries
+information from the pointwise argument. The remaining freedom,
+including every coefficient at a composite divisor, enters the
+quadratic optimization.
+
+\section{An explicit upper bound for one Selberg square}
+\label{sec:local}
+
+We absorb the error for the cosine weight of Section~\ref{sec:projection}
+into the diagonal of the quadratic norm. Throughout, unqualified
+program paths are relative to \texttt{support/result/}.
+For $R\ge1$ define
+\[
+ c(R)=
+ \begin{cases}
+ 1.55 & (1\le R<e^3),\\
+ 0.64 & (e^3\le R<e^{10}),\\
+ 0.546 & (R\ge e^{10}).
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:local}
+Let $a$ be a positive integer and $R\ge1$ satisfy $R^2\le2H/a$.
+For any set $\mathcal D$ of squarefree positive integers at most $R$
+and real coefficients $b_d$,
+\begin{equation}\label{eq:local}
+ \frac1H\sum_{m\in\mathbb Z} w(am)
+ \left|\sum_{d\in\mathcal D} b_d c_d(m)\right|^2
+ \le\frac1a\sum_{d\in\mathcal D}
+ \varphi(d)b_d^2\left(1+c(R)(d/R)^3\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With the Fourier kernel $\exp(-2\pi iuv)$ we have
+\begin{equation}\label{eq:wh}
+ \widehat W(u)=\frac{\sin(2\pi u)}{2\pi u(1-4u^2)},\qquad
+ |\widehat W(u)|\le\frac{0.08}{|u|^3}\quad(u\ne0),
+\end{equation}
+where removable singularities are interpreted by continuity.
+The formula follows by integration. For $0<u\le1/2$ use
+$|\sin(2\pi u)|\le\pi(1-2u)$ to bound $u^3|\widehat W(u)|$
+by $u^2/(2(1+2u))\le1/16$. For $u\ge1$ the same quantity is at most
+$1/(6\pi)$. In the remaining range put $z=2u-1$. Then
+\[
+ u^3|\widehat W(u)|=\frac{(1+z)^2}{8(2+z)}\frac{\sin(\pi z)}{\pi z}.
+\]
+The alternating Taylor bound for the last quotient is
+$1-\pi^2z^2/6+\pi^4z^4/120$.
+For $z\in[j/1000,(j+1)/1000]$, use the upper endpoint in positive
+powers with positive coefficient and the lower endpoint in the
+denominator and negative term. Replacing $\pi^2$ by $9.86$ in the
+negative term and $\pi^4$ by $97.5$ in the positive term gives rational
+upper bounds below $2/25$ for $0\le j<1000$, checked in
+\texttt{certificate/rows.cpp}. This proves \eqref{eq:wh}.
+
+Expand in reduced fractions of denominators $d\in\mathcal D$.
+Poisson summation applies termwise, since the weight is compactly
+supported and continuously differentiable with absolutely summable
+transformed translates by \eqref{eq:wh}. After multiplying the left
+side of \eqref{eq:local} by $a$, a pair $h/d,h'/f$ contributes
+$b_d b_f$ times a sum with summands of absolute value
+\[
+ \left|\widehat W\left(\frac H a
+       \left(\frac h d-\frac{h'}f+k\right)\right)\right|,
+ \qquad k\in\mathbb Z.
+\]
+The terms at argument zero give precisely
+$\sum_d\varphi(d)b_d^2$. For all others write
+$r=|hf-h'd+kdf|\ge1$.
+Let $N_{d,f}(r)$ count ordered reduced numerator pairs for the
+\emph{positive} sign and an integer translate. The negative sign
+has the same count. Apply
+$2|b_db_f|\le(d/f)b_d^2+(f/d)b_f^2$
+and symmetry. By \eqref{eq:wh} and $a/H\le 2/R^2$, it suffices
+to show $S_d\le c(R)(d/R)^3$, where
+\begin{equation}\label{eq:row-sum}
+ S_d=\frac{1.28\,d^4}{\varphi(d) R^6}
+       \sum_{\substack{f\le R\\ f\ {\rm squarefree}}} f^2
+       \sum_{r\ge1}\frac{N_{d,f}(r)}{r^3}.
+\end{equation}
+
+Let $g=(d,f)$. The congruence $hf\equiv r\bmod d$ forces
+$(r,d)=g$. If this holds, it specifies $h$ modulo $d/g$ and
+allows at most $\varphi(g)$ reduced lifts modulo $d$ because
+$d$ is squarefree. Each lift fixes $h'$ modulo $f$. Consequently
+\begin{equation}\label{eq:row-gcd}
+ N_{d,f}(r)\le \mathbf 1_{(r,d)=g}\varphi(g).
+\end{equation}
+For a direct finite check take $M=\lfloor R\rfloor$. By summing
+\eqref{eq:row-gcd} first in $r$ we obtain
+\begin{equation}\label{eq:finite-rows}
+ \frac{S_d}{(d/R)^3}\le
+ \frac{1.28\,\zeta(3)d}{M^3\varphi(d)}
+ \sum_{\substack{f\le M\\f\ {\rm squarefree}}}
+ f^2\frac{\varphi((d,f))}{(d,f)^3}
+ \prod_{p\mid d/(d,f)}(1-p^{-3}).
+\end{equation}
+The program \texttt{rows.cpp} evaluates the right side using
+$\zeta(3)<1.203$ for all squarefree $1\le d\le M\le3000$.
+The resulting bounds are below $1.55$ for $M<20$ and below $0.64$
+for $20\le M\le3000$.
+
+For the analytic estimate fix $r$ and now put $g=(r,d)$, $v=d/g$.
+The contributing denominators have $f=gj$ with $(j,v)=1$.
+For $y>0$ inclusion--exclusion gives
+\[
+ \sum_{\substack{j\le y\\(j,v)=1}}j^2
+ \le \frac{\varphi(v)}{3v} y^3+2^{\omega(v)}y^2.
+\]
+Indeed $\big|\sum_{j\le u}j^2-u^3/3\big|\le u^2$ by comparison
+with the integral. Ignoring squarefreeness of $f$ in this upper
+estimate and applying \eqref{eq:row-gcd} gives
+\[
+ \sum_{f\le R} f^2 N_{d,f}(r)
+ \le \frac{R^3\varphi(d)}{3d}+R^2\varphi(g)2^{\omega(v)}.
+\]
+The elementary bound
+$2^{\omega(v)}v/\varphi(v)\le 12v^{1/3}$ follows by multiplying
+$2p^{2/3}/(p-1)$ for $p=2,3,5,7$ and observing that the factors
+for $p\ge11$ are less than one. Since $d\le R$ and $g\le r$,
+\[
+ \frac{d\,\varphi(g)2^{\omega(v)}}{R\varphi(d)}
+ \le 12r R^{-2/3}.
+\]
+Substitution in \eqref{eq:row-sum} gives
+\[
+ S_d\le 1.28(d/R)^3
+ \left(\frac{\zeta(3)}3+12\zeta(2)R^{-2/3}\right).
+\]
+The coefficient of $(d/R)^3$ is below $0.64$ for $R\ge e^8$
+and below $0.546$ for $R\ge e^{10}$, using
+$\zeta(3)<1.203$ and $\zeta(2)=\pi^2/6<1.646$.
+Since $e^3>20$ and $e^8<3000$, the finite and analytic checks
+cover every $R\ge1$.
+\end{proof}
+
+We apply Lemma~\ref{lem:local} with $b_d=\mu(d)y_d$.
+For a marked prime take $a=p$ and for the additional square term
+take $a=p^2$. The upper bound is then $Q(y)/a$ in the notation of
+Lemma~\ref{lem:gram}, with
+\[
+ g_d=\frac{1}{\varphi(d)(1+c(R)(d/R)^3)}\qquad(d\in\mathcal D).
+\]
+
+\section{A bilinear estimate for a common Selberg square}\label{section:bilinear}
+
+For a block of large marked primes we bound the remainder by the
+\emph{same quadratic norm} as in the main term. The two denominator
+estimates below avoid an additional factor involving divisor moments.
+
+Recall $H=x+1/2$, $X=H^2+1/4$ and $w(m)=W((m-X)/H)$.
+Write $e(z)=\exp(2\pi i z)$.
+
+Let $R\ge1$, $Y=R^2$, and $D=\log Y$. For squarefree $d\le R$ let
+$b_d$ be any real numbers and set
+\[
+ A(m)=\sum_{d\le R} b_d c_d(m),\qquad
+ c_d(m)=\sum_{\substack{0\le j<d\\(j,d)=1}}e(jm/d),\qquad
+ Q=\sum_d\varphi(d)b_d^2.
+\]
+We set $b_d=0$ off the indicated support. The $d=1$ sum includes zero.
+Let $p_i$ be the $i$th prime and define
+\[
+ K(D)=\prod_{i=1}^j\frac{3p_i}{p_i-1},\qquad
+ j=\max\{m\ge0:\ \prod_{i=1}^m p_i\le e^D\}.
+\]
+An empty product equals one.
+
+\begin{lemma}\label{lem:bilinear}
+Suppose $u=\log P\ge100$, $H\ge1$ and $\mathcal P$ is any set of
+primes in $[P,2P]$. Put $a=H/P$, $z=\log a$ and
+\begin{align*}
+ \mathcal E^2&=\frac{12}{u}\left\{8 e^{D-2z}K(D)
+  +10^5 e^{2(D-z)}\left(\frac{\sqrt H}{P}
+                          +\frac{e^D\sqrt P}{H}\right)\right\}.
+\end{align*}
+Then, uniformly for the same coefficients on the whole block,
+\[
+ \left|\frac1H\sum_{p\in\mathcal P}\sum_{m\in\mathbb Z}
+       w(pm)A(m)^2
+    - Q\sum_{p\in\mathcal P}\frac1p \right|\le Q\mathcal E.
+\]
+\end{lemma}
+\begin{proof}
+Expand $A(m)^2=|A(m)|^2$ on the group of rational frequencies modulo
+one. At a reduced fraction $h/k$ the coefficient $B_k$ depends only on
+the denominator, by the Chinese remainder theorem. Indeed it is the sum
+of $b_d b_f$ over ordered pairs of reduced fractions of denominators
+$d,f$ whose difference equals $h/k$ modulo one. All denominators $k$
+are squarefree and at most $Y$. We include $B_1=Q$.
+
+We first establish the two bounds
+\begin{equation}\label{eq:freq}
+ \sum_{k\le Y} k|B_k|\le2YQ,\qquad
+ \sum_{k\le Y} k^2 |B_k|^2\le YK(D)Q^2.
+\end{equation}
+For fixed $d,f$, let $n_k$ be the number of pairs for a single reduced
+numerator of denominator $k$. A prime $s$ in exactly one of $d,f$
+has to divide $k$ and contributes one choice there. A prime dividing
+both allows $s-1$ local choices if it is absent from $k$ and
+$s-2$ if it is present. Thus $\sum_k k n_k\le df$, since
+$(s-1)+s(s-2)\le s^2$. Consequently the first sum is at most
+\[
+  \left(\sum_d d|b_d|\right)^2\le Q\sum_{d\le R}\frac{d^2}{\varphi(d)}
+  \le Q R^2\prod_{s\ \mathrm{prime}}
+     \left(1+\frac1{s(s-1)}\right)<2 Q Y.
+\]
+Here $d/\varphi(d)=\sum_{h\mid d}\mu^2(h)/\varphi(h)$. For example
+the product through $31$ times $31/30$ is less than two by integer
+multiplication, and its tail is at most $\exp(1/31)<31/30$.
+
+For the second bound count all representations of a fixed reduced
+$h/k$. Write $g=(d,f)$, $d=g v$, $f=g v'$, $k=vv' r$, $g=r s$.
+There are at most $3^{\omega(k)}$ assignments of the prime factors of
+$k$ to $v,v',r$. For each one we have $k r s^2=df\le Y$ and at most
+$g=rs$ choices for the two numerators. Summing $rs$ over all positive
+$s\le\sqrt{Y/(k r)}$ gives at most $Y/k$. Hence Cauchy's inequality
+gives $|B_k|^2$ at most $3^{\omega(k)}Y/k$ times the sum of
+$b_d^2 b_f^2$ for the corresponding ordered pairs. Summing the latter
+over all numerators and denominators gives exactly $Q^2$. Since
+$3^{\omega(k)}k/\varphi(k)\le K(D)$, the second bound follows.
+
+The Fourier transform of $W$ is
+$\widehat W(y)=\sin(2\pi y)/(2\pi y(1-4y^2))$, by continuity at the
+removable singularities. Poisson summation applied to each frequency
+gives the main term stated in the lemma and an error bounded, after
+division by $H$, by
+\[
+ \frac2P\sum_{p\in\mathcal P}\left|
+     \sum_{r>0} B_{k(r)}f_r(p)e(Xr/p)\right|,
+ \qquad f_r(m)=\frac{P}{m}\widehat W(Hr/m).
+\]
+Here $r=h/k(r)$ runs over all positive reduced fractions with
+$k(r)\le Y$, including the positive integers. Absolute convergence
+follows from the cubic decay. Cauchy's inequality in $p$, followed by
+extending the sum of squares to all integers $m\in[P,2P]$, bounds this
+by $2\sqrt{3/u}$ times the square root of
+\[
+  \frac1P\sum_{P\le m\le2P}
+    \left|\sum_{r>0} B_{k(r)} f_r(m)e(Xr/m)\right|^2 .
+\]
+The Brun--Titchmarsh inequality for modulus one
+\cite[Theorem 2 and (1.12)]{MV}, allowing one prime at $P$, gives $\#\mathcal P\le2P/\log P+1\le3P/u$.
+
+Put $V_r=\min(1,4/(ar)^2)$. Then $|f_r|\le V_r$ and
+$|m f'_r(m)|\le3 V_r$. To see this, for $y<1$ use
+$|\widehat W(y)|\le1$ and $|\widehat W'(y)|\le
+2\pi\int|v| W(v)\,\dd v=\pi-4/\pi<2$. For $y\ge1$ differentiate the
+formula above, using $4y^2-1\ge3y^2$, to obtain
+$|\widehat W(y)|+y|\widehat W'(y)|\le y^{-2}$.
+The diagonal of the last mean square is at most
+\[
+ (1+1/P)\sum_{k\le Y}|B_k|^2 (2k/a)^2\sum_{h\ge1}h^{-2}
+ \le 8 YK(D)Q^2/a^2
+\]
+by \eqref{eq:freq}. We now estimate the off-diagonal.
+
+For $r\ne r'$ put $T=X|r-r'|/P$. On every subinterval of $[P,2P]$,
+\begin{equation}\label{eq:vdc}
+ \left|\sum_m e(X(r-r')/m)\right|
+ \le16\left(\sqrt T+\frac P{\sqrt T}\right).
+\end{equation}
+It suffices to take the positive sign. Set
+$\delta=\sqrt T/(3P)$. If $\delta\ge1/2$, count terms trivially.
+Otherwise the derivative of the phase is increasing, has range of
+length at most $T/P$, and has derivative at least $T/(4P^2)$.
+Split its range at all $j\pm\delta$ for integers $j$. There are at
+most $T/P+2$ pieces of either kind. A piece within $\delta$ of an integer
+contains at most $8\delta P^2/T+1$ summation points. On each other
+piece the first derivative estimate gives at most $1/\delta$.
+Indeed the successive phase increments are monotone and lie between
+$j+\delta$ and $j+1-\delta$. Telescope using
+$1/(1-e(\text{increment}))$, of constant real part $1/2$. The two
+endpoints and the variation of the imaginary part cost at most
+$\csc(\pi\delta)+\cot(\pi\delta)=\cot(\pi\delta/2)\le1/\delta$.
+A singleton costs at most one. Substitution gives \eqref{eq:vdc}.
+
+The supremum plus total variation of $f_r f_{r'}$ is at most
+$(1+6\log2)V_rV_{r'}<6V_rV_{r'}$. By summation by parts,
+\eqref{eq:vdc}, $H^2\le X\le2H^2$ and $|r-r'|\ge1/Y^2$, the
+normalized cross term before multiplication by $|B_{k(r)}B_{k(r')}|$
+is bounded by
+\[
+ 192 V_r V_{r'}\left[
+  \frac{\sqrt H}{P}(\sqrt{ar}+\sqrt{ar'})
+       +\frac{Y}{\sqrt H\sqrt a}\right].
+\]
+Finally, by comparison with integrals of decreasing functions,
+\[
+ \sum_r |B_{k(r)}| V_r \le 8 QY/a,\qquad
+ \sum_r |B_{k(r)}| V_r\sqrt{ar} \le 17 QY/a.
+\]
+For fixed $k$ use $v=ah/(2k)$ and the majorants
+$\min(1,v^{-2})$ and $\sqrt2\min(1,v^{-3/2})$, of integrals
+$2$ and $3\sqrt2$ on the positive half-line, then use \eqref{eq:freq}.
+Since $192\cdot2\cdot8\cdot17<10^5$ and $192\cdot8^2<10^5$, the
+off-diagonal is bounded by the corresponding term in braces times
+$Q^2$. This proves the lemma.
+\end{proof}
+
+\section{The finite range by validated inequalities}\label{sec:finite}
+
+\begin{proposition}\label{prop:finite}
+For every real $x$ with $35\le L\le600$ there is a choice of
+weights in Lemma~\ref{lem:charge} with $L\le\ell\le L+3/8$,
+$Z_2=e^{0.22\ell}$ and $\ell-\mathcal B>0.005$.
+\end{proposition}
+
+We prove the proposition on closed panels $[L_0,\ell]$.
+The only prime-sum input for constructing the groups is Axler's
+explicit estimate \cite[Proposition 7]{Axler}.
+
+\subsection{Prime groups and their masses}
+
+The mesh is $1/B$, where $B$ is $64$ or $128$ throughout any one
+calculation. A group of primes comes with bounds $a\le\log p\le b$
+on this mesh, an upper bound $m$ for $\sum 1/p$, upper and lower
+bounds $M^+,M^-$ for $\sum 1/(p-1)$, and an upper bound $v$ for
+$\max 1/(p-1)$. All sums in these definitions are over that group.
+For $p\le e^{18}$ we sieve the integers through $65\,659\,969$
+and group primes in intervals of length $1/B$ in log coordinates.
+Each prime below $2000$ starts a fresh group. The last such group
+can also include primes at least $2000$ in the same mesh interval.
+All endpoints
+$\lfloor e^{j/B}\rfloor$ in this computation are checked by enclosing
+the exponential in both directions.
+
+For the other primes let $\mathfrak M$ be the Meissel--Mertens
+constant and put
+\[
+ s(p)=\exp\left(\sum_{q<p}\frac1q-\mathfrak M\right).
+\]
+
+For $y\ge46\,909\,074$ Axler's bound is
+\[
+ \left|\sum_{p\le y}\frac1p-\log\log y-\mathfrak M\right|
+ \le E(\log y),\qquad
+ E(u)=\frac1{20u^3}+\frac3{16u^4}.
+\]
+
+The bound also applies at a prime from the left for primes above
+$e^{18}$. Since $yE(y)/(1-E(y))<0.00021$ for $y\ge18$, both $s(p)$
+and $s(p)\exp(1/p)$ are within $0.00021$ of $\log p$.
+The increasing values $s(p)$ tend to infinity. Group them according
+to $i/B\le s(p)<(i+1)/B$, starting at $i=18B$, including in the
+first group any values below $18$ for the primes under consideration.
+These are consecutive groups in the ordinary prime order, even
+though their log enclosures may overlap.
+
+Take $a=(i-1)/B$, $b=(i+2)/B$, $g=e^{-a}$, and
+\[
+ \varepsilon_i=g+0.000012\,\mathbf 1_{i=18B}.
+\]
+The actual reciprocal mass is between
+$\log(1+1/i)-\varepsilon_i$ and $\log(1+1/i)+\varepsilon_i$.
+Indeed the cumulative sum at a crossing exceeds its target by at
+most the reciprocal of the crossing prime. The inclusive bound just
+proved makes that reciprocal at most $g$ at either crossing. Both
+excesses lie in $[0,g]$, so their difference in absolute value is
+at most $g$. The initial endpoint has error at most
+$E(18)<0.000012$ instead. Take the upper mass bound for $m$, the
+lower one for $M^-$, $M^+=m/(1-g)$ and $v=g/(1-g)$.
+The first two and three terms of the alternating series for
+$\log(1+1/i)$ give lower and upper bounds respectively.
+The value of $\mathfrak M$ itself is never needed. Both endpoints
+are nondecreasing in group order, including the transition from the
+last ordinary mesh interval to the first group defined by $s(p)$.
+The implementation checks this and takes maxima when forming
+upper endpoints of combined bins.
+
+\subsection{Computing the Gram entries}
+
+For the earlier groups permitted at a marked prime and a fixed
+parameter $c\ge0$, set
+\[
+ F(s)=\sum_{d}\frac{\mu^2(d)}{\varphi(d)}
+ \frac{\mathbf 1_{\log d\le s}}{1+c\exp(3(\log d-s))}.
+\]
+Here $d$ has all its prime divisors in the permitted groups.
+This is a nondecreasing function of $s$, zero for $s<0$. With
+$r=\log R$ and $c=c(R)$ from Lemma~\ref{lem:local}, or $c=0$ in
+the bilinear calculation, the $G$ of Lemma~\ref{lem:gram} is $F(r)$.
+The parameter $c$ is held fixed in every shifted argument.
+
+We tabulate lower and upper bounds $F^-(s), F^+(s)$ on the mesh.
+Before any primes are admitted the only term is $d=1$.
+To add a prime group let $\sigma_j$ be the elementary symmetric sum
+of degree $j$ in its numbers $1/(p-1)$. Then
+\[
+ \frac1{j!}\prod_{k=0}^{j-1}(M^--kv)_+
+ \le \sigma_j\le \frac{(M^+)^j}{j!}.
+\]
+For the lower bound choose distinct primes successively in order.
+At step $k$ the total forbidden mass is at most $kv$.
+The contribution for degree $j$ to the updated table is bounded
+below by the lower coefficient times $F^-(s-jb)$ and above by the
+upper coefficient times $F^+(s-ja)$. Use the previous table on
+the right in both cases. Degree zero retains the previous value.
+The computation stops at the number of primes when known, or
+when further shifts are out of range. For a group of more than one
+prime it may stop after a small upper coefficient and double that
+coefficient on the upper side. This is valid because such groups
+have $M^+<1/2$, and the true function is nondecreasing. Singletons
+are handled exactly through degree one.
+
+Both bounding tables are nondecreasing in the argument. This holds
+initially by monotonicity of the exponential and of directed rounding.
+Each update is a sum of shifted copies, extended by zero at negative
+indices, with nonnegative coefficients independent of the argument.
+The summands are evaluated in the same degree order at all indices.
+The degree cutoff can only add nonnegative terms at larger indices.
+Updating in descending index order ensures that every shifted term
+still comes from the old table. The implementation also checks
+monotonicity after every update.
+
+For a constrained prime $q$ write $u=\log q$. If $F_{\bar q}$ omits
+the prime $q$, then
+\[
+ F(s)=F_{\bar q}(s)+(q-1)^{-1}F_{\bar q}(s-u),
+ \qquad J_q=\frac{q}{q-1}F_{\bar q}(r-u).
+\]
+Thus
+\begin{equation}\label{eq:entry-comparison}
+ F(r-u)\le J_q\le
+ \min\left(F(r), F(r-u)+\frac{F(r-u)-F(r-2u)}{q-1}\right).
+\end{equation}
+For example, $J_q(r)=F(r-u)+(F(r-u)-J_q(r-u))/(q-1)$
+when the argument of $J_q$ is displayed. The lower bound follows
+from monotonicity, as does $J_q\le F(r)$.
+The same lower comparison applied twice gives
+$H_{qv}\ge F(r-\log q-\log v)$ for distinct primes.
+
+\subsection{A numerical upper bound for the minimum}
+
+We bound the maximum in \eqref{eq:gram-exact} to obtain an upper
+bound for the \emph{minimum} of the sieve norm without rounding the
+optimizing coefficients.
+
+Merge consecutive groups of eligible smaller primes into fine
+bins $i$ of width $2/B$ in the lower endpoint coordinate. Include
+a bin if its lower endpoint $a_i\le r$, using all its reciprocal mass
+for an upper bound, even if it straddles $r$. Write $b_i,m_i,v_i$
+for the upper log endpoint, upper reciprocal mass and upper bound on
+$1/(q-1)$ in that bin. Set
+\begin{align*}
+ h_i&=F^-(r-2b_i), \qquad f_i=F^+(r-a_i),\qquad g=1/F^-(r),\\
+ j_i&=\min(F^+(r), f_i+(f_i-h_i)v_i),\\
+ D_i&=\left(Ag-\frac{(A-\sqrt{b_i})_+}{j_i}\right)_+,\qquad
+ t_i=\frac{m_i j_i}{1-v_i h_i/j_i}.
+\end{align*}
+Then $J_q\le j_i$ and $\Delta_q\le D_i$ for every constrained $q$
+in bin $i$. The denominator defining $t_i$ is checked positive.
+
+Merge the fine bins in turn into wider bins $I$ of width $c_*/B$,
+again by lower endpoint. Denote
+\[
+ B_I=\max_{i\in I}b_i,\quad J_I^*=\max_{i\in I}j_i,\quad
+ C_{IJ}=\left(g-\frac{F^-(r-B_I-B_J)}{J_I^* J_J^*}\right)_+ .
+\]
+Let $x_i=\sum_{q\in i}\alpha_q$ and $X_I=\sum_{i\in I}x_i$.
+The expression being maximized in \eqref{eq:gram-exact} is at most
+\begin{equation}\label{eq:compressed}
+ 2\sum_i D_i x_i-\sum_i\frac{x_i^2}{t_i}+\sum_{I,J} C_{IJ} X_I X_J .
+\end{equation}
+Indeed the off-diagonal terms are bounded by the entry comparisons
+and nonnegativity. To include equal primes in the final double sum
+one must still allow for the missing $H_{qq}$ term in
+\eqref{eq:gram-exact}. For $q$ in $i\subset I$ this costs at most
+$h_i\alpha_q^2/j_i^2$, since
+$g-C_{II}\le F^-(r-2B_I)/(J_I^*)^2\le h_i/j_i^2$.
+The remaining negative diagonal has magnitude at least
+\[
+ \sum_{q\in i}\frac q{j_i}\left(1-\frac{v_i h_i}{j_i}\right)\alpha_q^2
+ \ \ge\ x_i^2/t_i
+\]
+by Cauchy's inequality, using $1/q\le v_i$.
+
+Put $T_I=\sum_{i\in I}t_i$, $d_I=\sum_{i\in I}t_iD_i$,
+$T=\operatorname{diag}(T_I)$, $K=T^{1/2}CT^{1/2}$ and
+$v=T^{-1/2}d$. If all $D_i=0$, the original unconstrained vector
+is feasible and we can stop. Otherwise the check requires
+\[
+ \eta=\max_I \frac{1}{B_I}\sum_J C_{IJ}T_J B_J<1.
+\]
+The symmetric matrix $K$ has operator norm at most $\eta$, by the
+weighted row bound with vector $T^{1/2}(B_I)_I$. The maximum of
+\eqref{eq:compressed} is at most
+\begin{equation}\label{eq:neumann}
+ \sum_i t_iD_i^2+\sum_{k=1}^6 v^t K^k v+
+       \frac{\eta}{1-\eta}\,v^t K^6 v .
+\end{equation}
+To see this, first drop the nonnegativity constraint on $x_i$.
+For fixed $X_I$, completing squares shows that the first two
+terms of \eqref{eq:compressed} have maximum
+$\sum_i t_iD_i^2-\sum_I(X_I-d_I)^2/T_I$.
+Maximizing in $X$ now adds
+$v^t((1-K)^{-1}-1)v$ to $\sum_i t_iD_i^2$.
+Expand in a Neumann series and use
+$|v^tK^{6+j}v|\le\eta^j\|K^3v\|^2$. The code starts with $d$,
+computes $z=Cd$, adds $d^tz$ and $z^tTz$, and replaces $d$ by
+$Tz$. Three iterations give the six displayed terms.
+Finally add $A^2g$ to \eqref{eq:neumann}. Call the resulting bound
+$\mathcal Q$.
+
+\subsection{Intervals of logarithms}
+
+For any panel $[L_0,\ell]$ in this section or
+Section~\ref{sec:lower} we have $N\ge e^{14}>2^{14}$ and
+\[
+ L_0-\frac1B<L_0-\frac1{2N-1}\le\log H\le\ell,\qquad
+ e^{0.693}<2-2^{-14}<\frac{2H}{N}.
+\]
+Here $B\le128$ and $\log(1-v)\ge-v/(1-v)$ for $0\le v<1$.
+The exponential bound follows by summing the Taylor series through
+degree ten and adding twice the term of degree eleven. In particular
+these inequalities use no restriction on the fractional part of $x$.
+
+Process all groups with lower endpoint $a<\ell$ in order. Put
+\[
+ z_*=\frac1B\max\left(\frac{15B}4,\lfloor 0.03 B\ell\rfloor\right).
+\]
+Groups with $a<z_*$ are small. For the term indexed by $p$, take
+$A^2=\ell$ in those groups and $A^2=\ell-a$ otherwise. For a group
+with upper endpoint $b$ use
+\[
+ r=\frac1B\left\lfloor\frac{B L_0+\lfloor0.693B\rfloor-B b}{2}
+                 \right\rfloor .
+\]
+This gives $1\le R=e^r<e^{\ell/2}$ and $R^2\le2H/p$.
+
+Indeed $b\ge\lceil B\log2\rceil/B$ and $b\le\ell+2/B$. Thus
+the numerator before division by two is nonnegative even for a
+panel of width $3/8$, and $2r<\ell$.
+
+The local contribution after division by $H$ is bounded by
+$m\mathcal Q$. We use just $A^2/F^-(r)$ for small groups.
+If $r<10$, we verify $a>10$ so that all primes up to $R$ are
+permitted, and use full tables with the corresponding value of $c$.
+
+For a non-small group with $a<0.22\ell$ add the prime-square estimate,
+using the same formula for $r$ with $2b$ instead of $b$. The code
+checks $r\ge10$. The cost is at most $m v b/F^-(r)$, by using
+$A^2=b$, no constraints and $\sum1/p^2\le mv$. Add also
+\eqref{eq:power-tail} with $H$ replaced by $e^{L_0-1/B}$.
+Including all of a group crossing an upper cutoff only increases
+these estimates.
+
+\subsection{Replacing some groups by the bilinear bound}
+
+Starting at $L=200$ we permit a second estimate. Group the marked
+prime groups in intervals of length $\lfloor2B/3\rfloor/B$ in the
+lower endpoint coordinate. Each such block contains a consecutive
+set of primes. Let $u,u'$ be its lowest and highest log enclosures,
+and $M$ the sum of the reciprocal mass bounds.
+The alternative is allowed only if
+\[
+ u\ge100,\quad u'-u\le0.69<\log2,\quad
+ u\ge0.60\ell,\quad u'\le0.96\ell .
+\]
+Take \emph{common} coefficients for the whole block, with
+$A^2=\ell-u$ and $r$ on the mesh, $0\le r<u$, $2r<L_0-1/B$.
+Then $R=e^r$ is below every marked prime in the block. The earlier
+groups contain all primes up to $R$. Use the full table $F$ with
+$c=0$ and the same conditions \eqref{eq:one-prime} to obtain a
+common norm bound $\mathcal Q_0$. This choice still satisfies
+Lemma~\ref{lem:charge}.
+
+Put $D=2r$, $h=L_0-1/B$, $z=h-u$. By Lemma~\ref{lem:bilinear}
+the contribution of this entire block is at most
+\begin{equation}\label{eq:bulk-option}
+ \mathcal Q_0\left(M+\sqrt{\frac{12}u
+ \left(8e^{D-2z}K(D)+10^5
+ \left(e^{2(D-z)+\ell/2-u}+e^{3D-2z+u/2-h}\right)\right)}\right),
+\end{equation}
+with $K(D)$ as defined there. The program takes the smaller of this
+estimate and the sum of the local estimates for the block.
+It chooses $r$ by a short search using $1/(2r+2.6)$ as an approximate
+proxy for the reciprocal sieve denominator. Only the bound
+\eqref{eq:bulk-option} at the selected admissible $r$ is used in the
+proof. No accuracy of the search is needed. Blocks with no alternative
+use the local estimate.
+
+\subsection{Verification and conclusion}
+
+The programs in \texttt{certificate/} implement these inequalities.
+The file \texttt{p2\_numeric.hpp} constructs the prime groups and the
+tables. The file \texttt{p2\_gram.hpp} computes \eqref{eq:neumann}.
+The optional estimate \eqref{eq:bulk-option} is in
+\texttt{p2\_bulk.hpp}. The driver \texttt{bridge.cpp} adds the
+contributions and subtracts their sum from $\ell$.
+All mesh coordinates are integers scaled by powers of two.
+The arithmetic uses IEEE 754 binary64 with upward rounding.
+Lower operations are computed by negating a corresponding upward
+operation, for instance $u/y$ from below by $-((-u)/y)$.
+The predecessor of the upward rounded square root gives a lower
+bound. The build script disables contraction and fast arithmetic
+transformations and enables rounding-mode access.
+The program tests dynamic rounding and IEEE gradual underflow at
+startup. This matters because a table entry can involve $e^{-903}$.
+Exponential boundaries
+are computed by MPFR at 128-bit precision with directed conversion,
+and similarly for lower bounds on logarithms in primorial comparisons.
+For the optional estimate exponentials of nonpositive mesh points
+are tabulated by repeated upward multiplication from an upper bound
+on $\exp(-1/(2B))$. A primorial whose logarithm is not certified
+to exceed $D$ is included when bounding $K(D)$.
+
+Each row of the following schedule partitions the entire indicated
+closed interval into the stated number of closed subintervals of
+equal width. The last column gives a strict lower bound for the
+minimum verified difference $\ell$ minus the total estimated cost
+after division by $H$.
+\[
+\begin{array}{c|r|c|r|r|c}
+ [L_0,\ell]\ \text{range}&B&\text{width}&c_*&\text{count}&
+ \text{difference}\\ \hline
+ {[35,180]}&128&1/4&48&580&0.0103\\
+ {[180,200]}&128&1/8&48&160&0.0052\\
+ {[200,300]}&64&1/4&48&400&0.0090\\
+ {[300,450]}&64&3/8&96&400&0.0084\\
+ {[450,600]}&64&3/8&160&400&0.0233
+\end{array}
+\]
+Each line of output stores the component bounds and the lower margin
+as exact hexadecimal floating-point values.
+The script \texttt{verify.py} parses these as rational numbers, checks
+contiguity, all schedule parameters and the final subtraction, and
+reports the minimum in each range. Every difference is strictly
+greater than $0.005$. This proves Proposition~\ref{prop:finite}.
+
+\section{Small arguments and strict endpoints}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For $14\le L\le35$ there are weights in Lemma~\ref{lem:charge}
+with $L\le\ell\le L+1/8$, $Z_2=e^{0.45\ell}$ and
+$\ell-\mathcal B>0.005$. For $L<14$ one has $\mathcal N(x)\ge1$.
+\end{proposition}
+\begin{proof}
+\emph{The lower logarithmic range.} Partition $[14,35]$ into $168$ closed intervals $[L_0,\ell]$ of
+width $1/8$. Apply Section~\ref{sec:finite} with $B=128$,
+$z_*=2$, fine width $2/B$ and $c_*=24$. Use the local estimate
+only. We make two changes for the smaller logarithms.
+
+First, use $Z_2=\exp(0.45\ell)$ in Lemma~\ref{lem:charge} and
+\eqref{eq:power-tail}. The condition $0.45<1/2$ keeps any repeated $p_2>e^{\ell/2}$ in the large-square correction. Include the small-square estimate for
+every non-small group whose lower log endpoint $a$ satisfies
+$100a<45\ell$, even when its upper endpoint is beyond that cutoff.
+This includes every required prime with $p<Z_2$.
+The radius formula uses the upper log endpoint for the entire
+group, both for $p$ and for $p^2$.
+
+Second, maintain all three tables corresponding to
+$c=1.55,0.64,0.546$ using only the preceding prime groups at each
+step. Select the table for the appropriate $r=\log R$ separately for
+each prime term and prime-square term. This does not require a
+lower bound of $10$ on either $\log p$ or $\log R$.
+Here the radii are nonnegative on the log scale and the first
+radius satisfies $2r<\ell$, as checked in \texttt{lower/check.cpp}.
+
+In fact for the square terms $b<0.45\ell+3/B$, so that
+$L_0+\lfloor0.693B\rfloor/B-2b>0$. The inequalities for $H$ in
+Section~\ref{sec:finite} give $R^2\le2H/p$ and $R^2\le2H/p^2$,
+respectively.
+
+With these modifications the minimum lower margin over the
+$168$ intervals is
+\[
+ \frac{9436275956273}{70368744177664}>0.134 .
+\]
+
+The program \texttt{lower/check.cpp} produces these enclosures and
+\texttt{lower/verify.py} checks the constants, panel coverage and
+final subtractions by rational arithmetic.
+
+\smallskip
+\noindent\emph{A finite cover for real bases.}
+Let $M=1\,300\,000$. We have
+\[
+ e\le\sum_{j=0}^{5}\frac1{j!}+\frac7{4320}<\frac{68}{25},
+ \qquad(68/25)^{14}<M.
+\]
+Consequently $L<14$ implies $x+1<M$. For integers $k$ form the
+open intervals
+\[
+ I_k^-=(k^2,k(k+1))\quad(2\le k\le M),\qquad
+ I_k^+=(k(k+1),(k+1)^2)\quad(1\le k\le M).
+\]
+The lower interval at $k=1$ contains no integer and is unnecessary.
+
+Suppose each displayed interval contains an integer with
+$\Omega(m)\le2$. Put $k=\lfloor x\rfloor$. If $x^2\le k(k+1)$,
+a witness in $I_k^+$ satisfies
+$x^2\le k(k+1)<m<(k+1)^2\le(x+1)^2$. This covers $x=1$ and
+equality at the splitting point. If $x^2>k(k+1)$, take a
+witness in $I_{k+1}^-$. In this case
+\[
+ x^2<(k+1)^2<m\le(k+1)(k+2)-1
+ = k(k+1)+2k+1 < (x+1)^2.
+\]
+The non-strict inequality uses the integrality of $m$. Thus both
+endpoints of the target interval are excluded for every real base.
+
+For the finite check, sieve the integers through $2M+5$ by
+Eratosthenes. In each $(a,b)=I_k^\pm$ first search the table for
+an interior prime. Failing that, try primes $p\in[k/2,k]$ in
+descending order, seeking a prime $q$ in
+\[
+ \left[\left\lfloor\frac ap\right\rfloor+1,\,
+       \left\lfloor\frac{b-1}{p}\right\rfloor\right].
+\]
+The right endpoint is at most $(k^2+2k)/(k/2)=2k+4$, so the
+table suffices. A successful pair satisfies $a<pq<b$.
+The two programs in \texttt{support/real-extension/} construct
+their prime tables separately. The Python program
+\texttt{half\_intervals.py} takes the smallest available $q$
+and \texttt{halves.cpp} the largest. All products tested are below
+$2^{42}$. Each program finds $3\,222$ prime witnesses and
+$2\,596\,777$ products, accounting for all $2M-1=2\,599\,999$
+open intervals.
+\end{proof}
+
+\section{The infinite range via a continuous measure}
+\label{sec:ray}
+
+\begin{proposition}\label{prop:ray}
+For $L\ge600$ one can take $\ell=L$ and $Z_2=N^{0.03}$ in
+Lemma~\ref{lem:charge} and obtain $L-\mathcal B>0.0065$.
+\end{proposition}
+
+Set $Z=Z_2=N^{0.03}$. Take the primes $p<Z$ to be small and
+use singleton groups except in the common blocks specified below.
+There are no secondary sums $V_p$. We charge $L$ for each integer
+having a square divisor $p^2$ with $p\ge Z$.
+
+By the counting argument of \eqref{eq:power-tail}, this costs, per unit $H$,
+\begin{equation}\label{eq:largesquares}
+ L\left(\frac2{Z-1}+\frac{2e^{2L/3}}H\right)<0.000020 .
+\end{equation}
+Indeed the two majorants obtained with $H\ge0.999N$ decrease for $L\ge600$.
+
+The main issue is to make the sieve norm computation uniform in $L$.
+We may decrease the admissible weights $g_d$ in Lemma~\ref{lem:gram},
+at the cost of increasing the minimum. We construct a smaller measure
+whose total mass and all relevant one-prime and two-prime marginals
+are controlled by a single one-dimensional integral.
+Thus the numerical work on this half-line uses only fixed intervals,
+without extrapolation from the finite checks.
+
+\subsection{A continuous distribution on a logarithmic scale}
+
+Write $\gamma_E$ for Euler's constant. Define $\rho=0$ on $(-\infty,0)$,
+$\rho=1$ on $[0,1]$ and continue it continuously on $[0,\infty)$ by
+$u\rho'(u)=-\rho(u-1)$ for $u>1$. Put
+\[
+ j(u)=\int_0^{u_+}\rho(v)\,\dd v,\qquad
+ F(t,r)=t j(r/t)\quad(t>0).
+\]
+The identity $u\rho(u)=\int_{u-1}^u\rho(v)\,\dd v$ follows by
+differentiation and the initial data. A first zero is impossible, and
+$\rho$ is nonincreasing on $[0,\infty)$. For $u>1$ we have
+$\rho(u)\le\rho(u-1)/u$, which gives factorial decay.
+The function $F$ is nondecreasing in each argument, since
+$j(u)\ge u\rho(u)$ for $u\ge0$.
+
+Let $S_T$ have the distribution of the sum of the points of a Poisson
+process on $(0,T]$ with intensity $\dd v/v$. This notation can be
+realized using independent Poisson counts on each interval
+$(T2^{-i-1},T2^{-i}]$ and, given the counts, independent points with
+density proportional to $1/v$ there. The expected sum is $T$, so the
+sum is finite almost surely. Disjoint intervals give independent
+sums. The elementary Poisson generating function gives
+\[
+ \mathbb E e^{-z S_T}=
+ \exp\left(\int_0^T(e^{-zv}-1)\frac{\dd v}{v}\right)
+ \quad(z\in\mathbb R),\qquad
+ e^{\gamma_E}T\,\mathbb P(S_T\le r)=F(T,r).
+\]
+For the second formula, the transform $f(z)=\int_0^\infty
+e^{-zu}\rho(u)\,\dd u$ satisfies $-f'(z)=f(z)(1-e^{-z})/z$
+by the integral identity. Since $zf(z)\to1$ as $z\to+\infty$ and
+$\int_0^z(1-e^{-v})\,\dd v/v-\log z\to\gamma_E$, we get
+$f(0)=e^{\gamma_E}$ and the assertion by uniqueness of Laplace
+transforms and scaling. The last limit follows by writing the $m$th
+harmonic number as $\int_0^m(1-(1-v/m)^m)\,\dd v/v$.
+The difference integrand tends to zero and is bounded by one on
+$(0,1]$ and by $e^{-v}/v$ on $[1,m]$. Monotonicity of the endpoints,
+or integration over $(m,m+1)$, extends the limit to real $z$.
+
+For $y\ge2$ let
+\[
+ T(y)=e^{-\gamma_E}\prod_{q<y}(1-1/q)^{-1},
+ \quad T_q=T(q),\quad T_q^+=T_q q/(q-1).
+\]
+
+Here and below $q$ denotes a prime in products or sums indexed by primes.
+The cell $(T_q,T_q^+]$ is occupied with probability $1/q$,
+independently for distinct $q$. Its length in the measure $\dd v/v$ is
+$\log(q/(q-1))$. We use the bounds
+\begin{align}
+ |T(y)-\log y|&<0.0002\qquad(y\ge e^{18}),\label{eq:quant}\\
+ \log q&\le\lambda T_q\qquad(q\ge3),\qquad
+ \lambda=1.00001205 .\label{eq:shift}
+\end{align}
+The first also holds for the inclusive product. Indeed, by Axler's
+Proposition~7 as in Section~\ref{sec:finite} and the identity for the
+Meissel--Mertens constant,
+\[
+ \left|\log\frac{T(y)}{\log y}\right|
+ \le E(\log y)+\frac1{2(y-2)}.
+\]
+The last term bounds the remaining sum of
+$\sum_{k\ge2}1/(kq^k)$ by comparison with
+$\sum_{m\ge \lceil y\rceil}1/(2m(m-1))$.
+Writing the right side as $e_y$, we have
+$(\log y)e_y/(1-e_y)<0.0002$ by substitution at $e^{18}$
+and monotonicity. This proves both inequalities for large $y$.
+
+For $3\le q\le65\,659\,970$, \texttt{ray/bounds.cpp} checks
+\eqref{eq:shift} by a sieve and multiplication rounded down.
+The exceptional first prime 2 will be handled exactly.
+For $L\ge600$ and $q\ge Z$ we will repeatedly use that each endpoint of
+its cell divided by $L$ differs from $\log q/L$ by less than
+$\delta=4\cdot10^{-7}$.
+
+\subsection{Covering the small prime factors}
+
+When $p<Z$, choose $R^2=2H/p$ and use Lemma~\ref{lem:local}
+with $A^2=L$ and no one-prime constraints. Set
+$V(p)=\prod_{q<p}(1-1/q)$, using the same convention at real arguments.
+If $d$ is the product of the occupied prime labels $q<p$, then
+$\mathbb P(d=d_0)=V(p)/\varphi(d_0)$ for each allowed squarefree $d_0$
+before truncation. Consequently the available $G$ satisfies
+\[
+ V(p)G=\mathbb E\frac{\mathbf 1_{d\le R}}{1+0.546(d/R)^3}.
+\]
+For $p\ge3$, $\log d\le\lambda S_{T_p}+\log 2$ by \eqref{eq:shift}.
+The loss from one in this expectation is at most
+$\mathbb E(d/R)^{2/(\lambda T_p)}$, since $T_p\ge T_3>1$
+and $0.546<1$. The generating function and
+$e^{2u}-1\le u(e^2-1)$ on $[0,1]$ bound this by
+\[
+ \epsilon_p=\exp(6.4-0.96L/T_p)<1/2.
+\]
+Indeed $\log R-\log 2\ge0.483L$ and $T_p\le T(Z)\le(0.03+\delta)L$.
+At $p=2$ only the constant coefficient occurs and its excess cost
+is at most $0.546L/(2H^{3/2})$.
+
+The main cost telescopes because
+$V(p)/p=e^{-\gamma_E}(1/T_p-1/T_p^+)$.
+Since $1/(1-\epsilon_p)\le1+2\epsilon_p$, the excess for $p\ge3$
+is at most
+\[
+  2Le^{-\gamma_E}\int_0^{T(Z)}
+    \exp(6.4-0.96L/v)\frac{\dd v}{v^2}
+  =\frac{2e^{-\gamma_E}}{0.96}\exp(6.4-0.96L/T(Z)).
+\]
+In particular all small primes together cost at most
+\begin{equation}\label{eq:smalltotal}
+ L(1-V(Z))+10^{-8},\qquad
+ L V(Z)\ge\frac{e^{-\gamma_E}}{0.03+\delta}>18.71506.
+\end{equation}
+
+\subsection{A smaller admissible measure for the marked primes}
+
+For a marked prime $Z\le p<N^{0.94}$ let $T_*$ be the endpoint just
+before the group containing $p$, in the coordinates $T(y)$.
+For singleton groups this means $T_p$. For a common block beginning
+at $P$ it means $T(P)$. In the local case take $R^2=2H/p$ and
+$r=(1-\log p/L)/(2\lambda)$, so
+$\log R-\lambda r L=\tfrac12\log(2H/N)>0.34$.
+In the bilinear case choose any $r>0$ with $\lambda r L\le\log R$
+and use the unweighted norm $g_d=1/\varphi(d)$. We will use
+$\log R\ge10$ throughout this subsection.
+
+We exhibit a measure on the permitted $d\le R$ dominated by the
+available $g_d$. It suffices to multiply by the constant
+$\beta=0.999999$ the measure obtained as follows. Use the event
+$S_{T_*}\le rL$, with total mass scaled by $e^{\gamma_E}T_*$,
+and send the occupied cells of all odd primes to their squarefree
+product $d_o$. Distribute this mass between $d_o$ and $2d_o$ as
+described below. The distribution preserves every marked-prime
+indicator since $2<Z$.
+
+To verify domination, fix all points of the odd cells, of total
+sum $S_o$, and write $v=rL-S_o$. If $v<0$ there is no mass.
+Otherwise $\log d_o\le\lambda S_o$ and the required mass relative to
+the odd-prime product law is $\beta F(T_3,v)$, since
+$e^{\gamma_E}T_3=2$. In the bilinear case the first choice is
+available and the second is available for $v\ge\log2$. These suffice
+since $F(T_3,v)\le\min(v,2)$. In the local case put
+$B(u)=\mathbf1_{u\ge0}/(1+0.546e^{-3u})$. The combined capacity
+relative to the same law is at least
+\begin{equation}\label{eq:two}
+ B(v+0.34)+B(v+0.34-\log 2)\ \ge\ \beta F(T_3,v).
+\end{equation}
+For $v\ge5$ the deficit of the left side from two is at most
+$9\cdot0.546e^{-15}<2\cdot10^{-6}$. For $0\le v\le5$ the
+file \texttt{ray/bounds.cpp} checks the left endpoints against the
+right endpoints on a grid of spacing $1/1024$, using monotonicity.
+Splitting the mass in proportion to the two available capacities now
+works pointwise. More explicitly the unconstrained odd product has
+probability $2/(e^{\gamma_E}T_*\varphi(d_o))$. Conditional on the
+odd cells the remaining probability is $F(T_3,v)/2$. Multiplication
+by $e^{\gamma_E}T_*$ gives precisely the factor $F(T_3,v)$ against
+$1/\varphi(d_o)$. Integration over the odd configurations gives the
+claimed domination, since $\varphi(2d_o)=\varphi(d_o)$.
+
+Use the constructed measure in Lemma~\ref{lem:gram}, ignoring indices
+of zero mass. This is legitimate since $d=1$ has positive mass and,
+whenever $J_q>0$, the choice $d=q$ does too. The latter follows by
+taking just one point in the $q$ cell below $rL$, no other odd points,
+and giving positive mass to the odd choice. If $J_q=0$, the coefficient
+at $q$ is zero, and its constraint is automatic. Divisor sums are
+obtained by expanding the selected Ramanujan sums, with all unused
+Ramanujan coefficients set to zero.
+
+Write $\tau=T_*/L$ and divide the constructed masses by $\beta L$.
+In these normalized units denote the total by $G$, the marginal
+multiplied by $q$ by $J_q$, and the joint marginal multiplied by
+$qq'$ by $H_{qq'}$. For $s_q=T_q/L$ and $s_q^+=T_q^+/L$ we have
+\begin{align}
+ G&=F(\tau,r), \notag\\*
+ J_q&\le(1+2\cdot10^{-8})F(\tau,r-s_q), \label{eq:marg}\\*
+ H_{qq'}&\ge(1-4\cdot10^{-8})F(\tau,r-s_q^+-s_{q'}^+)
+ \quad(q\ne q').\notag
+\end{align}
+For the upper bound replace the occupation indicator by the count.
+For a Poisson count of mean $b$, weighting by the count is equivalent
+to inserting one independent point and multiplying by $b$, by
+$k\mathbb P(K=k)=b\mathbb P(K=k-1)$. Each inserted point costs at
+least $T_q$, and $q\log(q/(q-1))\le1+1/(q-1)$. For the lower
+bound require exactly one point in each of the two cells. The sum
+of all the other points is stochastically no greater than $S_{T_*}$,
+by adding back those cells. A single point in a cell contributes at most $T_q^+$
+to the sum. Moreover
+$(q-1)\log(q/(q-1))\ge 1-1/q$. The stated constants follow from
+$q,q'\ge e^{18}$.
+
+After replacing $A_p$ by $A=A_p/\sqrt L$ and $\sqrt{\log q}$ by
+$\sqrt{\log q/L}$, the bound from the normalized Gram computation
+must be divided by $\beta$. This follows directly by rescaling the
+variables $y_d$ by $\sqrt L$ in the quadratic norm.
+
+\subsection{Where the bilinear estimate is used}
+
+Use the local construction for
+$0.03\le(\log p)/L<0.58$ and $0.90\le(\log p)/L<0.94$,
+with $A^2=1-(\log p)/L$ in normalized units.
+Split the log interval $[0.58L,0.90L)$ into
+$\lceil0.32L/0.68\rceil$ equal half-open intervals of length
+$b\in[0.67,0.68]$. Treat each interval $[u,u+b)$ as one group.
+For $t_0=u/L$ take common coefficients with $A^2=1-t_0$ and set
+\begin{align*}
+ \eta(t_0)&=\min\big((t_0-0.564)/2,\ 0.5504-0.6t_0\big),\\
+ D&=2\log R=L d(t_0),\qquad
+ d(t_0)=1-t_0+\eta(t_0)=\min(0.718-0.5t_0,\ 1.5504-1.6t_0).
+\end{align*}
+In all these groups $10<\log R<0.22L$, so every prime up to $R$
+precedes the group. We may take $r=d(t_0)/(2\lambda)$, or decrease it.
+The normalized $F(\tau,r)$ and its shifts then equal the positive parts
+of their second arguments since $\tau>0.55$.
+
+We record the relative error of Lemma~\ref{lem:bilinear}.
+For all $D\ge0$ one has $K(D)<\exp(9+D/4)$, since
+\[
+ \prod_{p\le200}\max\left(1,\frac{3p}{(p-1)p^{1/4}}\right)<e^9
+\]
+and the omitted factors before taking the maximum are less than one.
+The check is included in \texttt{ray/bounds.cpp}. By the two linear
+pieces above, throughout $0.58\le t_0\le0.90$,
+\[
+ 1.25\eta-0.75(1-t_0)\le-0.062,\qquad
+ 2\eta+0.5-t_0\le-0.064,\qquad
+ 3\eta-t_0/2\le-0.064 .
+\]
+For the last comparison the maximum is at the intersection of the
+pieces. Using $L-0.001<\log H<L$ gives
+\[
+ (\mathcal E L)^2\le\frac{12L}{0.58}
+   (8e^{9.002-0.062L}+2\cdot10^5 e^{0.003-0.064L})
+ <(0.0004)^2 .
+\]
+The terms decrease from $600$. Axler's estimate from both sides gives
+$\sum_{e^u\le p<e^{u+b}}1/p\ge b/(u+b)-2E(u)>0.65/L$.
+Thus multiplying the estimated reciprocal-prime cost by $1.0007$
+absorbs the error. Every marked prime in each block uses the same vector.
+
+\subsection{Primes near the upper cutoff}
+
+Take $A_p^2=\log(N/p)$ for $N^{0.94}\le p<N$. First assume
+$p\le H$ and set $R^2=H/p$. Then $1\le R<Z$ and there are
+no constrained smaller primes. We use a variant of the local norm.
+In the Poisson expansion of Lemma~\ref{lem:local},
+for any fixed reduced fraction of denominator $d$ the other lifted
+fractions, including nonzero integer translates, are at distance at
+least $1/(dR)$ and at mutual distances at least $1/R^2$.
+The off-diagonal absolute row sum is therefore bounded by
+\[
+ \frac1{3\pi}\sum_{k\ge0}(R/d+k)^{-3}
+ \le 0.128(d/R)^2.
+\]
+Here $|\widehat W(y)|\le1/(6\pi|y|^3)$ for $|y|\ge1$.
+
+For $s\ge1$ write $s^2\sum_{k\ge0}(s+k)^{-3}$ as the integral
+of $v^2 e^{-v}/(2s(1-e^{-v/s}))$ over $v>0$. The integrand
+decreases with $s$ since $e^u\ge1+u$. The bound follows with
+$s=R/d$ from $\zeta(3)/(3\pi)<0.128$.
+
+Absorbing this error into the diagonal bounds the available mass below by
+\begin{align*}
+ \sum_{d\le R}\frac{\mu^2(d)}{\varphi(d)(1+0.128(d/R)^2)}
+ &\ge \sum_{d\le R}\frac{\mu^2(d)}{\varphi(d)}-0.256\\
+ &\ge \sum_{m\le R}\frac1m-0.256
+ >\log R+0.05.
+\end{align*}
+The first line uses the estimate for $\sum d^2/\varphi(d)$ in
+Lemma~\ref{lem:bilinear}. For the second, the sum of $1/m$ over
+positive integers with a fixed squarefree radical $d$ equals
+$1/\varphi(d)$. Also
+$\sum_{m\le R}1/m-\log R\ge1-\log2$ by monotonicity of
+$\sum_{m\le k}1/m-\log(k+1)$. Since $L-\log p<2\log R+0.001$,
+the minimum norm $A_p^2/G$ is less than two. The contribution
+to $\mathcal B$ is therefore at most $2/p$, including $p=H$.
+
+If $H<p<N$, take $R=1$ and $U_p(b)=A_p$. There is at most one
+such prime since $N-H=1/2$. The conditions
+\eqref{eq:head}--\eqref{eq:one-prime} hold, and the cost is at most
+\[
+ \frac{\log(N/p)}H\left(\frac{2H}p+1\right)
+ <\frac{3}{2H^2}<\frac2p.
+\]
+Here $\log(N/p)<\log(1+1/(2H))<1/(2H)$ and $p<H+1/2$ with
+$H>2$. Thus the bound $2/p$ holds over the entire last range.
+Integrating $\dd v/v$ on the scaled cells, each of mass at least
+$1/p$, bounds their combined contribution by
+$2\log((1+\delta)/(0.94-\delta))$.
+
+\subsection{A fixed certificate for the infinite range}\label{sec:raycheck}
+
+We detail the enclosure, including the treatment of cells crossing
+a grid boundary. Write $\varepsilon=4.01\cdot10^{-7}$ for the
+computational padding. Use $v\in[T_p/L,T_p^+/L]$ for the outer
+variable. A bound for a marked prime that is valid at every such $v$
+can be integrated against $\dd v/v$ instead of charging $1/p$.
+We integrate over the intervals $[0.03,0.12]$, $[0.12,0.58]$,
+$[0.58,0.90]$ and $[0.90,0.94]$, each extended by $\varepsilon$
+at both ends. Overlap only increases the upper bound.
+A geometric grid from the left has next point $v+v/8192$,
+capped at the right endpoint. The nodes actually used are the rounded
+binary64 values, so all cells have shared endpoints.
+
+On a panel $[l,h]$ use $t_-=l-\varepsilon$, $t_+=h+\varepsilon$.
+In the local case use
+\[
+ A_-^2=1-t_+,\quad A_+^2=1-t_-,\quad
+ \tau_-=t_-,\quad\tau_+=h,\qquad
+ r_-=\frac{A_-^2}{2\cdot1.0000121},\quad
+ r_+=\frac{A_+^2}{2\cdot1.000012}.
+\]
+For the bilinear case first subtract $0.68/600$ from $t_-$ to
+allow for the width of the common block. Use these same bounds for $A^2$,
+replace $r_-$ and $r_+$ by the same lower value
+$d(t_+)/(2\cdot1.0000121)$ rounded down, and evaluate $F$ with
+$\tau_-=0.55,\ \tau_+=0.56$. These are just evaluation parameters
+because $F(\tau,r)=r$ for $0\le r\le\tau$. For each block we are bounding
+its \emph{minimum} at the fixed common $A$ and allowed radius.
+Any smaller virtual radius gives a valid upper bound on that same
+minimum at every outer integration point. A single minimizing vector for the full block consequently satisfies
+every panel bound. We use that vector in Lemma~\ref{lem:bilinear}.
+Set $g=1/F(\tau_-,r_-)$.
+
+For a constrained $q$ distribute its reciprocal mass proportionally
+to $\dd w/w$ in its cell $[T_q/L,T_q^+/L]$. Each unit of log length
+receives density at most one. Cells with $J_q=0$ can be ignored.
+All the contributing cells lie between $0.03-\varepsilon$ and
+$\min(\tau_+,r_++\varepsilon)$, using the evaluation convention for
+the bilinear case, where the second term wins. The inner grid has
+successive ratio $1+1/4096$ with the last interval cut short.
+For a fine bin $[a_i,b_i]$ use
+\begin{align*}
+ m_i&=\log(b_i/a_i),\qquad
+ j_i=(1+2\cdot10^{-8}) F(\tau_+,r_+-a_i+\varepsilon),\\
+ t_i&=1.00000004\,m_i j_i,\qquad
+ D_i=\left(A_+ g-\frac{(A_--\sqrt{b_i+\varepsilon})_+}{j_i}\right)_+.
+\end{align*}
+The cell of $q$ has width at most $2\delta$, and in fact less than
+$\delta$ since $T_q^+-T_q=T_q/(q-1)$ and $q\ge e^{18}$.
+Thus \eqref{eq:marg} implies $J_q\le j_i$ wherever the cell meets
+the bin. Group every 32 consecutive fine bins together, with maxima
+$J_I^*=\max_{i\in I}j_i$ and $B_I=\max_{i\in I}(b_i+\varepsilon)$.
+Use
+\[
+ C_{IJ}=\left(g-
+ \frac{(1-4\cdot10^{-8})F(\tau_-,r_--B_I-B_J)}
+      {J_I^*J_J^*}\right)_+ .
+\]
+These data yield exactly the upper bound \eqref{eq:compressed}.
+Indeed, split each nonnegative variable $\alpha_q$ among the bins in
+the same proportions as its mass. Call the fractions $w_{qi}$.
+The off-diagonal coefficients are bounded by the displayed $C_{IJ}$
+at each pair of bins by \eqref{eq:marg}. For the diagonal, absorb
+$1/G$ directly into $q/J_q$ since $J_q/G\le1+2\cdot10^{-8}$ and
+$q\ge e^{18}$. The resulting negative diagonal in bin $i$ has
+absolute value at least
+\[
+ \frac{\sum_q w_{qi}q\alpha_q^2}{1.00000004\,j_i}
+  \ge \frac{(\sum_q w_{qi}\alpha_q)^2}{t_i}
+\]
+as $\sum_q w_{qi}/q\le m_i$. Adding the nonnegative entries of
+$C_{IJ}$ on the diagonal is harmless. This proves the claimed bound
+even when a prime cell straddles a boundary.
+
+We use \eqref{eq:neumann} together with the basic term $A_+^2g$,
+divide by the conservative lower factor $0.9999989<\beta$, and
+multiply by $1.000701$ on the bilinear range. The file
+\texttt{ray/ray.cpp} with arguments \texttt{8192 4096 32} returns
+the following upper bounds. The largest weighted row ratio is below
+$0.535$.
+\[
+\begin{array}{c|r|r}
+ \text{range before enlargement}&\text{panels}&\text{cost per }H\\\hline
+ {[0.03,0.12]}&11358&13.617417\\
+ {[0.12,0.58]}&12908&4.127022\\
+ {[0.58,0.90]}&3600&0.753184\\
+ {[0.90,0.94]}&357&0.087099
+\end{array}
+\]
+Including the final range, the total marked cost is at most $18.70848$.
+Together with \eqref{eq:largesquares} and \eqref{eq:smalltotal},
+this proves a saving of more than $0.0065$ against $L$.
+
+The file \texttt{ray/common.hpp} brackets $\rho$ and $j$ on a
+mesh of spacing $h=2^{-15}$ through 18. It uses their integral
+recurrences with the trapezoid rule and error $h^3/2$ on each
+step. Indeed $|\rho'|\le1$, $|\rho''|\le2$ on smooth pieces and the
+second derivative of $\rho(u-1)/u$ for $u>1$ has magnitude at most
+six. All derivative breakpoints are mesh nodes. Lower bounds are
+clipped at zero for $\rho$ and the preceding value for $j$,
+and upper bounds at the preceding value for $\rho$ and $e^{\gamma_E}$
+for $j$. Between nodes concavity of $j$ puts it between the chord
+and the chord plus $h^2/8$. All evaluations use monotonicity of $F$
+in each input. Log widths are bounded by the first three terms of
+$\log(1+u)$ or by $u$ itself. The use of directed rounding follows
+Section~\ref{sec:finite}. For $q,q'\ge e^{18}$ we have
+\[
+ \frac1{q-1}<1.53\cdot10^{-8},\quad
+ (1-1/q)(1-1/q')>1-3.05\cdot10^{-8},\quad
+ \left(1-\frac{1+2\cdot10^{-8}}{q}\right)^{-1}<1+1.53\cdot10^{-8}.
+\]
+Consequently the code's factors $1+2\cdot10^{-8}$, $0.99999996$
+and $1.00000004$ enclose the needed quantities even after conversion of
+each literal to a neighboring binary64 number. In particular a slightly
+smaller representation of the last factor still suffices for the
+diagonal comparison. The gap $10^{-9}$ between $\delta$ and
+$\varepsilon$ absorbs rounding in the nominal range endpoints.
+The two bounds on $\lambda$ have slack $5\cdot10^{-8}$, and both
+the loss factor and bilinear multiplier have comparable or greater
+slack. An additional run with arguments
+\texttt{16384 8192 32} gives a saving above $0.009$ before the
+small-prime and square errors. The first run suffices.
+This completes the proof of Proposition~\ref{prop:ray}.
+
+\section{Proof of the theorem and computational record}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:lower} proves existence for $L<14$. For
+$L\ge14$, Propositions~\ref{prop:finite}, \ref{prop:lower} and
+\ref{prop:ray} cover all values of $L$, including the common endpoints.
+They give $\ell-\mathcal B>0.005$ with
+$\ell\le L+3/8<1.03L$. The weight estimate in
+Section~\ref{sec:projection} yields
+\[
+ \mathcal N(x)>H\left(\frac{0.005}{\ell}-\frac{0.2}{H^3}\right).
+\]
+Since $H>e^L/2$ and $Le^{-3L}$ decreases on this range,
+\[
+ \frac{L\,\mathcal N(x)}{H}
+ >\frac{1}{206}-1.6Le^{-3L}
+ >\frac{1}{206}-\frac{1.6\cdot14}{2^{42}}>\frac1{210}.
+\]
+This proves the quantitative assertion and hence existence for all
+remaining $x$. The two squares have weight zero.
+\end{proof}
+
+\paragraph{External results.}
+The prime estimates used as inputs are Axler's explicit inequality
+for the reciprocal sum over primes \cite[Proposition 7]{Axler} and the
+Brun--Titchmarsh inequality for modulus one
+\cite[Theorem 2 and (1.12)]{MV}. We use the classical identity for the
+Meissel--Mertens constant given in \cite[(5.2)]{Axler}, ordinary Fourier
+inversion and Poisson summation, elementary facts about Laplace transforms
+and independent Poisson counts, and finite-dimensional inner product
+identities. The probability model is used to construct a deterministic
+measure. There is no statistical inference about the integers being sieved.
+
+\subsection{Certified differences}
+
+The table gives a strict lower bound for $\ell-\mathcal B$ on
+each part of the finite calculation. Each partition covers the
+entire real logarithmic range indicated.
+\[
+\begin{array}{c|r|c|r}
+ \text{range of }L&\text{panels}&\text{least favorable panel}&
+ \text{difference exceeds}\\\hline
+ {[14,35]}&168&[14,14.125]&0.13409754\\
+ {[35,180]}&580&[179.75,180]&0.01038636\\
+ {[180,200]}&160&[199.875,200]&0.00525102\\
+ {[200,300]}&400&[200.25,200.5]&0.00903359\\
+ {[300,450]}&400&[300,300.375]&0.00841959\\
+ {[450,600]}&400&[450,450.375]&0.02333475
+\end{array}
+\]
+The minimum recorded lower bound among these 2,108 panels is
+$184753971525/35184372088832$. It exceeds the $0.005$ needed
+for the count. Section~\ref{sec:raycheck} gives the uniform difference
+above $0.0065$ on the half-line starting at $L=600$.
+
+\paragraph{Independent integer computation.}
+A second implementation uses fixed-point integers at scale
+$S=2^{48}$. Its matrix bound follows directly from
+\eqref{eq:compressed}. After completing squares at fixed coarse
+totals the unrestricted maximum is
+$\sum_i t_iD_i^2+d^t z_*$, where $z_*=C(d+Tz_*)$.
+Let $h=(B_I)_I>0$ be the vector in the row test, so $CTh\le\eta h$
+with $\eta<1$. For a computed iterate $z$ put
+\[
+ \epsilon=\max_I\frac{[C(d+Tz)-z]^+_I}{h_I},
+ \qquad z^+=z+\frac{\epsilon}{1-\eta}h .
+\]
+Then $C(d+Tz^+)\le z^+$, so the nonnegative inverse of $I-CT$
+gives $z_*\le z^+$. An upper bound for $\epsilon$ therefore suffices
+even if the earlier iterations were rounded.
+
+This calculation gives a minimum of $1464063982832/S$ over the
+same $2\,108$ panels. It uses a Dickman mesh of spacing $2^{-14}$
+and outer and inner step parameters $9\,000$ and $3\,584$.
+The corresponding difference on $L\ge600$, after both deductions,
+is at least
+\[
+ \frac{1793475284836}{S}-0.000020-10^{-8}>0.00635.
+\]
+Both calculations give the strict margin needed for the theorem.
+
+\subsection{Reproduction}
+
+The accompanying \texttt{check.py} runs the witness searches,
+checks the archived records and recomputes the two certificates
+in temporary directories. It requires Python 3.10 or later, a
+C++17 compiler supporting 128-bit integers and IEEE~754 directed
+rounding, MPFR, GMP and \texttt{pkg-config}. From the directory
+containing this paper run
+\begin{verbatim}
+python3 -E -B check.py
+\end{verbatim}
+The shorter command \texttt{python3 -E -B check.py --records}
+uses Python alone. It repeats the half-interval search, verifies
+the recorded coverage and arithmetic, and checks the numerical
+inequalities used to obtain the real-variable count. It reads
+the stored matrix and quadrature bounds. The complete command
+above regenerates them.
+
+The directory \texttt{support/} contains three sets of programs.
+The primary certificate is in \texttt{result/}, the half-interval
+searches are in \texttt{real-extension/} and the integer computation
+is in \texttt{coordinator/integer-audit/}. The accompanying README
+details the checks. No table of prime gaps or zero ordinates is used.
+
+\section*{Formalization and verification}
+The Lean theorems \texttt{Ptwo.real\_squares} and
+\texttt{Ptwo.quantitative\_real\_squares} have five explicit literature
+inputs. For the small range, the formal argument uses B\"uthe's bounds
+\cite[Theorem 2]{Buthe} at integer arguments. The prime product estimates
+come from \cite[Theorem 23]{RS} and \cite[Proposition 9]{Axler}.
+The Dickman density normalization is taken from \cite{ABT}, and the
+squarefree reciprocal totient sum from \cite{RA}. The formal proof uses
+its own verified arithmetic for the finite ranges. The
+\href{https://github.com/Grafiry/auto_mathematics/tree/main/RealSquares}
+{project directory} gives the precise hypotheses, a correspondence
+between proofs and the separate programs for the paper calculations.
+
+\begin{thebibliography}{9}
+\bibitem{Axler} C. Axler,
+\href{https://math.colgate.edu/~integers/s52/s52.pdf}
+{New estimates for some functions defined over primes},
+Integers \textbf{18} (2018), A52, \S5.
+\bibitem{Campbell} P. Campbell,
+\href{https://arxiv.org/abs/2603.10356}
+{On the existence of integers with at most 3 prime factors between
+every pair of consecutive squares}, 2026.
+\bibitem{Greaves} G. Greaves,
+\href{https://doi.org/10.4064/aa-47-1-71-96}
+{The weighted linear sieve and Selberg's $\lambda^2$-method},
+Acta Arith. \textbf{47} (1986), 71--96.
+\bibitem{IL} H. Iwaniec and M. Laborde,
+\href{https://doi.org/10.5802/aif.848}{$P_2$ in short intervals},
+Ann. Inst. Fourier \textbf{31} (1981), no. 4, 37--56.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}
+{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\bibitem{Buthe} J. B\"uthe,
+\href{https://arxiv.org/abs/1511.02032}{An analytic method for bounding $\psi(x)$},
+\emph{Math. Comp.} \textbf{87} (2018), 1991--2009.
+\bibitem{ABT} R. Arratia, A. D. Barbour and S. Tavar\'e,
+\href{https://doi.org/10.1017/S0963548399003910}{The Poisson--Dirichlet distribution and the scale-invariant Poisson process},
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 407--416.
+\bibitem{RA} O. Ramar\'e and P. Akhilesh,
+\href{https://doi.org/10.4064/cm6080-4-2016}{Explicit averages of non-negative multiplicative functions: Going beyond the main term},
+\emph{Colloq. Math.} \textbf{147} (2017), 275--314.
+\bibitem{RS} J. B. Rosser and L. Schoenfeld,
+\href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf}{Approximate formulas for some functions of prime numbers},
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\end{thebibliography}
+\end{document}

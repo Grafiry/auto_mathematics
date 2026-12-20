@@ -1,0 +1,45 @@
+All-range P2 theorem for real square intervals
+
+Research objective (extended to real bases)
+
+Prove that for every real x ≥ 1 there exists an integer m such that
+
+    x² < m < (x+1)²    and    Ω(m) ≤ 2,
+
+where Ω counts prime factors with multiplicity. Both endpoints are
+excluded. For log(x+1) ≥ 14, prove that the number of such integers
+is strictly greater than (x+1/2)/(210 log(x+1)).
+
+Original research prompt (verbatim excerpt, integer bases)
+
+Prove that for EVERY positive integer n, there exists an
+integer m satisfying
+
+    n² < m < (n+1)²
+
+and
+
+    Ω(m) ≤ 2,
+
+where Ω counts prime factors WITH multiplicity.
+
+Thus m may be a prime or a product of exactly two primes,
+including a prime square.
+
+The objective is a rigorous all-range P2 theorem.
+
+A P3 result is insufficient.
+An asymptotic P2 result is insufficient.
+An ineffective sufficiently-large-n theorem is insufficient.
+
+Explore genuinely different approaches, including but not
+limited to weighted sieves, switching principles, bilinear
+forms, short-interval almost-prime estimates, explicit
+analytic inequalities and structural information specific
+to consecutive squares.
+
+Do not assume that incremental optimization of existing
+sieve constants is sufficient.
+
+Seek new mathematical mechanisms that overcome the dominant
+losses and permit a complete effective proof.

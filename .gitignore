@@ -1,0 +1,9 @@
+.lake/
+.local/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.synctex.gz
+.DS_Store

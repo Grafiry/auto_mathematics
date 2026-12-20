@@ -1,0 +1,11 @@
+verify_level.py
+sign -1 distinct vertices 10
+sign 1 distinct vertices 13
+PASS
+verify_structure.py
+Affine identities and nonnegative margins verified on both branches
+Residue restriction example verified on [0, 1/324]
+Coprimality pairs 4096
+Restricted shift blocks 1578
+Ratio multiplicity and spacing tests 324
+PASS

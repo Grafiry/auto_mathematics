@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+D=$(pwd)
+if test -r .local/packages; then LIB=$(cat .local/packages); else LIB="$D/.lake/packages"; fi
+OUT="$D/.local/lib"
+export LEAN_NUM_THREADS=1
+if command -v elan >/dev/null 2>&1; then
+  leanbin=$(elan which lean)
+  export LEAN_SYSROOT=$(dirname "$(dirname "$leanbin")")
+fi
+export LEAN_PATH="$OUT"
+if test -r .local/last-good; then
+  ok=$(cat .local/last-good)
+  if test -d "$ok"; then LEAN_PATH="$LEAN_PATH:$ok"; fi
+fi
+if test -d .lake/build/lib/lean; then LEAN_PATH="$LEAN_PATH:$D/.lake/build/lib/lean"; fi
+for d in "$LIB"/*; do
+  if test -d "$d/.lake/build/lib/lean"; then LEAN_PATH="$LEAN_PATH:$d/.lake/build/lib/lean"; fi
+done
+case "$1" in
+  --build) shift; src="$1"; shift; dst="$OUT/${src%.lean}.olean"; mkdir -p "$(dirname "$dst")"; exec lean -j1 -DElab.async=false -DautoImplicit=false -o "$dst" "$src" "$@";;
+  --path) echo "$LEAN_PATH";;
+  --replay) exec lean -j1 -DElab.async=false -DautoImplicit=false audit/Replay.lean;;
+  --checker) shift; exec leanchecker "$@";;
+  *) exec lean -j1 -DElab.async=false -DautoImplicit=false "$@";;
+esac

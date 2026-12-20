@@ -1,0 +1,5 @@
+checked 3877186 primes; min T(p)/log p >= 1.000000000000
+K(D) <= 5989.6153443 exp(D/4) < exp(9+D/4)
+Dickman j(18) in [1.781072393602,1.781072417991]
+minimum ratio, clipped at one = 1.000000000000
+PASS

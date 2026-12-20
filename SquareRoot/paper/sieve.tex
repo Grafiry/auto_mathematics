@@ -1,0 +1,800 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=0.97in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Grant C, Astra and Opus},pdftitle={An upper bound for primes in intervals of square-root length},
+  pdfsubject={A bilinear remainder estimate for the upper linear sieve}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sN}{\mathcal N}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\sB}{\mathcal B}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\emergencystretch}{1.3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\LARGE An upper bound for primes in intervals\\[3pt]of square-root length\par}
+\vspace{7pt}
+{\large Grant C, Astra and Opus\par}
+\end{center}
+\begin{abstract}
+We prove an unconditional upper bound with constant $3$ for the number
+of primes in $(z,z+\sqrt z]$, in units of $\sqrt z/\log z$. The underlying
+bilinear estimate permits a product of the two sieve ranges approaching
+$z^{2/3}$. After Poisson summation, a congruence confines the nonzero
+coefficients to a small set of residues. We choose shifts respecting
+this constraint. The resulting restriction on the outer variables
+survives the grouping of equal frequencies and yields a saving in a
+mean square.
+\end{abstract}
+
+\section{The result and the bilinear estimate}
+Let $\pi(y)$ count primes at most $y$. Unless a base is specified,
+logarithms are natural.
+The Brun--Titchmarsh constant at the square-root scale occurs, for
+example, in Fourier bounds for prime gaps. Carneiro, Milinovich and
+Soundararajan \cite[(1.11)--(1.12)]{CMS} record Iwaniec's bound
+$36/11$ for this constant. We obtain the following estimate.
+
+\begin{theorem}\label{th:main}
+Unconditionally, with $z$ tending to infinity through all positive
+real numbers,
+\[
+ \limsup_{z\to\infty}
+ \frac{\bigl(\pi(z+\sqrt z)-\pi(z)\bigr)\log z}{\sqrt z}\le 3.
+\]
+\end{theorem}
+
+Thus for each $\eps>0$ the corresponding bound with $3+\eps$ holds
+for every sufficiently large real $z$. We give no numerical starting
+point. Write $T=\sqrt z$. For a fixed smooth function $W$ of compact
+support on $\R$, set
+\begin{equation}\label{eq:r}
+ r_d=\sum_{\substack{j\in\Z\\ d\mid j}}W\bigl((j-z)/T\bigr)
+        -\frac{T}{d}\int_{\R}W(v)\dd v \qquad (d\ge1).
+\end{equation}
+
+\begin{proposition}\label{pr:bil}
+Fix $0<\eta<1/100$. Put $\sM=T^{1-2\eta}$ and $\sN=T^{1/3-6\eta}$.
+For arbitrary complex coefficients $|a_m|,|b_n|\le1$ and each
+$0<\delta<\eta/8$,
+\begin{equation}\label{eq:bil}
+ \left|\sum_{m\le\sM}\sum_{n\le\sN}a_m b_n r_{mn}\right|
+ \ll_{W,\eta,\delta} T^{1-\delta}.
+\end{equation}
+\end{proposition}
+
+In Section~\ref{sec:sieve} we use the product $\sM\sN=z^{2/3-4\eta}$
+as the level in the linear sieve. This gives an upper bound
+$2/(2/3-4\eta)$ for the limsup, from which Theorem~\ref{th:main}
+follows by taking $\eta\downarrow0$.
+
+The issue in proving Proposition~\ref{pr:bil} is the loss from
+estimating many reciprocal phases separately. Poisson summation and
+Cauchy's inequality lead to differences $h_1/n_1-h_2/n_2$. For fixed
+$n_1,n_2$ we group equal differences. A second Poisson summation
+transforms their phases into square roots. The numerator of each
+difference, with the least common denominator, lies in a restricted
+set of residues. In Section~\ref{sec:shifts} we use this restriction
+\emph{before} separating the coefficients by Fourier expansion.
+Section~\ref{sec:ms} converts it into a bound for the number of
+coincident frequencies after differencing.
+
+\newpage
+\section{Passage to primes}\label{sec:sieve}
+
+\subsection{The sieve input}
+Write $(m,n)$ for the greatest common divisor. For $Y\ge2$ put $P(Y)=\prod_{p<Y}p$ and $V(Y)=\prod_{p<Y}(1-1/p)$,
+where $p$ always denotes a prime. We state the specialization of
+Iwaniec's linear sieve \cite[Theorem 1, (7) and (9)]{Iw} used here.
+Let $\mathcal A$ be a finite sequence of positive integers, $X>0$,
+and $R_d=\#\{a\in\mathcal A:d\mid a\}-X/d$. Suppose
+$\sM,\sN>1$, $\sD=\sM\sN$, $2\le Y\le\sqrt{\sD}$, and
+$0<\eps<1/3$. At $Y=\sqrt{\sD}$ the upper bound gives
+\begin{align}
+ \#\{a\in\mathcal A:(a,P(Y))=1\}
+ &\le XV(Y)\bigl(e^\gamma+O(\eps)+o_\eps(1)\bigr)
+       +O_\eps\bigl(\sB(R)\bigr), \label{eq:sieve}\\
+ \sB(R)&=\sup_{|u_m|,|v_n|\le1}
+ \left|\sum_{\substack{m\le\sM,\ n\le\sN\\ mn\mid P(Y)}}
+                   u_m v_n R_{mn}\right| . \notag
+\end{align}
+Here $\gamma$ is Euler's constant and the little-oh is for
+$\sD\to\infty$ at fixed $\eps$. Indeed the sieve parameter is
+$\log\sD/\log Y=2$, and the upper function satisfies
+$sF_{\rm lin}(s)=2e^\gamma$ for $0<s\le3$. The error in the braces is
+$O(\eps)+O_\eps((\log\sD)^{-1/3})$ with fixed density constants.
+There are $O_\eps(1)$ bilinear sums with coefficients bounded by one.
+The last assertion of the cited theorem permits the displayed
+restriction on $mn$. Restrictions on each factor alone can be absorbed
+in its coefficient.
+
+We use all primes and the multiplicative density $\omega(d)=1$, so
+$0\le\omega(p)<p$. For $2\le w<y$ the two density conditions
+\cite[(1)--(2)]{Iw} follow from
+\begin{align}
+ \prod_{w\le p<y}(1-1/p)^{-1}
+ &\le\frac{\log y}{\log w}\left(1+\frac{C_0}{\log w}\right),&
+ \sum_{p\ge w}\sum_{j\ge2}p^{-j}
+ &\le\sum_{n\ge\lceil w\rceil}\frac{1}{n(n-1)}\ll w^{-1}.
+ \label{eq:density}
+\end{align}
+The second bound implies any fixed negative logarithmic power. The
+first follows by taking a ratio in Mertens' formula
+\begin{equation}\label{eq:mertens}
+ V(y)=\frac{e^{-\gamma}}{\log y}
+             \left(1+O(1/\log y)\right)
+\end{equation}
+and enlarging $C_0$ for bounded $w$. We include a derivation to fix
+the normalization.
+
+Define $\Lambda(p^a)=\log p$ for $a\ge1$ and $\Lambda(n)=0$ otherwise.
+We have $\sum_{n\le x}\Lambda(n)\ll x$, since the sum on $(h,2h]$
+is at most $\log\binom{2h}{h}\le 2h\log 2$ for integers $h\ge1$
+by the factorial valuations. Summing for $h$ a power of two proves
+the bound up to the next power of two above $x$.
+Hence
+\[
+ \log(\lfloor x\rfloor!)=\sum_{n\le x}\Lambda(n)\lfloor x/n\rfloor
+    =x\sum_{n\le x}\frac{\Lambda(n)}n+O(x)
+\]
+gives $\sum_{n\le x}\Lambda(n)/n=\log x+O(1)$ by integral comparison.
+Partial summation with $1/\log x$ now gives, for a constant $B$,
+\[
+ A(x):=\sum_{2\le n\le x}\frac{\Lambda(n)}{n\log n}
+   =\log\log x+B+O(1/\log x).
+\]
+Indeed the tail integral of the bounded error against
+$\dd x/(x\log^2 x)$ is $O(1/\log x)$.
+\newpage
+For $s>0$ the absolutely convergent series
+$\zeta(1+s)=\sum_{n\ge1}n^{-1-s}$ has Euler product
+$\prod_p(1-p^{-1-s})^{-1}$. Take logarithms and integrate each
+summand of $A(e^{v/s})$ over $v\ge s\log n$ with weight $e^{-v}$.
+As $s\downarrow0$ this gives
+\[
+ \log\zeta(1+s)=\sum_{n\ge2}\frac{\Lambda(n)}{n^{1+s}\log n}
+    =\int_0^\infty e^{-v}A(e^{v/s})\dd v
+    =-\log s+B-\gamma+o(1).
+\]
+For the last equality, use the asymptotic for $v\ge s\log 2$,
+where the error integrates to $O(s\log(2/s))$. On the omitted segment
+the integral of $|\log(v/s)|+1$ is $O(s)$. The identity
+$\int_0^\infty e^{-v}\log v\dd v=-\gamma$ follows by replacing
+$e^{-v}$ by $(1-v/j)_+^j$ and taking $j\to\infty$. The latter
+integral equals $\frac{j}{j+1}(\log j-\sum_{i=1}^{j+1}1/i)$
+by integration by parts, and $e^{-v}|\log v|$ dominates.
+Since $\zeta(1+s)=1/s+O(1)$ by integral comparison, $B=\gamma$.
+In $-\log V(y)$, the terms $p^a>y$ with $p\le\sqrt y$ cost
+$O(1/y)$ per prime by geometric summation. For $p>\sqrt y$ the
+terms with $a\ge2$ cost $O(y^{-1/2})$ in total. Accounting for
+a possible prime $p=y$ costs $O(1/y)$. This proves \eqref{eq:mertens}.
+
+\subsection{Weights and coprimality}
+Choose a nonnegative $W\in C_c^\infty(\R)$ majorizing
+$\ind_{[0,1]}$. For large $T$, $W((j-z)/T)$ vanishes for $j\le0$. Apply \eqref{eq:sieve} with
+$\lfloor JW((j-z)/T)\rfloor$ copies of $j$, for an integer $J\ge1$,
+and $X=JT\int W$. If desired, replace the copies by distinct positive
+integers congruent to them modulo $P(Y)$. This preserves all the
+counts in \eqref{eq:sieve}. Dividing by $J$ gives errors
+$O_W(T/J)$ in the sifted sum and in each normalized remainder.
+Thus replacing $R_{mn}/J$ by $r_{mn}$ inside $\sB$ costs
+$O_{\eps,W}(T\sD/J)$ in total. Let $J\to\infty$ at fixed $T$.
+
+The constraint
+$mn\mid P(Y)$ requires $m,n\mid P(Y)$ separately and $(m,n)=1$.
+With $e(v)=\exp(2\pi i v)$ and $\mu$ the M\"obius function,
+\begin{equation}\label{eq:coprime}
+ \ind_{(m,n)=1}=\int_0^1
+    \Big(\sum_{a\mid m}\mu(a)e(av)\Big)
+    \Big(\sum_{b\mid n}e(-bv)\Big)\dd v.
+\end{equation}
+Indeed orthogonality leaves $\sum_{a\mid(m,n)}\mu(a)$. Each factor is
+$T^{o(1)}$. Throughout, this notation allows $O_\xi(T^\xi)$ for every
+fixed $\xi>0$. In particular, for fixed $j$ the number $\tau_j(n)$
+of ordered factorizations into $j$ positive factors is $T^{o(1)}$
+when $n\le T^{O(1)}$. On prime powers,
+$\tau_j(p^a)=\binom{a+j-1}{j-1}\le j^a$, absorbed by any fixed power
+of $p^a$ for all large primes. At the remaining primes polynomial
+growth in $a$ suffices.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from Proposition~\ref{pr:bil}]
+Take $\sM,\sN$ as in the proposition and $Y=\sqrt{\sM\sN}$. By
+\eqref{eq:coprime} and \eqref{eq:bil},
+$\sB(r)\ll T^{1-\delta+o(1)}=o(T/\log T)$ for fixed $\delta\in(0,\eta/8)$.
+Every prime in $(z,z+T]$ exceeds $Y$ for large $T$, so contributes
+at least one to the weighted sifted sum. Thus \eqref{eq:sieve}
+and \eqref{eq:mertens} give
+\[
+ \pi(z+T)-\pi(z)\le
+ \frac{T\int W}{\log Y}\bigl(1+O(\eps)+o_\eps(1)\bigr)+o(T/\log T).
+\]
+First let $T\to\infty$, then $\eps\downarrow0$. We may then let
+$\int W\downarrow1$ by convolving $\ind_{[-a,1+a]}$ with a smooth
+nonnegative bump of mass one supported in $[-a,a]$, and letting
+$a\downarrow0$. Both endpoints are covered. The resulting bound for
+the limsup is $\log z/\log Y=4/(4/3-8\eta)$. Sending $\eta\downarrow0$
+proves the theorem.
+\end{proof}
+
+\newpage
+\section{Reciprocal phases}\label{sec:recip}
+
+We collect the analytic facts needed to transform the remainder.
+For $f\in C_c^\infty(\R)$ write
+$\widehat f(u)=\int_{\R} f(v)e(-uv)\dd v$. Poisson summation reads
+\begin{equation}\label{eq:poisson}
+ \sum_{m\in\Z}f(m)=\sum_{\ell\in\Z}\widehat f(\ell).
+\end{equation}
+In fact the periodization $\sum_m f(v+m)$ is smooth of period one
+and has coefficients $\widehat f(\ell)$. These decay faster than any
+power by integration by parts. Evaluating the absolutely convergent
+Fourier series at zero gives \eqref{eq:poisson}.
+
+\begin{lemma}[Second derivative estimate]\label{le:vdC}
+Suppose $M\ge1$, $f$ is real and $C^2$ on an interval of length
+$O(M)$, and $|f''|\asymp\lambda>0$. On any subinterval the sum of
+$e(f(m))$ over the integers is $O(M\sqrt\lambda+1/\sqrt\lambda)$.
+The same bound holds with a weight of bounded supremum and total
+variation, with a constant depending on these bounds.
+\end{lemma}
+\begin{proof}
+For $\lambda\ge1/4$ count the integers. Otherwise $f'$ is monotone
+and takes values in an interval of length $O(M\lambda)$. The part
+where $f'$ lies within $\sqrt\lambda$ of an integer consists of
+$O(1+M\lambda)$ intervals of length $O(1/\sqrt\lambda)$ each.
+On each complementary interval the increments
+$d_m=f(m+1)-f(m)$, for $[m,m+1]$ contained in it, are monotone and
+lie between $j+\sqrt\lambda$ and $j+1-\sqrt\lambda$ for one integer $j$.
+The reciprocal $(e(u)-1)^{-1}$ has size and total variation
+$O(1/\sqrt\lambda)$ there, the latter by integrating its derivative.
+Sum
+\[
+ e(f(m))=\frac{e(f(m+1))-e(f(m))}{e(d_m)-1}
+\]
+by parts. This costs $O(1/\sqrt\lambda)$ per interval, including
+the possible last integer. Combining the intervals proves the bound,
+and a further partial summation handles the weight.
+\end{proof}
+
+\begin{lemma}[Transformation of a reciprocal phase]\label{le:transform}
+Fix $\psi\in C_c^\infty(0,\infty)$ and let $a$ range over a fixed
+compact subinterval of $(0,\infty)$. Suppose $F,M\ge1$ and $L=F/M$.
+Put
+\[
+ B(a)=\sum_{m\ge1}\psi(m/M)e\bigl(Fa/(m/M)\bigr).
+\]
+There is a fixed $c_0>0$ such that for $L<c_0$ one has
+$B(a)\ll_J MF^{-J}$ for every integer $J\ge2$. For $L\ge c_0$
+one has $B(a)\ll\sqrt F$ and
+\begin{equation}\label{eq:transform}
+ B(a)=\frac M{\sqrt F}\sum_{\ell\asymp L}
+  A(a,\ell/L)e\bigl(2F\sqrt{a\ell/L}\bigr)+O(F^{-1/2}).
+\end{equation}
+Here and below $\asymp$ means comparability by fixed positive
+constants. The sum is over positive integers in a fixed enlarged
+range of $\ell/L$, uniform in $a$. Its amplitude is smooth with all
+derivatives bounded on the indicated compact sets.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:poisson}, reversing the frequency sign, to obtain
+\[
+ B(a)=M\sum_{\ell\in\Z}\int_0^\infty
+          \psi(v)e(Fa/v+M\ell v)\dd v .
+\]
+Choose a closed interval $[b_0,b_1]\subset(0,\infty)$ with the
+possible values of $a/v^2$ on the support in its interior.
+Outside $\ell/L\in[b_0,b_1]$ the first derivative of the phase
+has magnitude $\gg F+M|\ell|$, and higher derivatives are $O_j(F)$.
+Repeated integration by parts bounds the total there by
+\[
+ \ll_J M\sum_{\ell\in\Z}(F+M|\ell|)^{-J}
+             \ll_J MF^{-J}(1+L).
+\]
+If $L<c_0=1/(2b_1)$ this covers every frequency. For $L\ge c_0$,
+Lemma~\ref{le:vdC} with $\lambda=F/M^2$ gives
+$B(a)\ll\sqrt F+M/\sqrt F\ll\sqrt F$.
+
+For $b=\ell/L\in[b_0,b_1]$, write $v_0=\sqrt{a/b}$. We have the
+exact change of variable
+\[
+ \frac{a}{v}+bv=2\sqrt{ab}+\frac{u^2}{2},
+ \qquad u=\sqrt{2b}\,\frac{v-v_0}{\sqrt v}.
+\]
+Its derivative is $\sqrt{2b}(v+v_0)/(2v^{3/2})>0$. The transformed
+weight $G(u)=\psi(v)\dd v/\dd u$ is smooth with uniformly bounded
+derivatives and fixed compact support bounds. In particular
+$G(0)=\psi(v_0)\sqrt{v_0/(2b)}$, with $\psi$ extended by zero.
+Fourier inversion and the Gaussian integral give
+\[
+ \int_{\R}G(u)e(Fu^2/2)\dd u
+ =\frac{e(1/8)}{\sqrt F}\int_{\R}\widehat G(\xi)e(-\xi^2/(2F))\dd\xi
+ =\frac{e(1/8)}{\sqrt F}\left(G(0)+O(F^{-1})\right).
+\]
+For the first equality insert $e^{-\pi\epsilon u^2}$ and use the
+Gaussian transform with parameter $\epsilon-iF$, taking the square
+root positive on the positive real axis. Dominated convergence as
+$\epsilon\downarrow0$ applies since $\widehat G$ is integrable.
+The error follows from the uniform bound on
+$\int \xi^2|\widehat G(\xi)|\dd\xi$. Thus
+$A(a,b)=e(1/8)\psi(v_0)\sqrt{v_0/(2b)}$, also when the stationary
+point reaches or leaves the support. The $O(L)$ frequencies contribute
+a total error $O(LMF^{-3/2})=O(F^{-1/2})$. The other frequencies
+already satisfy this bound with $J=2$.
+\end{proof}
+
+\section{Reduction to differences of rational frequencies}\label{sec:reduction}
+
+We now prove Proposition~\ref{pr:bil}. Set
+\[
+ t=1-\eta,\qquad b_*=\tfrac13-6\eta .
+\]
+Split $m,n$ into intervals $[M,2M),[N,2N)$ with lower endpoints
+powers of two, truncating by zero coefficients if necessary. Write
+\begin{equation}\label{eq:scales}
+ M=T^{t-\Delta},\quad N=T^b,\quad
+ \Delta\ge\eta,\quad 0\le b\le b_*,\quad H=MN/T^t=T^{b-\Delta}.
+\end{equation}
+There are only $O(\log^2 T)$ blocks. For each $mn$, Poisson
+summation on its multiples, with the frequency sign reversed, gives
+\[
+ r_{mn}=\frac{T}{mn}\sum_{h\ne0}
+   \widehat W(-Th/(mn))e(zh/(mn)).
+\]
+The zero mode cancels the subtracted term of \eqref{eq:r}.
+For $|h|>H$ the Fourier argument has size
+$\gg T^\eta |h|/H$. The discarded sum before the prefactor is
+$O_{W,J}(T^{-\eta J}H)$ if $H\ge1$, and
+$O_{W,J}(T^{-\eta J}H^J)$ if $H<1$, for any $J\ge2$. Taking $J$
+large gives arbitrary power decay even after all summations.
+
+Hence assume $H\ge1$, so $b\ge\Delta$ and $M\ge T^{2/3+5\eta}$.
+Inserting the Fourier integral for the remaining weight gives
+$x=z+Tv\asymp T^2$, the same for all terms at fixed
+$v\in\operatorname{supp}W$. Absorb $M/m,N/n$ in the coefficients.
+It suffices to bound, uniformly in this $x$,
+\[
+ S=\sum_{M\le m<2M}\sum_{N\le n<2N} a_m b_n
+               \sum_{1\le h\le H}e(xh/(mn)).
+\]
+Negative frequencies follow by conjugating both coefficients.
+The prefactor outside the integral is $T/(MN)$, and the integral
+costs at most $\int |W|$. A fixed nonnegative
+$\psi\in C_c^\infty(0,\infty)$ majorizing $\ind_{[1,2]}$ gives,
+by Cauchy's inequality, $|S|^2\ll MU$, where
+\begin{equation}\label{eq:U}
+ U=\sum_{m\ge1}\psi(m/M)
+   \left|\sum_{N\le n<2N} b_n\sum_{1\le h\le H}e(xh/(mn))\right|^2 .
+\end{equation}
+We will show that $U/(MN^2)\ll T^{-\eta/4+o(1)}$.
+
+\subsection{The zero difference and the first bound}
+Expand \eqref{eq:U}, writing
+\[
+ d=(n_1,n_2),\quad n_1=dr,\quad n_2=ds,\quad
+ c=drs,\quad k=h_1s-h_2r .
+\]
+Then $(r,s)=1$ and $h_1/n_1-h_2/n_2=k/c$. Subdivide $d$ into
+$[D,2D)$ with $D=T^g$ a power of two. Since $d<2N$, we have
+$1\le D\le N$. Put
+\[
+ R=N/D,\qquad C=N^2/D=DR^2 .
+\]
+There are $O(C)$ triples $(d,r,s)$ and $r,s\asymp R$, $c\asymp C$.
+For $k=0$, $(h_1,h_2)=j(r,s)$ with $j\ge1$. There are
+$O(H/R)$ choices, even if $H/R<1$, by counting positive multiples
+from one. This costs $O(MCH/R)=O(MHN)$ per block, or a relative
+$O(T^{-\Delta})$.
+
+The two signs of $k$ are conjugate after interchanging the subscripts.
+For $k>0$ take ordinary dyadic intervals $I=[K,2K)\cap\Z$ through
+$K\le HR$. Enlarge the final interval to $[K,4K)\cap\Z$ since
+$k<2HR$. This gives disjoint blocks with
+\[
+ K=HR\,T^{-\sigma}=T^\kappa,\qquad
+ \sigma\ge0,\qquad \kappa=2b-\Delta-g-\sigma .
+\]
+In particular $K\ge1$ and $I$ is independent of $d,r,s$.
+Put
+\begin{align}
+ F&=\frac{T^2K}{MC}=T^{2-t-\sigma},&
+ L&=F/M,&
+ W_0&=\max(1,H/R),&
+ \rho&=\min(1,H/R). \label{eq:F}
+\end{align}
+The $m$-sum has phase $xk/(mc)$. Lemma~\ref{le:transform}
+applies with $a=(x/T^2)(k/K)(C/c)\asymp1$. We have
+\begin{equation}\label{eq:largeF}
+ F/K=T^2/(MC)\ge T^{1/3+14\eta}.
+\end{equation}
+Thus blocks with $L<c_0$ are negligible to arbitrary power.
+Otherwise, for the contribution $U_{D,K}$ to $U$ from this block,
+the bound $O(\sqrt F)$ and at most $H^2$ choices of $(h_1,h_2)$ give
+\begin{equation}\label{eq:rough}
+ \frac{|U_{D,K}|}{MN^2}\ll\frac{CH^2\sqrt F}{MN^2}=T^{E_0-\Delta-g-\sigma/2},
+ \qquad E_0=2b+1-\tfrac32t .
+\end{equation}
+
+\subsection{The remaining blocks}
+We need only consider $L\ge c_0$ and
+\begin{equation}\label{eq:hard}
+ u=b_*-b\ge0,\qquad v=E_0+\eta/4-\Delta-g-\sigma/2\ge0.
+\end{equation}
+Indeed $v<0$ gives the desired saving directly in \eqref{eq:rough}.
+Choose
+\[
+ q_0=2E_0+\eta,\qquad Q=\lfloor T^{q_0}\rfloor .
+\]
+Uniform margins even at $v=0$ follow from the identities
+\begin{align}
+ E_0&=v+(\Delta-\eta)+g+\sigma/2+3\eta/4, \notag\\
+ \kappa-(b-g)&=29\eta/2+3u+2v+\Delta+2g,\label{eq:margins}\\
+ \kappa-q_0&=57\eta/2+6u+2v+\Delta+g .\notag
+\end{align}
+In particular $K\gg R$, $Q\asymp T^{q_0}$ and $Q=o(K)$.
+
+Now use the full formula \eqref{eq:transform}. The error in the
+normalized block is at most the bound in \eqref{eq:rough} divided by
+$F$. This is $O(T^{-1/6})$ since $E_0\le1/6$ and
+\eqref{eq:largeF} holds. The phase at the stationary point equals
+\[
+ 2F\sqrt{a\ell/L}=2\sqrt{xk\ell/c}.
+\]
+To remove the amplitude, multiply it by a smooth cutoff in $k/K$
+equal to one on $[1,4]$ and supported inside $(0,5)$, and expand
+in a Fourier series of period $5$. Enlarge the fixed compact range
+of $a$ if needed. By two integrations by parts the coefficient of
+mode $j$ is $O((1+|j|)^{-2})$, uniformly in the outer indices.
+Hence the main term $U_{D,K}^{*}$ satisfies
+\begin{equation}\label{eq:V}
+ |U_{D,K}^{*}|\ll\frac{M}{\sqrt F}\sup_{\beta\in\R} V_\beta,\qquad
+ V_\beta=\sum_{\nu\in\sU}
+ \left|\sum_{k\in I}\omega_{r,s}(k)e\bigl(\beta k+2\sqrt{xk\ell/c}\bigr)\right| ,
+\end{equation}
+where $\nu=(d,r,s,\ell)$ ranges over the triples already specified
+and the fixed enlarged range $\ell\asymp L$ of Lemma~\ref{le:transform}.
+In particular $\#\sU\ll CL$. The factors $b_{dr}\overline{b_{ds}}$
+have been bounded by one outside the $k$-sum. Its coefficient is
+\begin{equation}\label{eq:omega}
+ \omega_{r,s}(k)=\#\{1\le h_1,h_2\le H:h_1s-h_2r=k\}.
+\end{equation}
+The multiplicity in \eqref{eq:omega} will be retained throughout
+the first step of differencing.
+
+\section{Shifts respecting the residue condition}\label{sec:shifts}
+
+\subsection{Support and a Fourier representation}
+Let $\bar s$ be an inverse of $s$ modulo $r$, with $\bar s=0$
+if $r=1$, and put $\alpha=\bar s/r$. Write $\|y\|$ for distance
+from $y$ to the nearest integer. A nonzero coefficient in
+\eqref{eq:omega} forces
+\begin{equation}\label{eq:support}
+ h_1\equiv\bar s k\pmod r,\qquad
+       \|\alpha k\|\le\min(1/2,H/r)\le2\rho .
+\end{equation}
+Here $R/2<r<2R$ and $H\ge1$. We also have $\rho R\ge1$.
+
+There is a complex measure $\mu_{r,s}$ on $\R/\Z$ satisfying
+\begin{equation}\label{eq:measure}
+ \omega_{r,s}(k)=\int e(\theta k)\dd\mu_{r,s}(\theta),\qquad
+ \|\mu_{r,s}\|_{\rm TV}\ll T^{o(1)}W_0 ,
+\end{equation}
+where the subscript denotes total variation. Indeed, define
+$D_H(y)=\sum_{1\le h\le H} e(hy)$. Then the representation is
+\[
+ \omega_{r,s}(k)=\int_0^1 D_H(-y)\,
+    \frac1r\sum_{j=0}^{r-1}
+       D_H\bigl((j+ys)/r\bigr)
+       e\bigl(-(y+j\bar s)k/r\bigr)\dd y .
+\]
+First sum over $j$ to impose the congruence in \eqref{eq:support}.
+The quotient $(h_1s-k)/r$ is then an integer, so the integral
+enforces its membership in $[1,H]$. This proves the identity,
+also for $r=1$. The geometric sum bound
+$|D_H(y)|\le\min(H,1/(2\|y\|))$, interpreted by continuity at
+integers, gives
+\[
+ \int_0^1|D_H(y)|\dd y\ll\log(2H),\qquad
+ \frac1r\sum_{j=0}^{r-1}|D_H((j+ys)/r)|\ll H/r+\log(2r).
+\]
+In the second estimate remove a nearest point to zero modulo one,
+then bound the others by a harmonic sum using the spacing $1/r$.
+Pushing these coefficients forward under
+$y\mapsto-(y+j\bar s)/r\bmod1$ gives \eqref{eq:measure}.
+
+\subsection{Differencing}
+For each $r,s$ use the shift set
+\[
+ \sJ=\{j\in\Z:0\le j\le Q,\ \|\alpha j\|\le\rho\},\qquad J=\#\sJ .
+\]
+Then $J\gg\rho Q$. In fact, partition the circle into
+$\lceil1/\rho\rceil$ equal intervals. Cauchy's inequality gives at least
+$(Q+1)^2/\lceil1/\rho\rceil$ ordered pairs of $\alpha i,\alpha j$
+in the same cell, $0\le i,j\le Q$. Their absolute index differences
+lie in $\sJ$, each with multiplicity at most $2(Q+1)$. The zero
+shift is included even when $\rho Q<1$.
+
+Let $V_\nu$ denote the summand of $V_\beta$ and write
+$f_\nu(k)=2\sqrt{xk\ell/c}$ on $I$. Define
+\[
+ \mathcal K=\{k\in I+[-Q,0]: k\in\Z,\ \|\alpha k\|\le3\rho\}.
+\]
+For every $j\in\sJ$, the translated sum defining $V_\nu$ can be
+restricted to $\mathcal K$ by \eqref{eq:support}. Also
+\[
+ \#\mathcal K\ll (1+K/r)(1+\rho r)\ll \rho K ,
+\]
+since multiplication by $\bar s$ permutes the residues modulo $r$,
+$K\gg r$, $Q=o(K)$ and $\rho r\gg1$. When $r=1$ the same count
+is immediate. Averaging the exact translates gives
+\[
+ V_\nu=\frac1J\left|\sum_{k\in\mathcal K}
+       \sum_{\substack{j\in\sJ\\ k+j\in I}}
+       \omega_{r,s}(k+j)e\bigl(\beta(k+j)+f_\nu(k+j)\bigr)\right|.
+\]
+Only now do we insert \eqref{eq:measure}. Bound the integral by
+total variation times the supremum over its linear twist. Apply
+Cauchy's inequality in $k$ on $\mathcal K$ and then extend the
+nonnegative sum of squares to all integers. This gives
+\begin{equation}\label{eq:before}
+ V_\nu^2\ll T^{o(1)}W_0^2\frac{\rho K}{J^2}
+  \sup_{\lambda\in\R}\sum_{k\in\Z}
+   \left|\sum_{\substack{j\in\sJ\\ k+j\in I}}
+          e\bigl(\lambda j+f_\nu(k+j)\bigr)\right|^2 .
+\end{equation}
+This order of operations keeps the factor $\rho$ while removing the
+residue condition from the inner correlation.
+
+On expansion, equal shifts cost $J\#I\ll JK$. Each positive
+difference $q=j_1-j_2$ has multiplicity at most $J$, lies in
+$[1,Q]$ and satisfies $\|\alpha q\|\le2\rho$. Translating
+$k+j_2$ to $k$ leaves the scalar $e(\lambda q)$ times
+\[
+ S_\nu(q)=\sum_{k\in I\cap(I-q)}
+       e\bigl(2\sqrt{x\ell/c}\,(\sqrt{k+q}-\sqrt k)\bigr).
+\]
+Here $I-q=\{k:k+q\in I\}$, so both interval restrictions are
+exact. Negative differences give the conjugates. Put
+$\sU_q=\{\nu\in\sU:\|\alpha q\|\le2\rho\}$. Using $J\gg\rho Q$
+in \eqref{eq:before} now gives
+\[
+ V_\nu^2\ll T^{o(1)}W_0^2
+    \left(\frac{K^2}{Q}+\frac KQ
+             \sum_{\substack{1\le q\le Q\\\nu\in\sU_q}}|S_\nu(q)|\right).
+\]
+Cauchy's inequality in $\nu$ yields the normalized estimate
+\begin{equation}\label{eq:mask}
+ Z^2\ll T^{o(1)}
+ \left(\frac1Q+\frac{1}{CLKQ}\sum_{q=1}^Q
+                \sum_{\nu\in\sU_q}|S_\nu(q)|\right),
+ \qquad Z=\frac{V_\beta}{CLKW_0}.
+\end{equation}
+
+\section{Equal frequencies and a mean square}\label{sec:ms}
+
+\subsection{Counting eligible triples and equal ratios}
+Fix $1\le q\le Q$. For each $r$, the number of admissible $s$
+with $\|\bar s q/r\|\le2\rho$ is
+\[
+ \ll \rho r+(q,r).
+\]
+Indeed $s\asymp r$ runs through a bounded number of residue
+systems, inversion permutes the units, and multiplication by $q$
+on \emph{all} residues has image the multiples of $(q,r)$, with
+$(q,r)$ preimages each. Counting residues within $2\rho r$ of zero
+modulo $r$ proves the assertion, including $r=1$. Since
+\[
+ \sum_{r\asymp R}(q,r)\le
+ \sum_{a\mid q}a\sum_{\substack{r\asymp R\\a\mid r}}1
+ \ll R\tau_2(q),
+\]
+summing over $r,d$ and using $\rho R\ge1$ gives at most
+$T^{o(1)}\rho C$ eligible triples $(d,r,s)$.
+
+Put
+\[
+ y_\nu=\sqrt{\frac{\ell/L}{c/C}},\qquad
+ m_q(y)=\#\{\nu\in\sU_q:y_\nu=y\}.
+\]
+The values lie in a fixed compact subinterval of $(0,\infty)$.
+Two distinct values are separated by $\gg1/(CL)$. In fact the
+distinct ratios $\ell/c$ differ by at least a constant times
+$C^{-2}$, and normalization multiplies this distance by $C/L$
+before taking square roots. Furthermore
+\begin{equation}\label{eq:collision}
+ \sum_{y} m_q(y)^2\ll T^{o(1)}\rho CL .
+\end{equation}
+To see this, fix the first eligible triple with product $c$. Allow
+all second triples with product $c'\asymp C$, at most
+$\tau_3(c')=T^{o(1)}$ per product. Equality $\ell/c=\ell'/c'$
+determines $\ell'$ and requires $\ell$ to be a positive multiple
+of $c/(c,c')$. The number of choices is $O(L(c,c')/c)$, by
+counting from $1$ up to a fixed multiple of $L$. There is no
+additive term per product. Summing in $c'$ costs $O(T^{o(1)}L)$,
+by the same divisor argument as for $\sum_r(q,r)$. Multiplying by
+the number of first triples proves \eqref{eq:collision}.
+
+\subsection{Sampling the shifted sums}
+The arithmetic frequencies $y_\nu$ are separated after grouping.
+A second spacing comes from the differences of the square roots
+in $S_\nu(q)$. We will sample an exponential sum with these
+differences as frequencies at the distinct points $y_\nu$.
+The next lemma keeps track of the two spacings separately.
+
+\begin{lemma}\label{le:sampling}
+Let $K,B,A\ge1$, and let $\mathcal I$ be an interval of $O(K)$
+integers. Suppose that $|g(k)|\ll1$ and
+$|g(k)-g(k')|\gg |k-k'|/K$ there. If $\mathcal Y$ consists of points
+in a fixed bounded interval with pairwise spacing $\gg 1/A$, then
+\[
+ P(y)=\sum_{k\in\mathcal I}e(Byg(k))
+ \quad\text{satisfies}\quad
+ \sum_{y\in\mathcal Y}|P(y)|^2\ll
+       (B+A)K\left(1+\frac{K\log(2K)}B\right).
+\]
+\end{lemma}
+\begin{proof}
+On a fixed interval containing the unit neighborhood of $\mathcal Y$,
+termwise integration gives
+\[
+ \int\left(|P(y)|^2+B^{-2}|P'(y)|^2\right)\dd y
+ \ll K+\sum_{1\le h\ll K}\frac{K^2}{Bh}.
+\]
+Indeed both sums have bounded coefficients after dividing the
+derivative by $B$, and index difference $h\ne0$ gives integral
+$O(K/(B|h|))$. Partition the line into cells of length $1/B$.
+On each cell $J$ the fundamental theorem of calculus, starting
+from a point where $|P|^2$ is at most its average, gives
+\[
+ \sup_J|P|^2\le 2B\int_J\bigl(|P|^2+B^{-2}|P'|^2\bigr)\dd y
+\]
+by Cauchy's inequality. Each cell contains $O(1+A/B)$ points.
+Sum over the cells meeting $\mathcal Y$, assigning boundary points
+to just one cell.
+\end{proof}
+
+Take $\mathcal I=I\cap(I-q)$ and use
+\[
+ B_q=2q\sqrt{\frac{xL}{CK}}\asymp\frac{Fq}{K},\qquad
+ g_q(k)=\frac{\sqrt K}{\sqrt{k+q}+\sqrt k}.
+\]
+Then $B_q y_\nu g_q(k)$ is exactly the phase in $S_\nu(q)$.
+We have $B_q\gg1$ by \eqref{eq:largeF}. As $q\le Q=o(K)$,
+$g_q$ is bounded and
+\[
+ -g_q'(k)=\frac{\sqrt K}
+ {2\sqrt{k(k+q)}(\sqrt{k+q}+\sqrt k)}\asymp K^{-1}.
+\]
+Lemma~\ref{le:sampling} with $A=CL$, $B=B_q$ applies to the
+distinct $y_\nu$ (increasing $A$ to $1$ if necessary, since
+$CL\gg1$). Cauchy's inequality with \eqref{eq:collision} gives
+\begin{align*}
+ \sum_{\nu\in\sU_q}|S_\nu(q)|
+ &\le\left(\sum_y m_q(y)^2\right)^{1/2}
+      \left(\sum_{y:\,m_q(y)>0}|P(y)|^2\right)^{1/2}\\
+ &\ll T^{o(1)}\sqrt{\rho CL(B_q+CL)K(1+K/B_q)}.
+\end{align*}
+The normalized inner sum in \eqref{eq:mask} therefore satisfies
+\[
+ \frac{1}{CLK}\sum_{\nu\in\sU_q}|S_\nu(q)|\ll T^{o(1)}\sqrt{\frac{\rho}{K}}\left(1+\sqrt{\frac{B_q}{CL}}\right)
+                                 \left(1+\sqrt{\frac{K}{B_q}}\right).
+\]
+The first parenthesis is increasing in $q$. Bound it by its value
+at $Q$ and average the other parenthesis using
+$\sum_{q\le Q}q^{-1/2}\le2\sqrt Q$. This gives
+\begin{equation}\label{eq:Z}
+ Z^2\ll T^{o(1)}
+ \left[\frac1Q+\sqrt{\frac{\rho}{K}}
+   \left(1+\sqrt{\frac{FQ}{KCL}}\right)
+   \left(1+\frac K{\sqrt{FQ}}\right)\right].
+\end{equation}
+
+\newpage
+\section{The power savings}\label{sec:finish}
+
+We finish the proof of Proposition~\ref{pr:bil}. After division by
+$MN^2$, the main term in \eqref{eq:V} is bounded by a constant times
+$T^E\sup_\beta Z$, where
+\[
+ T^E=\frac{CLKW_0}{\sqrt F N^2}.
+\]
+To check the exponents put $j=\min(g,\Delta)$. In the notation
+of \eqref{eq:scales} and \eqref{eq:F},
+\[
+ \begin{array}{c|cccccc}
+     & C & L & K & F & W_0 & \rho \\ \hline
+ \log_T & 2b-g & 2-2t+\Delta-\sigma & 2b-\Delta-g-\sigma
+        & 2-t-\sigma & g-j & j-\Delta
+ \end{array}
+\]
+so that $E=E_0-g-j-3\sigma/2$. Using $Q\asymp T^{q_0}$ we obtain
+\begin{align*}
+ FQ/(KCL)&\asymp T^{A_1},& A_1&=3\eta+2g+\sigma\ge0,\\
+ K^2/(FQ)&\asymp T^{A_2},& A_2&=-5\eta-2\Delta-2g-\sigma\le0 .
+\end{align*}
+Upon multiplying \eqref{eq:Z} by $T^{2E}$, the two exponents,
+up to $o(1)$, are therefore
+\begin{align}
+ 2E-q_0&=-\eta-2g-2j-3\sigma\le-\eta, \notag\\
+ 2E+\tfrac12(j-\Delta-\kappa+A_1)
+  &=-\tfrac{27}{2}\eta-3u-\tfrac12g-\tfrac32j-2\sigma
+     \le-\tfrac{27}{2}\eta. \label{eq:final}
+\end{align}
+Here $u=1/3-6\eta-b\ge0$. This gives a bound
+$O(T^{-\eta/2+o(1)})$ for the normalized main term on every
+remaining block.
+
+The zero difference costs $O(T^{-\eta})$ in the same normalization.
+The other blocks were bounded by \eqref{eq:rough} with $v<0$, or
+by rapid decay, and the transformation error is $O(T^{-1/6})$.
+There are $O(\log^2 T)$ choices for $D,K$ at fixed $M,N$.
+Combining the estimates gives
+\[
+ U\ll MN^2 T^{-\eta/4+o(1)},\qquad
+ |S|\ll MN T^{-\eta/8+o(1)} .
+\]
+Restoring the factor $T/(MN)$ and the integral against $W$, and summing
+the original dyadic blocks, proves \eqref{eq:bil} for every fixed
+$0<\delta<\eta/8$. \hfill$\square$
+
+\paragraph{Role of the residue restriction.}
+If one discarded the restriction $\nu\in\sU_q$ in \eqref{eq:mask},
+the same counting argument would give \eqref{eq:collision} without
+$\rho$. The second exponent in \eqref{eq:final} would then increase
+by $(\Delta-j)/2$. For instance, take $b=b_*$, $g=\sigma=0$ and
+$\Delta=1/12$. These scales satisfy \eqref{eq:hard} for all sufficiently
+small $\eta>0$. The increased exponent is $1/24-27\eta/2$, positive
+as $\eta\downarrow0$. Thus the restriction matters even after the
+coefficients have been separated and the inner correlations have
+lost their linear twists.
+
+\section*{Formalization and verification}
+The Lean theorem \texttt{RootSieve.square\_root\_interval} takes four
+published estimates as explicit hypotheses. The linear sieve is
+used in the form of Iwaniec \cite{Iw}. The prime product estimate
+follows from \cite[(3.28), (3.30)]{RS}. For the oscillatory sums the
+formal proof retains the endpoint terms in Vandehey's transform
+\cite[Theorem 1.2]{VdC} and uses the double large sieve as stated by
+Robert and Sargos \cite[Lemma 8]{Rob}. The specialization to the
+present bilinear sum and the limiting argument are checked in Lean.
+The \href{https://github.com/Grafiry/auto_mathematics/tree/main/SquareRoot}
+{proof sources and verification scripts} include the exact parameter
+types and a separate rational check of the exponent inequalities.
+
+\begin{thebibliography}{9}
+
+\bibitem{CMS}
+E. Carneiro, M. B. Milinovich and K. Soundararajan,
+\href{https://doi.org/10.4171/CMH/467}{Fourier optimization and prime gaps},
+\emph{Comment. Math. Helv.} \textbf{94} (2019), 533--568.
+
+\bibitem{Iw}
+H. Iwaniec,
+\href{https://doi.org/10.4064/aa-37-1-307-320}{A new form of the error term in the linear sieve},
+\emph{Acta Arith.} \textbf{37} (1980), 307--320,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa37/aa37127.pdf\#page=2}{Theorem 1 and (1)--(2), (7), (9)}.
+
+\bibitem{VdC} J. Vandehey,
+\href{https://doi.org/10.1093/qmath/hat040}{Error term improvements for van der Corput transforms},
+\emph{Q. J. Math.} \textbf{65} (2014), 1461--1502.
+\bibitem{Rob} O. Robert and P. Sargos,
+\href{https://perso.univ-st-etienne.fr/rool6510/robert-2006-crelle.pdf}{Three-dimensional exponential sums with monomials},
+\emph{J. Reine Angew. Math.} \textbf{591} (2006), 1--20.
+\bibitem{RS} J. B. Rosser and L. Schoenfeld,
+\href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf}{Approximate formulas for some functions of prime numbers},
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+\end{thebibliography}
+\end{document}

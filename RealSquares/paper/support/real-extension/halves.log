@@ -1,0 +1,4 @@
+Checked 2599999 strict half intervals, through n = 1300000
+prime witnesses 3222 two-prime witnesses 2596777
+longest scan (length, n, left endpoint) (266, 1054627, 1112238109129)
+PASS
