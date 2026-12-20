@@ -1,0 +1,27 @@
+HR lower times 10^13, floored 1337300270452
+main * 2^42, floored 421437959807
+zone 1 upper costs * 2^42 [207142001178, 11820055492, 237546807]
+zone 2 upper costs * 2^42 [129940820369, 7089239895, 260970832]
+zone 3 upper costs * 2^42 [63871735303]
+N,M 750 128 upper total * 2^42 420362369876 lower margin * 2^42 1075589931
+floored margin * 10^10 2445608
+minimum slacks, floored in 10^-12 units
+2Z>s 48010189666
+2z-A 13302480147
+A-z 21843104440
+W>0 20740998000
+Z>1/12 26921262000
+equal half step 4499500
+first group reaches A 999000
+first group upper 1000000
+h 17998999000
+h minus holds 498500
+l<k 222021042190
+rho<z 959984300
+s positive 151745999000
+s<B 110254596333
+shaped D 13484178480
+smooth upper 70467356960
+t-p>mid 999000
+total exponent 119626000000
+unrestricted n 2999000

@@ -1,0 +1,5 @@
+all affine power identities pass
+universal hard-block margins pass
+theta 8707/20000 d 446121/850000 m0 127/1250000 raw unrestricted saving before epsilon 1/20000000
+theta 43401/100000 d 443709/850000 m0 127/1250000 raw unrestricted saving before epsilon 1/20000000
+theta 869/2000 d 3269/6250 m0 267/1250000 raw unrestricted saving before epsilon 1/20000000

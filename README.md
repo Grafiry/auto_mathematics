@@ -2,15 +2,16 @@
 
 [简体中文](README_CN.md)
 
-Three studies in analytic number theory. The first two include Lean 4 formalizations. The third includes a mathematical proof and reproducible numerical checks.
+Four studies in analytic number theory. The first two include Lean 4 formalizations. The other two include mathematical proofs and reproducible numerical checks.
 
 | Result | Paper | Lean 4 | Computations |
 | --- | --- | --- | --- |
 | [Almost primes between real squares](RealSquares/) | [PDF](RealSquares/paper/squares.pdf) · [TeX](RealSquares/paper/squares.tex) | [Ptwo.lean](RealSquares/Ptwo.lean) | [Reproduce](RealSquares/paper/) |
 | [Primes in square-root intervals](SquareRoot/) | [PDF](SquareRoot/paper/sieve.pdf) · [TeX](SquareRoot/paper/sieve.tex) | [SqrtBound.lean](SquareRoot/SqrtBound.lean) | [Reproduce](SquareRoot/paper/) |
 | [Arithmetic cancellation on zeta zeros and prime gaps](ZeroPhases/) | [PDF](ZeroPhases/gaps.pdf) · [TeX](ZeroPhases/gaps.tex) | Not yet formalized | [Reproduce](ZeroPhases/) |
+| [Almost primes in short intervals · exponent 0.4345](ShortP2/) | [PDF](ShortP2/short-p2.pdf) · [TeX](ShortP2/short-p2.tex) | Not yet formalized | [Reproduce](ShortP2/) |
 
-## The three results
+## The four results
 
 **Almost primes.** For every real $x\ge 1$ there is an integer $m$ satisfying
 
@@ -37,6 +38,8 @@ This is an asymptotic upper bound. The first result, in contrast, includes every
 $$
 \limsup_{n\to\infty}\frac{p_{n+1}-p_n}{\sqrt{p_n}\log p_n}<0.772481.
 $$
+
+**Almost primes in general short intervals.** For every sufficiently large real $X$, set $H=X^{0.4345}$. The open interval $(X,X+H)$ contains at least $cH/\log X$ integers with at most two prime factors counted with multiplicity, for a fixed $c>0$. This unconditional asymptotic result gives no explicit starting point and is independent of the all-range square theorem.
 
 ## How the research worked
 
@@ -72,4 +75,10 @@ The third study needs only Python 3.10+ for its numerical checks. From the repos
 
 ~~~sh
 python3 -E -B ZeroPhases/check.py --sieve SquareRoot/paper/sieve.tex
+~~~
+
+The fourth study also requires a C++17 compiler with 128-bit integers and directed rounding. See the [short-interval guide](ShortP2/README.md).
+
+~~~sh
+python3 -E -B ShortP2/check.py
 ~~~

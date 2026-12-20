@@ -1,0 +1,3 @@
+Selberg pairings, least common multiple expansion and joint Gram identities passed
+shift mask cases 4302
+marking cases Counter({'split': 16833, 'negative raw coefficient': 7992, 'no split': 4002, 'positive F3': 1036})

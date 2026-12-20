@@ -1,0 +1,6 @@
+nested squares, all lcm coefficients and pointwise tangent inequality pass
+shaped Gram verified including common prime factors, size 21
+shaped Gram verified including common prime factors, size 58
+shaped Gram verified including common prime factors, size 88
+signed classifications {'all': 388, 'semiprime': 34, 'requires correction': 200, 'negative G': 110, 'triple': 24, 'triple slack': 16}
+sparse-translation identities 840

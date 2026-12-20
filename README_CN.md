@@ -2,15 +2,16 @@
 
 [English](README.md)
 
-这里收录三项解析数论研究。前两项附 Lean 4 形式化证明，第三项附数学论文和可复现的数值验算。
+这里收录四项解析数论研究。前两项附 Lean 4 形式化证明，后两项附数学论文和可复现的数值验算。
 
 | 结果 | 论文 | Lean 4 | 数值验算 |
 | --- | --- | --- | --- |
 | [实数平方区间内的二殆素数](RealSquares/README_CN.md) | [PDF](RealSquares/paper/squares.pdf) · [TeX](RealSquares/paper/squares.tex) | [Ptwo.lean](RealSquares/Ptwo.lean) | [复现方法](RealSquares/paper/README_CN.md) |
 | [平方根长度区间的素数上界](SquareRoot/README_CN.md) | [PDF](SquareRoot/paper/sieve.pdf) · [TeX](SquareRoot/paper/sieve.tex) | [SqrtBound.lean](SquareRoot/SqrtBound.lean) | [复现方法](SquareRoot/paper/README_CN.md) |
 | [零点算术相位抵消与素数间隙](ZeroPhases/README_CN.md) | [PDF](ZeroPhases/gaps.pdf) · [TeX](ZeroPhases/gaps.tex) | 暂未形式化 | [复现方法](ZeroPhases/README_CN.md) |
+| [一般短区间内的二殆素数 · 指数 0.4345](ShortP2/README_CN.md) | [PDF](ShortP2/short-p2.pdf) · [TeX](ShortP2/short-p2.tex) | 暂未形式化 | [复现方法](ShortP2/README_CN.md) |
 
-## 三项结果
+## 四项结果
 
 **二殆素数。** 对每个实数 $x\ge 1$，都存在整数 $m$ 满足
 
@@ -37,6 +38,8 @@ $$
 $$
 \limsup_{n\to\infty}\frac{p_{n+1}-p_n}{\sqrt{p_n}\log p_n}<0.772481.
 $$
+
+**一般短区间的二殆素数。** 对每个充分大的实数 $X$，令 $H=X^{0.4345}$。严格开区间 $(X,X+H)$ 内满足 $\Omega(m)\le 2$ 的整数个数至少为 $cH/\log X$，其中 $c>0$ 与 $X$ 无关，素因子按重数计。这个无条件渐近结果没有给出具体起点，与第一项的全范围结论相互独立。
 
 ## 自动研究策略
 
@@ -72,4 +75,10 @@ done
 
 ~~~sh
 python3 -E -B ZeroPhases/check.py --sieve SquareRoot/paper/sieve.tex
+~~~
+
+第四项的完整数值复算还需支持 128 位整数和定向舍入的 C++17 编译器。详见[短区间复现指南](ShortP2/README_CN.md)。
+
+~~~sh
+python3 -E -B ShortP2/check.py
 ~~~

@@ -1,0 +1,2101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.965in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dd}{\mathop{\rm d\!}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Integers with at most two prime factors\\in intervals of length $X^{0.4345}$}
+\author{Grant C, Astra and Opus}
+\date{20 December 2026}
+\hypersetup{pdfauthor={Grant C, Astra and Opus},pdftitle={Integers with at most two prime factors in intervals of length X to the power 0.4345}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a lower bound for the count of integers with at most two
+prime factors in every sufficiently large interval of length
+$X^{0.4345}$ near $X$. The proof uses a fourth moment of short
+differences of square roots to control a bilinear remainder.
+For the large prime factors we use a prime majorant with a specified
+composite excess. An estimate on the excess recovers part of
+the upper-sieve cost. A two-variable Selberg square handles the
+last range of factors. No hypothesis on zeros is needed.
+\end{abstract}
+
+\section{Statement and plan}
+
+Let $\Omega$ count prime factors with multiplicity. All interval
+endpoints are real and all logarithms are natural.
+
+\begin{theorem}\label{main}
+For all sufficiently large real $X$, with $H=X^{0.4345}$,
+\[
+ \#\{j\in\mathbb Z : X<j<X+H,\ \Omega(j)\le2\}
+          \gg H/\log X .
+\]
+\end{theorem}
+
+Iwaniec and Laborde \cite{il} obtained exponent $9/20$, and
+J. Wu \cite{wu} obtained $101/232$. The latter exponent is
+$0.4353448\ldots$. In comparing exponents, a backward interval
+of length $x^\alpha$ at every sufficiently large $x$ gives a
+strict forward interval of length $X^\beta$ for every $\beta>\alpha$
+by taking $x=X+X^\beta/2$. Our proof uses strict forward endpoints
+throughout. The argument concerns all sufficiently large intervals.
+It supplies no numerical starting value and does not use a computation
+of consecutive squares.
+
+We use the Greaves weights in the form of Halberstam and Richert
+\cite{gr-hr1,gr-hr2}. The separation between the cutoff for the
+smallest prime and the parameter in the prime weight will be important.
+For earlier uses of this structure in short intervals see
+\cite{hzli,wu}. In the main bilinear sum the interval is shorter
+than $\sqrt X$. A direct second derivative estimate loses a power
+on some of the required ranges. We keep the coefficients with
+the same rational frequency together before estimating the
+oscillatory remainder. The allowed shifts in a differencing step
+depend on the support of those coefficients. Stationary phase then reduces the needed fourth moment to
+spacing for ordinary cube roots, with a controlled perturbation
+coming from the short shifts.
+
+The last part of the argument concerns the cost of marking a large
+prime divisor. We extend the set of marked integers by a precisely
+specified collection of products of two or three primes. After this change the indicator
+admits a decomposition suited to an estimate for reduced rational
+frequencies. A lower linear sieve or a second divisor square recovers part
+of the contribution of both kinds of products. The use of common signed coefficients and
+a complementary term was motivated in part by the Goldbach work
+\cite{ls,yu}. Here the density of multiples of an integer $m$ is
+$1/m$. The error analysis below is for this ordinary integer
+sequence.
+
+
+\section{Bilinear remainders in short intervals}\label{sec:rb}
+In this section write \(e(v)=\exp(2\pi i v)\) and \(\|v\|\) for the
+distance from \(v\) to an integer. The notation \(n\asymp N\) under a
+sum means that \(n/N\) belongs to a fixed compact interval in
+\((0,\infty)\), or a subinterval thereof. Constants in the estimates
+are uniform in the subintervals. We use \(\varepsilon\) for an
+arbitrarily small positive loss, allowing it to change between estimates.
+
+\begin{proposition}\label{prop:rb-bilinear}
+Let \(0.434<\theta<0.436\), \(Y\asymp X^\theta\), and
+\begin{equation}\label{eq:rb-level}
+ 0<B<\min\left\{0.09,\frac{76\theta-27}{68}\right\}.
+\end{equation}
+Fix \(\delta>0\). Let \(\mathcal I\) be an interval of length \(Y\)
+with both endpoints \(X+O(Y)\), with either convention at each endpoint.
+For complex coefficients of modulus at most one we have
+\begin{equation}\label{eq:rb-result}
+ \sum_{m\le X^{\theta-\delta}}\sum_{n\le X^B} a_m b_n
+ \left(\sum_{\substack{j\in\mathcal I\cap\mathbb Z\\mn\mid j}}1
+               -\frac{Y}{mn}\right)
+ \ll Y X^{-\epsilon_0}
+\end{equation}
+for some \(\epsilon_0>0\) depending only on \(\theta,\delta,B\).
+One may impose \((m,n)=1\) or \(mn\mid P(z)\), uniformly in
+\(P(z)=\prod_{p<z}p\). Coefficients of size \(X^{o(1)}\) are also
+allowed by reducing the saving.
+
+In particular take \(\delta=2\cdot10^{-6}\) and
+\(B=d-\theta+\delta\), so that the product of the two upper limits is
+\(X^d\). For \(0.43401\le\theta\le0.43535\), the following sufficient
+condition on \(d>\theta\) admits the saving \(\epsilon_0=10^{-9}\)
+for bounded coefficients, including the coprimality condition:
+\begin{equation}\label{eq:rb-safe}
+ 144\theta-27-68d\ge 0.00072.
+\end{equation}
+In particular \(\theta=0.4345\), \(d=0.52304\) gives
+\(M=X^{0.434498}\) and \(N=X^{0.088542}\) as the two upper limits in
+\eqref{eq:rb-result}, since \(144\theta-27-68d=0.00128\).
+\end{proposition}
+
+The main ingredients of the proof are the fourth moment in
+Lemma~\ref{lem:rb-energy} and a choice of shifts in
+Section~\ref{sec:rb-mask}. The moment uses a shorter integration
+interval than the square of the summation length. The shifts retain
+the density of a congruence condition even after linearizing its
+indicator by Fourier analysis.
+
+\subsection{A fourth moment for square-root differences}\label{sec:rb-shifts}
+We recall the monomial spacing estimate of Robert and Sargos
+\cite[Theorem 2]{rb-rs}. For fixed real \(\alpha\ne0,1\), the number
+of quadruples \(i,j,i',j'\in(L,2L]\cap\mathbb Z\) with
+\[
+ |(i/L)^\alpha-(j/L)^\alpha-(i'/L)^\alpha+(j'/L)^\alpha|\le\eta
+\]
+is \(\ll_{\alpha,\varepsilon}L^\varepsilon(L^2+\eta L^4)\).
+This subsection needs only \(\alpha=1/3\). Later we also use
+\(\alpha=-1,1/2\). We may allow all four
+indices to lie in a fixed positive compact range after scaling by
+\(L\). Indeed, partition it into a bounded number of dyadic intervals,
+and majorize the required count by a constant times
+\[
+ \eta\int_{-c/\eta}^{c/\eta}
+     \left|\sum_{n\asymp L}e(x(n/L)^\alpha)\right|^4\,dx
+\]
+with a sufficiently small \(c>0\). This follows by inserting the
+triangular weight \((1-|x|\eta/c)_+\), whose Fourier transform is
+nonnegative and \(\gg1/\eta\) on \([-\eta,\eta]\). Apply the fourth
+power triangle inequality for the bounded number of intervals. On each
+interval a constant multiple of a squared sinc majorizes the indicator
+of the integration interval and has Fourier transform supported on
+\([-C\eta,C\eta]\) of size \(O(1/\eta)\). Expansion now gives the
+assertion by the quoted theorem.
+
+\begin{lemma}\label{lem:rb-energy}
+Let \(N\ge2\), \(1\le b\le\sqrt N\) an integer, and set
+\[
+ g(n)=\frac{\sqrt N}{b}\big(\sqrt{n+b}-\sqrt n\big).
+\]
+For \(\eta>0\) the number of quadruples \(n_1,n_2,n_3,n_4\asymp N\)
+satisfying
+\[
+ |g(n_1)+g(n_2)-g(n_3)-g(n_4)|\le\eta
+\]
+is
+\begin{equation}\label{eq:rb-energy}
+ \ll_\varepsilon N^\varepsilon
+     \big\{\eta N^4+N^2 b^{2/5}\big\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set \(X_0=N^2/b^{2/5}\). We will prove
+\begin{equation}\label{eq:rb-moment}
+ \int_0^{X_0}|S(x)|^4\,dx\ll_\varepsilon N^{4+\varepsilon},\qquad
+ S(x)=\sum_n\psi((n+b/2)/N)e(xg(n)),
+\end{equation}
+where \(\psi\) is a fixed smooth nonnegative cutoff in a compact positive
+interval and at least one on the relevant range. The sum is over the
+integers in its support. It suffices to consider \(N\) large, when
+all these integers are positive. The triangular weight argument of
+Section~\ref{sec:rb-shifts}, on the interval
+\([-V,V]\) with \(V=\min(c/\eta,X_0)\) and \(c>0\) sufficiently small,
+then bounds the count by \(O(V^{-1}\int_0^V|S(x)|^4\,dx)\).
+This gives \eqref{eq:rb-energy}.
+
+Write \(v=(n+b/2)/N\), \(\tau=(b/N)^2\), and
+\[
+ g(n)=F_\tau(v)
+ =\frac{1}{\sqrt{v+\sqrt\tau/2}+\sqrt{v-\sqrt\tau/2}}
+ =\tfrac12 v^{-1/2}+\tfrac1{64}\tau v^{-5/2}+O(\tau^2)
+\]
+with uniform differentiated errors of every fixed order on an enlarged
+positive compact interval. In particular \(F_\tau'\) is negative and
+\(F_\tau''\) positive, both bounded away from zero in absolute value.
+For \(1\le x\le c_1N\) with a small fixed \(c_1>0\), the first
+derivative test and partial summation give \(S(x)\ll N/x\).
+For \(x<1\) use \(S(x)\ll N\).
+
+Consider now \(x\asymp X\), \(c_1N\ll X\le X_0\), and put
+\(L=X/N\), \(u=(x/X)^{2/3}\). Poisson summation and one-dimensional
+stationary phase give
+\begin{equation}\label{eq:rb-b}
+ S(x)=\frac N{\sqrt X}\sum_{j\asymp L}A_j(u)
+ e\left(c_2 X(j/L)^{1/3}u+c_3 X\tau(j/L)^{5/3}/u\right)+O(1),
+\end{equation}
+where \(c_2=3\cdot4^{-2/3}\), \(c_3=4^{5/3}/64\).
+The amplitudes \(A_j\) and their derivatives of every fixed order
+in \(u\) are uniformly bounded. To justify the formula, the Poisson
+integral has phase \(xF_\tau(v)+jNv\) and the outside factor
+\(Ne(-jb/2)\). The integral with stationary point at \(\tau=0\)
+has \(v=(x/(4jN))^{2/3}\) there. The first derivative in \(\tau\) of
+the stationary value is just the corresponding partial derivative of
+the phase, evaluated at the stationary point. This gives the two terms
+shown. On a slightly enlarged interval all parameters after scaling
+vary in compact sets with second derivative divided by \(X\) bounded
+away from zero. The stationary point varies smoothly by the implicit
+function theorem. Hence the remainder in the stationary value is
+\(O(X\tau^2)\) with the same differentiated bounds in \(u\).
+It can be absorbed into \(A_j\), since \(b\le\sqrt N\) and \(X\le N^2\).
+
+More explicitly, include all indices in a sufficiently wide fixed
+multiple of the \(L\) range. On this compact set the stationary point
+can be taken in an enlarged positive interval containing the support
+of \(\psi\) in its interior. The leading coefficient vanishes where
+this point lies outside the support. The uniform stationary phase error
+is \(O(NX^{-3/2})\) per index, from the leading term expansion with a
+nondegenerate critical point. This expansion follows by a smooth
+change of variable reducing the normalized phase to its critical value
+plus \(z^2/2\), followed by the Fourier transform of the Gaussian and
+\(|e(y)-1|\le2\pi|y|\) on the transformed amplitude. The derivatives of
+the change of variable are uniformly bounded by the positive lower
+bound for the second derivative and the smooth compact family of
+phases. Indices outside the chosen range cost
+\(O_J(N(X+|j|N)^{-J})\) each by repeated integration by parts.
+Summing the errors gives \(O(1)\).
+If \(L\) is bounded, \eqref{eq:rb-b} immediately gives the desired
+dyadic moment bound.
+
+For larger \(L\), use a smooth cutoff in \(u\) equal to one on the
+integration range and expand the amplitudes in Fourier series there.
+Their coefficients at index \(m\) are uniformly \(O((1+|m|)^{-2})\).
+Minkowski's inequality and a smooth compact positive majorant for
+the integration interval reduce the problem to bounding
+\[
+ \int w(u)\left|\sum_{j\asymp L} a_j
+ e\left(c_2 X v_j u+c_3 X\tau v_j^5/u\right)\right|^4du,
+ \qquad v_j=(j/L)^{1/3},\qquad |a_j|\le1.
+\]
+Expand the fourth power, and for each ordered quadruple of indices
+write
+\[
+ A=c_2 X(v_1+v_2-v_3-v_4),\qquad
+ B'=c_3 X\tau(v_1^5+v_2^5-v_3^5-v_4^5),
+\]
+where \(v_i=(j_i/L)^{1/3}\).
+The associated integral is
+\[
+ \mathcal K(A,B')=\int w(u)e(Au+B'/u)\,du.
+\]
+Group \(|B'|\) into dyadic classes \(|B'|\asymp Y\) from \(Y=1\)
+to \(O(1+X\tau)\), including all smaller values in the first class.
+By the second derivative test for integrals
+\(\mathcal K(A,B')\ll Y^{-1/2}\), since the second derivative of
+the phase is \(2B'/u^3\) on a positive compact interval.
+Use the trivial bound in the first class.
+For \(|A|>C Y\) with \(C\) large, integration by parts gives
+\(\mathcal K(A,B')\ll_J |A|^{-J}\) for any fixed \(J\), because the
+first derivative has size \(\gg |A|\), while all fixed higher
+derivatives are \(O_J(|A|)\).
+
+For each class the number of quadruples with \(|A|\le C Y\) is
+\(\ll L^\varepsilon(L^2+L^4Y/X)\) by the quoted monomial estimate.
+We have dropped the restriction on \(B'\) in this counting step only.
+The remaining quadruples with \(|A|\asymp Z\gg Y\) cost
+\(\ll_J L^\varepsilon Z^{-J}(L^2+L^4 Z/X)\) per dyadic block.
+Thus the full fourth moment in \(u\) is at most
+\begin{align}
+ &\ll_\varepsilon L^\varepsilon
+ \sum_{\substack{Y\ {\rm dyadic}\\1\le Y\ll1+X\tau}}
+ Y^{-1/2}\left(L^2+\frac{L^4Y}{X}\right)
+ \ll_\varepsilon L^\varepsilon
+ \left(L^2+\frac{L^4}{X}(1+\sqrt{X\tau})\right).
+ \label{eq:rb-dyad}
+\end{align}
+Keeping the factor \(L^2/X\) in the second term will be important.
+
+Restore the prefactor \(N/\sqrt X\) in \eqref{eq:rb-b}
+and the measure \(dx\ll X\,du\). Put \(z=X/N^2=L^2/X\).
+Since \(\sqrt{X\tau}=b\sqrt z\), the dyadic piece of
+\eqref{eq:rb-moment} is bounded by
+\[
+ \ll_\varepsilon X+\frac{N^{4+\varepsilon}}{X}
+       \left(L^2+\frac{L^4}{X}(1+\sqrt{X\tau})\right)
+ \ll_\varepsilon N^{4+\varepsilon}
+       \left(z+z^2+b z^{5/2}\right)+X.
+\]
+By our choice of \(X_0\), \(z\le b^{-2/5}\le1\) and
+\(b z^{5/2}\le1\). This proves \eqref{eq:rb-moment} after summing
+the logarithmically many dyadic intervals, and hence
+\eqref{eq:rb-energy}.
+\end{proof}
+
+\subsection{Reduction of the bilinear estimate}\label{sec:rb-reduction}
+We now prove Proposition~\ref{prop:rb-bilinear}. We may assume
+\(0<\delta<\theta\), by decreasing \(\delta\) if necessary. Choose
+\(0<\nu\le\delta/2\) so small that \(t=\theta-\nu\in(0.434,0.436)\)
+and \eqref{eq:rb-level} holds with \(t\) in place of \(\theta\).
+First omit the extra coprimality and prime-support restrictions.
+
+Let \(X'\) be the left endpoint of \(\mathcal I\). Convolve
+\(\mathop{\rm 1}_{[0,1]}\) with a nonnegative smooth kernel of integral one
+supported in \([-X^{-\nu/2},X^{-\nu/2}]\), obtained by dilation of a
+fixed kernel. Denote the convolution by \(W\). Replacing the interval
+indicator by \(W((j-X')/Y)\) in \eqref{eq:rb-result} costs
+\[
+ \ll X^\varepsilon(1+YX^{-\nu/2}).
+\]
+Indeed only integers within \(YX^{-\nu/2}\) of one of the two endpoints
+can contribute an error. For each such integer \(j\asymp X\), the
+number of pairs \(m,n\) with \(mn\mid j\) is bounded by the ternary
+divisor function, which is \(O_\varepsilon(X^\varepsilon)\).
+This argument covers all conventions on endpoints.
+With \(\widehat W(v)=\int W(u)e(-uv)\,du\), we have
+\[
+ \widehat W(0)=\|W\|_1=1,\qquad
+ |\widehat W(v)|\ll_J (1+|v|X^{-\nu/2})^{-J}
+\]
+for each fixed \(J\).
+
+Divide into dyadic blocks \(m\asymp M\), \(n\asymp N\) with
+\(1\le M\le X^{\theta-\delta}\), \(1\le N\le X^B\). Poisson summation
+gives, for each \(mn\),
+\[
+ \sum_{mn\mid j} W((j-X')/Y)
+   =\frac{Y}{mn}\sum_{h\in\mathbb Z}
+              \widehat W(-hY/(mn))e(hX'/(mn)).
+\]
+The \(h=0\) term gives precisely the comparison mass \(Y/(mn)\).
+Truncate at \(|h|\le H=MN/X^t\). For \(|h|>H\),
+\(|h|YX^{-\nu/2}/(mn)\gg(|h|/H)X^{\nu/2}\).
+Thus the discarded Fourier coefficients have absolute sum
+\(\ll_J (1+H)X^{-\nu J/2}\), also if \(H<1\).
+Their total contribution is negligible on taking \(J\) large enough.
+
+For the remaining nonzero frequencies insert the Fourier integral
+for \(\widehat W\), giving the phase \(e(hx/(mn))\) with the
+\emph{same} \(x=X'+uY=X+O(Y)\) throughout each sum. The \(L^1\) cost
+of this operation is one. The bounded factors \(M/m,N/n\) can be
+absorbed into the individual coefficients. Therefore it suffices to
+prove, for some fixed \(\epsilon_1>0\),
+\begin{equation}\label{eq:rb-trig}
+ \sum_{m\asymp M,n\asymp N} a_m b_n
+            \sum_{1\le h\le H} e(hx/(mn))
+ \ll MN X^{-\epsilon_1}
+\end{equation}
+uniformly for \(x=X+O(Y)\) and \(H\ge1\).
+Negative frequencies follow by conjugation.
+
+Apply Cauchy--Schwarz in \(m\), then extend the nonnegative sum of
+squares to all \(m\) against a fixed nonnegative smooth majorant
+\(\psi(m/M)\) supported in a compact positive interval. The square
+of the left side of \eqref{eq:rb-trig} is \(O(MU)\), where
+\[
+ U=\sum_m\psi(m/M)
+       \left|\sum_{n\asymp N} b_n
+                    \sum_{1\le h\le H}e(hx/(mn))\right|^2.
+\]
+No coefficient or cutoff depending on \(n,h\) is introduced into
+the \(m\)-majorant. On expanding put
+\[
+ n_1=dr,\qquad n_2=ds,\qquad (r,s)=1,\qquad
+ c=drs,\qquad k=h_1s-h_2r.
+\]
+The phase is \(e(xk/(mc))\). Take \(d\asymp D\), \(1\le D\le N\),
+so \(r,s\asymp N/D\). The terms with \(k=0\) cost
+\(\ll MD(N/D)^2(HD/N)=MHN\) on this block because
+\((h_1,h_2)\) must be a positive integer multiple of \((r,s)\).
+This suffices since \(H/N=M/X^t\le X^{-\delta/2}\).
+
+For \(k\ne0\) use symmetry and take \(k>0\).
+Divide into dyadic scales \(K\) starting with \(HN/D\), with a fixed
+enlargement of the top interval if necessary. Stop at the last scale
+\(K\asymp1\) covering positive integers. Write
+\begin{equation}\label{eq:rb-def}
+ C=N^2/D,\quad F=XK/(MC),\quad L=F/M,\quad
+ W_0=\max(1,HD/N),\quad \rho=\min(1,HD/N).
+\end{equation}
+The smooth \(m\)-sum with phase \(e(xk/(mc))\) is always
+\(O(\sqrt F)\). For \(F\gg M\) this follows by the second derivative
+test, which gives \(O(\sqrt F+M/\sqrt F)\). For \(F\le c_0M\) with
+\(c_0\) a sufficiently small fixed constant, Poisson summation gives
+only nonstationary integrals. Their total is
+\(\ll_J M\sum_{\ell\in\mathbb Z}(F+M|\ell|)^{-J}\) by integration
+by parts. This is negligible since
+\(F\gg X/(MN^2)\gg X^{0.38}\).
+
+\subsection{The critical range and a second Fourier transform}
+Write
+\[
+ M=X^a,\quad N=X^b,\quad D=X^g,\quad
+ K=X^\kappa=(HN/D)X^{-\sigma},\qquad \Delta=t-a.
+\]
+We may choose the dyadic scales as above so that \(g,\sigma\ge0\),
+allowing constant factors in the endpoints. We have
+\(\Delta\ge\delta/2\). Set
+\[
+ E_0=2b+(1-3t)/2,\qquad z=(\Delta-g)_+,\qquad w=(g-\Delta)_+,
+\]
+where \(u_+=\max(u,0)\). Then
+\begin{align}
+ \kappa&=2b-\Delta-g-\sigma,\qquad C=X^{2b-g},
+       \qquad F=X^{1-t-\sigma}, \label{eq:rb-exp}\\
+ L&=X^{1-2t+\Delta-\sigma},\qquad W_0=X^w,\qquad\rho=X^{-z}.
+ \notag
+\end{align}
+Denote the contribution of the given \(D,K\) block to \(U\) by
+\(U_{D,K}\). Counting all \(H^2\) possible pairs for each triple
+\((d,r,s)\) gives
+\[
+ \frac{|U_{D,K}|}{MN^2}
+ \ll\frac{CH^2\sqrt F}{MN^2}
+ =X^{E_0-\Delta-g-\sigma/2}.
+\]
+We may thus assume
+\begin{equation}\label{eq:rb-hard}
+ \Delta+g+\sigma/2\le E_0+\xi
+\end{equation}
+for a fixed \(0<\xi<\min(\delta/4,10^{-4})\).
+In this case
+\[
+ 0<E_0<0.029,\qquad b>(3t-1)/4>0.0755,\qquad
+ \kappa\ge 3t-1-2b-2\xi>0.121.
+\]
+Moreover \(L\gg X^{0.068}\), \(K\gg N/D\), and
+\begin{equation}\label{eq:rb-freq}
+ F/K\gg K^2 X^{0.02},\qquad F/K\gg CL X^{0.07}.
+\end{equation}
+In fact \(\sigma\le2(E_0+\xi)\), and the two exponent differences
+in \eqref{eq:rb-freq} are respectively
+\(1-t-6b+3\Delta+3g+2\sigma\) and \(t-4b+2g+\sigma\).
+
+Poisson summation in \(m\) and stationary phase now give
+\begin{equation}\label{eq:rb-station}
+ \sum_m\psi(m/M)e(xk/(mc))
+ =\frac M{\sqrt F}\sum_{\ell\asymp L}
+ A(k/K,c/C,\ell/L)e(2\sqrt{xk\ell/c})+O(F^{-1/2}).
+\end{equation}
+Indeed the stationary phase is \(xk/(mc)+\ell m\) at
+\(m=\sqrt{xk/(c\ell)}\). On scaling by \(M\) the phase divided by \(F\)
+is a smooth member of a compact family on a positive compact interval,
+with second derivative bounded below. Use all positive \(\ell\) in a
+sufficiently wide constant multiple of the \(L\) range. As in
+\eqref{eq:rb-b} the leading coefficient is smooth and vanishes outside
+the stationary support. Its derivatives in each of the three displayed
+scaled arguments are uniformly bounded for \(x=X+O(Y)\).
+The error \(O(MF^{-3/2})\) per index sums to \(O(F^{-1/2})\).
+The remaining frequencies cost
+\(O_J(M\sum_\ell(F+M|\ell|)^{-J})\) on their nonstationary range.
+The error in \eqref{eq:rb-station} therefore costs
+\[
+ \ll CH^2 F^{-1/2}/(MN^2)=X^{E_0-\Delta-g-\sigma/2}/F
+\]
+after normalization, which is negligible.
+
+Expand \(A\) in a Fourier series in \(k/K\) after smooth extension
+to a fixed larger interval. Its coefficients are bounded by a
+summable sequence uniformly in \(c/C,\ell/L\). Keep the contributions
+with common \(k\) together by setting
+\[
+ \omega_{r,s}(k)=\#\{1\le h_1,h_2\le H:h_1s-h_2r=k\}.
+\]
+Since the remaining factors \(b_{dr}\overline{b_{ds}}\) depend only on
+the outer indices, the main contribution to \(|U_{D,K}|\) is at most a
+constant times \(M/\sqrt F\) times the supremum over \(\beta\) of
+\begin{equation}\label{eq:rb-v}
+ V=\sum_{d,r,s,\ell}
+ \left|\sum_{k\in I}\omega_{r,s}(k)
+      e(\beta k+2\sqrt{xk\ell/c})\right|.
+\end{equation}
+Here \(I\) is the fixed dyadic interval at scale \(K\). The outer sum
+is on the preceding ranges, with \((r,s)=1\), and has \(O(CL)\) terms.
+In particular its \(\ell\)-range is independent of \(k\).
+
+\subsection{Sparse shifts and removal of the linear twist}\label{sec:rb-mask}
+Set \(\alpha=\overline s/r\), where \(\overline s\) is an inverse
+modulo \(r\), with \(\alpha=0\) when \(r=1\).
+The condition \(\omega_{r,s}(k)\ne0\) implies
+\(\|\alpha k\|\ll\rho\) because \(h_1\equiv\overline s k\bmod r\).
+We also have the Fourier representation
+\begin{equation}\label{eq:rb-four}
+ \omega_{r,s}(k)=\int_{\mathbb R/\mathbb Z}e(\gamma k)\,d\mu(\gamma)
+ \quad(k\in I),\qquad
+ \|\mu\|_{\rm TV}\ll X^\varepsilon W_0 ,
+\end{equation}
+where the finite complex measure \(\mu\) can depend on \(r,s\).
+Indeed, require \(h_1\equiv\overline s k\bmod r\).
+On this congruence the number \((h_1s-k)/r\) is an integer. Impose
+its membership in \([1,H]\) by integrating
+\[
+ e(v(h_1s-k)/r)\sum_{1\le h_2\le H}e(-v h_2)
+\]
+over \(0\le v\le1\). The Dirichlet kernel has \(L^1\) norm
+\(O(\log(2H))\). For fixed \(v\), insertion of the congruence by the
+\(r\) additive characters yields a sum of linear phases in \(k\).
+The absolute sum of their coefficients is at most
+\[
+ \frac1r\sum_{j\bmod r}
+       \left|\sum_{1\le h_1\le H}e((j+vs)h_1/r)\right|
+ \ll H/r+\log(2r)\ll X^\varepsilon W_0.
+\]
+For the first inequality use the geometric sum estimate, retaining the
+trivial bound \(H\) for a closest point to an integer and summing the
+reciprocal distances of the remaining equally spaced points.
+This proves \eqref{eq:rb-four}.
+
+Choose \(Q=\lfloor X^{2E_0+\zeta}\rfloor\), with fixed
+\(0<\zeta<10^{-3}\) to be made sufficiently small.
+We have \(Q\le\sqrt K\) in view of \(E_0<0.029\), \(\kappa>0.121\).
+For each \(d,r,s\) let
+\[
+ \mathcal J=\{j\in\mathbb Z:0\le j\le Q,\ \|\alpha j\|\le\rho\}.
+\]
+Then \(|\mathcal J|\gg \rho Q\). To see this, partition the circle
+into \(\lceil1/\rho\rceil\) equal parts. Cauchy--Schwarz gives
+\(\gg\rho(Q+1)^2\) ordered pairs of the points
+\(\alpha j\), \(0\le j\le Q\), in the same part. Each absolute
+difference of their indices occurs at most \(2(Q+1)\) times.
+
+Fix \(u=(d,r,s,\ell)\), write \(\Phi_u(k)=2\sqrt{xk\ell/c}\),
+and denote the inner sum of \eqref{eq:rb-v} by \(V_u\).
+Average its translates under \(j\in\mathcal J\). If
+\(k+j\in I\) and \(\omega_{r,s}(k+j)\ne0\), then \(k\in I+[-Q,0]\)
+and \(\|\alpha k\|\le C_1\rho\) for a fixed \(C_1\).
+Let \(\mathcal K\) be the set of integers satisfying these two latter
+conditions. We have \(|\mathcal K|\ll\rho K\), because \(K\gg r\),
+\(\rho r\gg1\), and \(\overline s\) permutes the residue classes
+under multiplication. Thus, with \(\mathop{\rm 1}_I\) indicating the
+specified interval, the following identity holds:
+\[
+ V_u=\int\sum_{k\in\mathcal K}
+       \frac1{|\mathcal J|}\sum_{j\in\mathcal J}
+       \mathop{\rm 1}_I(k+j)
+       e\big((\beta+\gamma)(k+j)+\Phi_u(k+j)\big)\,d\mu(\gamma).
+\]
+Terms outside \(I\) are taken as zero. This common restriction on
+\(k\) was imposed while the original coefficients were still present.
+The identity uses \eqref{eq:rb-four} only after that step.
+
+Bound the integral by the total variation times a supremum.
+For each twist, apply Cauchy--Schwarz over \(k\in\mathcal K\).
+In the resulting sum of squares extend \(k\) to all integers, then
+expand the square of the shift sum. The linear twist in \(k\) cancels.
+The diagonal before the factor \(\|\mu\|_{\rm TV}^2\) costs
+\(O(\rho K^2/|\mathcal J|)\). Each positive difference
+\(q=j_1-j_2\) occurs at most \(|\mathcal J|\) times and satisfies
+\(\|\alpha q\|\le2\rho\). After translating by \(j_2\) the interval
+of summation is exactly \(I\cap(I-q)\) for all these pairs.
+The twist contributes only a constant of modulus one. Hence
+\begin{align}
+ |V_u|^2&\ll X^\varepsilon W_0^2
+ \left(\frac{K^2}{Q}+
+       \frac KQ\sum_{\substack{1\le q\le Q\\\|\alpha q\|\le2\rho}}
+                           |S_u(q)|\right), \label{eq:rb-mask}\\
+ S_u(q)&=\sum_{k\in I\cap(I-q)}
+ e\left(2\sqrt{x\ell/c}\left(\sqrt{k+q}-\sqrt k\right)\right).
+ \notag
+\end{align}
+In particular no twist depending on \(u\) remains in \(S_u(q)\).
+Put \(Z=V/(CLKW_0)\), and let \(\mathcal U_q\) consist of the
+outer indices \(u\) with \(\|\overline s q/r\|\le2\rho\).
+Cauchy--Schwarz over \(u\) gives
+\begin{equation}\label{eq:rb-sparse}
+ Z^2\ll X^\varepsilon
+ \left(\frac1Q+\frac1{CLKQ}\sum_{1\le q\le Q}
+                                  \sum_{u\in\mathcal U_q}|S_u(q)|\right).
+\end{equation}
+
+\subsection{The double large sieve and the power margins}
+For fixed \(r\) the number of eligible \(s\) is
+\(O(\rho r+(q,r))\). In fact the \(s\)-range has length \(O(r)\).
+Inverses permute the reduced residues and multiplication by \(q\)
+maps residues onto multiples of \((q,r)\), each at most \((q,r)\)
+times. The elementary estimate
+\[
+ \sum_{r\asymp R}(q,r)\ll R\,d(q)
+\]
+follows by summing divisors common to \(q,r\), with \(d(q)\) the
+divisor function. As \(\rho N/D\ge1\), this gives
+\(O(X^\varepsilon\rho C)\) admissible triples \((d,r,s)\), and
+\(|\mathcal U_q|\ll X^\varepsilon\rho CL\).
+
+The phase of \(S_u(q)\) factors as \(T v_u g(k)\), with
+\[
+ v_u=\sqrt{\frac{\ell/L}{c/C}},\qquad
+ g(k)=\frac{\sqrt K}{q}(\sqrt{k+q}-\sqrt k),\qquad
+ T=2q\sqrt{\frac{xL}{CK}}\asymp Fq/K.
+\]
+Both factors \(v_u,g(k)\) are bounded. By \eqref{eq:rb-freq},
+any two \(v_u\) within \(O(1/T)\) have the same rational number
+\(\ell/c\). Indeed distinct normalized ratios have separation
+\(\gg1/(CL)\), which is preserved up to a fixed constant upon taking
+square roots in the given compact range.
+The number of such pairs in \(\mathcal U_q\), including repeated
+ratios, is
+\begin{equation}\label{eq:rb-close}
+ \ll X^\varepsilon\rho CL .
+\end{equation}
+For each eligible triple with fixed \(c\), enlarge the second triple
+to all possible triples with product \(c'\asymp C\). There are
+\(O(X^\varepsilon)\) choices per \(c'\) by the divisor bound.
+For fixed \(c,c'\), equality of the ratios requires \(\ell\) to be a
+multiple of \(c/(c,c')\), and determines \(\ell'\). This costs
+\(O(L(c,c')/c)\). Summation over \(c'\) by the preceding gcd estimate
+gives \(O(X^\varepsilon L)\) per eligible first triple.
+
+Let \(A=Q^{2/5}\). By \eqref{eq:rb-freq} we have
+\(T\gg K^2\), and \(q\le\sqrt K\). Lemma~\ref{lem:rb-energy} at
+scale \(K\) with shift \(q\) therefore bounds the number of quadruples
+of \(k\)'s whose differences of \(g\)-values agree to \(O(1/T)\) by
+\[
+ \ll X^\varepsilon K^2 A .
+\]
+We use the double large sieve in \cite[Lemma 8]{rb-rs}.
+For two finite indexed lists of bounded real numbers \(u_i,v_j\),
+coefficients of modulus at most one and \(T\ge1\), it bounds
+\[
+ \left|\sum_{i,j}\alpha_i\beta_j e(Tu_i v_j)\right|
+ \ll (T B_1B_2)^{1/2},
+\]
+where \(B_1,B_2\) count pairs of indices within distance \(O(1/T)\)
+in each respective list, including multiplicities. Fixed changes in
+the size bounds and in the spacing scale are harmless by rescaling.
+
+Here is a direct proof of the form used here. Put
+\(P(u)=\sum_j\beta_j e(Tu v_j)\) and partition a bounded interval
+containing all the \(u_i\) into cells of length \(1/T\), extending it
+slightly if necessary. Cauchy--Schwarz over the cells bounds the square
+of the bilinear sum by \(B_1\sum_I\sup_{u\in I}|P(u)|^2\), since the
+sum of the squares of the cell populations is at most \(B_1\). Comparing
+each value to the cell average and integrating the derivative bounds
+the sum of suprema by
+\[
+   2T\int_{-C}^C\left(|P(u)|^2+T^{-2}|P'(u)|^2\right)\,du
+\]
+for a fixed \(C\). Majorize this indicator by a constant multiple of
+\((\sin(\pi\delta u)/(\pi\delta u))^2\), with \(0<\delta<1/(1+C)\).
+Its Fourier transform is bounded and supported in \([-1,1]\). On
+expanding the two squares only pairs with \(|v_j-v_k|\le 1/T\)
+remain. The coefficients, also those of \(P'/T\), are bounded.
+Thus the integral is \(O(B_2)\), as required.
+
+Apply the inequality to the lists \(v_u\) and \(g(k_1)-g(k_2)\) on expanding
+the second moment. All coefficients in this application are one,
+and the \(k\)-interval in \eqref{eq:rb-mask} is independent of \(u\).
+With \eqref{eq:rb-close} and Cauchy--Schwarz this gives
+\[
+ \sum_{u\in\mathcal U_q}|S_u(q)|^2\ll X^\varepsilon
+       (T\rho CL K^2A)^{1/2},\qquad
+ \sum_{u\in\mathcal U_q}|S_u(q)|\ll X^\varepsilon
+       (\rho CL)^{3/4}(TK^2A)^{1/4}.
+\]
+Inserting the second bound in \eqref{eq:rb-sparse} yields
+\begin{equation}\label{eq:rb-final}
+ Z^2\ll X^\varepsilon\left(Q^{-1}
+  +\rho^{3/4}\left(\frac{FQA}{K^3 CL}\right)^{1/4}\right).
+\end{equation}
+
+By \eqref{eq:rb-station} the relative cost after division by \(MN^2\)
+is bounded by a constant times \(X^E Z\), apart from the negligible
+error already considered, with
+\[
+ E=\log_X\left(\frac{CLKW_0}{\sqrt F N^2}\right)
+  =E_0-g-\min(g,\Delta)-3\sigma/2.
+\]
+The first term in \eqref{eq:rb-final} saves a fixed power since
+\(2E-(2E_0+\zeta)\le-\zeta\).
+For the second term it suffices, using \(F/L=M\), that
+\[
+ 8E+\frac75(2E_0+\zeta)<2b-g-a+3\kappa+3z .
+\]
+The right side equals \(8b-t-2\Delta-4g-3\sigma+3z\).
+Since \(4g+3z\ge2\Delta\) and \(E\le E_0-g-3\sigma/2\),
+it is enough to have
+\[
+ \frac{54}5 E_0+\frac75\zeta < 8b-t.
+\]
+At \(\zeta=0\) the margin on the whole range \(b\le B\)
+is at least
+\begin{equation}\label{eq:rb-margins}
+ m_0=(76t-27-68B)/5 .
+\end{equation}
+This is positive by \eqref{eq:rb-level} at \(t\).
+Choose \(\zeta\) sufficiently small and then \(\varepsilon\)
+sufficiently small. This proves \(U\ll MN^2X^{-\epsilon_2}\)
+for some fixed \(\epsilon_2>0\), including all dyadic blocks.
+Inequality \eqref{eq:rb-trig} and the unrestricted version of
+\eqref{eq:rb-result} follow.
+
+For coprimality insert
+\(\mathop{\rm 1}_{(m,n)=1}=\sum_{j\mid m,\ j\mid n}\mu(j)\).
+At \(j\le X^\eta\), apply the estimate just proved with both coefficient
+sequences supported on multiples of \(j\), choosing \(\eta>0\) smaller
+than half the saving in the unrestricted bound.
+For larger \(j\) the actual counts have total absolute contribution
+\[
+ \ll X^\varepsilon\sum_{X^\eta<j\le X^B}(Y/j^2+1),
+\]
+by counting multiples of \(j^2\) and using the divisor bound.
+The main terms cost \(\ll X^\varepsilon Y\sum_{j>X^\eta}j^{-2}\)
+by the harmonic sum bound. Both save a fixed power since \(B<\theta\).
+The restriction \(mn\mid P(z)\) adds only separate squarefreeness and
+prime-support restrictions on \(m,n\). This finishes the proof of
+the general estimate.
+
+To check the stated numerical saving under \eqref{eq:rb-safe},
+take \(\delta=2\cdot10^{-6}\), \(\nu=10^{-6}\), \(\xi=10^{-7}\)
+and \(\zeta=10^{-5}\). The specified range of \(\theta\) gives
+\(t>0.434\) and
+\[
+ B=d-\theta+\delta
+ \le (76\cdot0.43535-27-0.00072)/68+\delta<0.09.
+\]
+By exact substitution in \eqref{eq:rb-margins},
+\[
+ m_0=\frac{144\theta-27-68d-76\nu-68\delta}{5}
+ \ge\frac{0.00072-0.000212}{5}=0.0001016>\frac75\zeta.
+\]
+For \(\theta=0.4345\) and \(d=0.52304\), the exact values are
+\[
+ t=0.434499,\qquad B=0.088542,\qquad
+ m_0=(0.00128-0.000212)/5=0.0002136 .
+\]
+The powers saved in \(U/(MN^2)\) before \(X^\varepsilon\) losses are
+at least \(\delta/2\) on the diagonal, \(\xi\) outside
+\eqref{eq:rb-hard}, and
+\(\min(\zeta/2,(m_0-7\zeta/5)/8)\) inside it.
+The smoothing loss is \(O(YX^{-\nu/2+\varepsilon})\).
+Thus we may take a saving of \(3\cdot10^{-8}\) in
+\eqref{eq:rb-result} without coprimality, and \(10^{-9}\) with
+coprimality, using \(\eta=10^{-8}\) above and bounded coefficients.
+This completes Proposition~\ref{prop:rb-bilinear}.
+\hfill\(\square\)
+
+\section{The weighted lower sieve}\label{sec:greaves}
+Let $H=X^\theta$, and use a fixed nonnegative $C^1$ function $W$
+supported on $[0,1]$ with positive integral. Write
+\[
+ w_j=W((j-X)/H),\qquad Y=H\int_0^1 W(u)\,du,\qquad
+ R_c=\sum_{c\mid j}w_j-\frac{Y}{c}.
+\]
+The same conclusions hold for the unweighted open interval, with $Y=H$.
+We take
+\begin{align*}
+ \theta&=0.4345,& d&=0.52304,& D&=X^d,\\
+ E&=0.019,& V&=0.07437,&
+ T&=\frac{1/d-E}{2}+10^{-6},\qquad U=\frac{\theta-3\cdot10^{-6}}d.
+\end{align*}
+For $P(z)=\prod_{p<z}p$, put
+\[
+ S_p=\sum_{\substack{p\mid j\\(j,P(D^V))=1}} w_j,\qquad
+ \mathcal T=\sum_{D^U\le p<D^T}\left(T-\frac{\log p}{\log D}\right)S_p.
+\]
+Here and throughout this section $p$ ranges over primes.
+
+\begin{proposition}\label{prop:greaves-main}
+With the preceding parameters,
+\begin{align*}
+ \sum_{\Omega(j)\le2}w_j
+ &\ge \frac{2Y}{(T-E)\log D}
+      \left(\mathcal G-\frac{\log D}{2Y}\mathcal T+o(1)\right),\\
+ \mathcal G&=T\log\frac1U+(1-T)\log\frac1{1-U}
+          -\log\frac43-E\log3+0.13373.
+\end{align*}
+Equivalently the term subtracted from $\mathcal G$ is
+\[
+ \frac{\log X}{2Y}\sum_{D^U\le p<D^T}
+         \left(dT-\frac{\log p}{\log X}\right) S_p .
+\]
+\end{proposition}
+
+\begin{proof}
+We use Halberstam and Richert \cite[Theorem~A, p.~206]{gr-hr2}.
+In their notation the level $y$ is $D$, their reference mass $X$ is
+our $Y$, and their $\omega$ is the constant function one on the squarefree
+integers. Their conditions $(A_0)$ and $(\Omega(1))$ on p.~184 follow
+from $0\le1<p$ and the Mertens estimate
+\[
+  \sum_{z_1\le p<z}\frac{\log p}{p}=\log(z/z_1)+O(1)
+  \qquad(2\le z_1\le z).
+\]
+The required parameter conditions are
+\[
+ E_0=\max\{E,(1-T)/3\}\le V\le1/4,\quad
+ 1/2\le U\le T<1,\quad U+3V\ge1,\quad
+ V\ge V_0=0.074368\ldots,
+\]
+where the last constant is given in \cite[(6.16)]{gr-hr2}.
+Section~\ref{sec:gr-origin} gives a direct derivation that avoids
+reliance on the printed digits of $V_0$.
+Indeed $0.94645<T<0.94646$, $0.83071<U<0.83072$,
+$U+3V>1.0538$, and $E_0=E$. The two parameters $E,V$ are independent
+subject to these inequalities. Our choice keeps the same cutoff for
+small primes while increasing the weight assigned to a single
+prime factor above it.
+
+For $\sigma\in\{U,T\}$ let
+\[
+ \gamma_\sigma(j)=
+ \mathbf1_{(j,P(D^V))=1}
+ \left(1-\sum_{\substack{D^V\le p<D^\sigma\\p\mid j}}
+       \frac{T-\log p/\log D}{T-E}\right)_+,
+ \qquad r_+=\max(0,r).
+\]
+Since $E_0=E$, the two nonzero pieces of the prime weight in
+\cite[(1.3)]{gr-hr2} have one formula. Thus $\gamma_U$ is exactly
+the weight in Theorem~A. In applying the bound on the underlying
+prime weight in \cite[(1.8)]{gr-hr2}, the linear upper bound
+$(\log p/\log D-E)/(T-E)$ pertains to the active primes $p\ge D^V$.
+For smaller primes the underlying weight is zero by definition,
+as in the sign argument of \cite[p.~169]{gr-hr1}. In particular
+we never use a negative upper bound for this zero weight.
+Theorem~A gives
+\begin{align}
+ \sum_j w_j\gamma_U(j)&\ge
+ \frac{2Y}{(T-E)\log D}
+ \Bigg(T\log\frac1U+(1-T)\log\frac1{1-U}
+          -\log\frac43-E\log3\notag\\
+ &\hspace{33mm}{}+\alpha(V)-E\beta(V)+o(1)\Bigg)
+ -(\log D)^{1/3}\mathcal R,\label{eq:gr-HR}\\
+ \mathcal R&=\sup_{|a_m|,|b_n|\le1}
+   \left|\sum_{\substack{m<M,\ n<N\\mn\mid P(D^U)}}a_m b_n R_{mn}\right|.
+ \notag
+\end{align}
+Here we used $e^\gamma\prod_{p<D}(1-1/p)\sim1/\log D$ with
+Euler's constant $\gamma$. We have enlarged the remainder by taking
+the supremum. The theorem permits any real $M>D^U$, $N>1$, $MN=D$.
+
+For completeness, the formulation of \cite[p.~155]{gr-hr1} uses a
+finite integer sequence. For real nonnegative weights, apply the
+theorem to $\lfloor K w_j\rfloor$ copies of each $j$, with reference
+mass $KY$. One may make the copies distinct by adding multiples of
+$P(D^U)$ since all tests in \eqref{eq:gr-HR} are unchanged. The theorem
+has no size bound on the members of the sequence. Its error constant
+depends only on the constant in $(\Omega(1))$ and on $U$. Divide by
+$K$ and let $K\to\infty$ at fixed $X$. The error in the supremum from
+replacing the coefficients $w_j$ by their approximations tends to
+zero by the triangle inequality for a finite sum.
+
+Take $M=X^{\theta-2\cdot10^{-6}}$ and $N=X^{0.088542}$.
+Their product is $D$ and $D^U=X^{0.434497}<M$.
+In Proposition~\ref{prop:rb-bilinear} we may take
+$B=0.088542$ and $\delta=2\cdot10^{-6}$, since
+$144\theta-27-68d=0.00128>0.00072$ in \eqref{eq:rb-safe}.
+That proposition includes the restriction $mn\mid P(D^U)$.
+It gives $\mathcal R\ll HX^{-c}$ for some $c>0$. For smooth $W$
+this follows by partial summation. More explicitly, for each $0\le u\le1$
+the interval $(X,X+uH]$ is the difference between $(X-H,X+uH]$
+and $(X-H,X]$, both with lengths comparable to $H$. Integrate the
+difference of their remainders against $-W'(u)\,du$. This yields $R_{mn}$
+and preserves the power saving. Lemma~\ref{lem:gr-integral} below gives
+$\alpha(V)-E\beta(V)>0.13373$.
+
+Since all the subtracted terms in the definition of $\gamma_\sigma$
+are nonnegative, the positive part gives
+\[
+ \sum_j w_j\gamma_T(j)\ge
+ \sum_j w_j\gamma_U(j)-\mathcal T/(T-E).
+\]
+Suppose that $j$ is squarefree and has $r\ge3$ prime factors.
+If $\gamma_T(j)>0$, all these factors are at least $D^V$, and
+\[
+ rT-\frac{\log j}{\log D}
+ \le\sum_{\substack{p\mid j\\p<D^T}}
+          (T-\log p/\log D)<T-E.
+\]
+Hence $\log j/\log D>(r-1)T+E\ge1/d+2\cdot10^{-6}$, impossible
+on the interval for large $X$.
+
+Every nonsquarefree $j$ counted with positive weight has a divisor
+$p^2$ with $p\ge D^V$. Up to $p\le X^{1/3}$ the number of such $j$
+is $O(HD^{-V}+X^{1/3})$ by summing $H/p^2+1$. For $p>X^{1/3}$ write
+$j=bp^2$ with $b\le 2X^{1/3}$. For fixed $b$ the possible $p$ lie in
+an interval of length at most $H/\sqrt{bX}<1$. Thus all nonsquarefree
+survivors contribute $o(Y/\log D)$, since $\theta>1/3$ and $w_j\ll1$.
+This proves the proposition with $\Omega$ counting multiplicity.
+\end{proof}
+
+\subsection{The cutoff and the integral in the weighted sieve}\label{sec:gr-origin}
+We spell out the prime-sum limit in this application, so that the
+numerical location of the cutoff $V_0$ in Theorem~A is dispensable.
+For $V\le t\le1/4$ define
+\[
+ h_{2r}(t)=\int_{\mathcal D_{2r}(t)}
+ \frac{1}{1-t-\sum_{i=1}^{2r}t_i}\prod_{i=1}^{2r}\frac{dt_i}{t_i}
+ \qquad(r\ge1),
+\]
+where $\mathcal D_{2r}(t)$ is the region
+\begin{align}
+ &t<t_{2r}<\cdots<t_1,\qquad
+       t_{2r}<1-t-\sum_{i=1}^{2r}t_i,\notag\\
+ &\sum_{i<2j} t_i+3t_{2j}<1\quad(1\le j<r),\qquad
+   \sum_{i<2r} t_i+3t_{2r}\ge1.\label{eq:gr-domain}
+\end{align}
+Put
+\[
+ \psi(t)=\frac1{1-t}-\sum_{r\ge1}h_{2r}(t),\quad
+ \alpha(V)=\int_V^{1/4}\psi(t)\,dt,\quad
+ \beta(V)=\int_V^{1/4}\psi(t)\,\frac{dt}{t}.
+\]
+These are \cite[(6.12)--(6.18)]{gr-hr2}. Only $2r\le10$ can occur
+here, since $(2r+2)V<1$ on each nonempty domain.
+
+In \cite{gr-hr2}, (4.13), Proposition~1 and (6.7) precede the use
+of $V_0$. Their parameter restrictions (1.6)--(1.7) require $V$
+bounded below by a fixed positive constant, in addition to
+$E_0\le V\le1/4$, $1/2\le U\le T<1$ and $U+3V\ge1$.
+Write $z$ for their auxiliary variable $x$ from (2.9), with
+$\log z/\log D\to1$ by (6.4)--(6.5).
+In the braces of (6.7), the part producing $\alpha(V)-E\beta(V)$
+is a sum over $z^V\le p<z^{1/4}$, with coefficient
+$(t-E)/p$ at $t=\log p/\log z$. Its first inner term is $1/(1-t)$.
+The subtracted terms, by (6.8), run over products
+$q_1\cdots q_{2r}$ of distinct primes with $q_1>\cdots>q_{2r}>p$.
+The stopping rule $\bar\chi^-_z$ and
+$q_{2r}<z/(pq_1\cdots q_{2r})$ give precisely
+\eqref{eq:gr-domain} on writing $t_i=\log q_i/\log z$.
+Their summand is
+\[
+ \frac1{q_1\cdots q_{2r}}\frac1{1-t-\sum_i t_i}.
+\]
+By Mertens' theorem the measures
+$\sum_{z^V\le q\le z,\ q\ \mathrm{prime}}q^{-1}\delta_{\log q/\log z}$
+converge weakly to $dt/t$ on $[V,1]$. The same is true of each fixed product measure,
+as can also be seen by approximating with boxes. The integrands on
+these domains are bounded because $1-t-\sum t_i>V$. The boundaries
+lie on finitely many hyperplanes of measure zero. Hence the limit of
+this part of (6.7) is exactly $\int_V^{1/4}(1-E/t)\psi(t)\,dt$.
+This proves the needed passage to (6.19) with $o(1)$. The sign
+condition on $\psi$ used on p.~205 for the quantitative error term
+is unnecessary here.
+Formula (4.13) and Proposition~1 of the same paper now give
+\eqref{eq:gr-HR} directly.
+
+\subsection{A certified bound for the integral}\label{sec:gr-cert}
+\begin{lemma}\label{lem:gr-integral}
+At $V=0.07437$ and $E=0.019$ one has
+$\alpha(V)-E\beta(V)>0.13373$.
+\end{lemma}
+
+\begin{proof}
+Let $L_{2r}=\int_V^{1/4}(1-E/t)h_{2r}(t)\,dt$. We subtract their
+sum from
+\[
+ L_0=(1-E)\log\frac{1-V}{3/4}-E\log\frac{1}{4V}.
+\]
+All the $L_{2r}$ are nonnegative. We describe the bounds checked by
+the accompanying program \texttt{cert.cpp}.
+
+\paragraph{The two-prime integral.}
+Write $a=t_1$, $b=t_2$, $Q=1/4-V$, and take $(p,q,r)$ in the unit
+cube as integration variables. In this calculation these letters are
+real variables. Put $t=V+Qp$ and $u=Q(1-p)$. The range of $b$ is
+$[t,(1-t)/3]$, and $a$ runs from $\ell=\max(b,1-3b)$ to
+$1-t-2b$. Splitting $b$ at $1/4$ gives two substitutions,
+each with $a=\ell+\Delta r$.
+\[
+\begin{array}{c|cccc}
+ & b & \ell & \Delta & |\partial(t,b,a)/\partial(p,q,r)| \\ \hline
+ 1&1/4-u(1-q)&1/4+3u(1-q)&uq& Q u^2 q\\
+ 2&1/4+uq/3&b&u(1-q)& Q u^2(1-q)/3
+\end{array}
+\]
+The integrand after substitution is the last column times
+\[
+ \frac{1-E/t}{a b\{b+\Delta(1-r)\}} .
+\]
+It is smooth on the closed cube. We apply the two-point Gauss rule
+on $n=128$ equal panels on each axis. Each node is
+$(6i+3\pm\sqrt3)/(6n)$ for $0\le i<n$, with weight $1/(2n)$.
+The error per axis is at most the supremum of the absolute fourth
+derivative divided by $4320 n^4$. Indeed, on an interval of length
+$h$, integrate the cubic Hermite interpolation remainder at the two
+nodes, using the squared product of the distances to the nodes and
+the factor $1/4!$. Positivity and total mass one of the quadrature
+weights allow the three one-dimensional errors to be added by
+telescoping.
+
+Here the sum of the fourth derivative bounds for the two cubes on
+any one axis is at most
+\[
+ 6 \cdot 4!\binom{8}{4}5^4.
+\]
+To verify this, in one variable the integrand is a constant times
+five factors. They are the polynomial part of the Jacobian,
+$1-E/t$, and the three reciprocals of $a,b,b+\Delta(1-r)$.
+After taking out $Q^3$ or $Q^3/3$, the polynomial part is a product
+of $(1-p)^2$ and $q$ or $1-q$. Its derivatives of order $j$ divided
+by $j!$ have absolute value at most $5^j$. Each denominator is affine
+in each individual variable. We have $a\ge1/4$,
+$t,b,b+\Delta(1-r)\ge V$. The slopes in absolute value are at most
+$3Q$ for $a$, $Q$ for $t,b$, and $2Q$ for the last denominator.
+The slope divided by the minimum value is therefore less than five.
+For a reciprocal the normalized derivative of order $j$ is bounded
+by $5^j$ times the reciprocal of the minimum. For $1-E/t$ it is
+bounded by $5^j$ since $E\le V$. The product rule now gives the
+displayed bound, using $(4/3)Q^3/((1/4)V^2)<6$ and the
+$\binom{8}{4}$ ways to distribute four derivatives among five
+factors.
+
+\paragraph{The longer integrals.}
+Write $k=2r-2\ge2$, and rescale the first $k$ variables and the last
+two by
+\[
+ S=(1-t_1-\cdots-t_k)^{-1},\qquad v_i=St_i\ (1\le i\le k),
+ \quad s=\sum_{i=1}^k v_i=S-1,\qquad
+ (a,b,x)=S(t_{k+1},t_{k+2},t).
+\]
+For the first $k$ variables,
+$\prod dt_i/t_i=S^{-1}\prod dv_i/v_i$, by the determinant of the
+map $t_i=v_i/(1+\sum v_j)$. The last denominator of $h_{k+2}$
+becomes $(1-a-b-x)/S$, cancelling that first factor $S^{-1}$.
+There remains the factor $dx/S$ from $dt$.
+The transformed restrictions include
+\begin{equation}\label{eq:gr-final-pair}
+ SV\le x\le b\le a\le v_k<\cdots<v_1,\qquad
+ a+3b\ge1,\qquad x\le1-a-2b,\qquad v_k<1/2 .
+\end{equation}
+The last inequality comes from $\sum_{i<k}t_i+3t_k<1$.
+Endpoint equalities have zero measure. In particular $a\ge1/4$,
+$x\le1/4$ and $s\le1/(4V)-1<2.37$.
+
+For $k=2$, \eqref{eq:gr-final-pair} gives all the conditions.
+At fixed $s$, integration in $v_2$ from $a$ to $l=\min(1/2,s/2)$
+gives
+\[
+ K(a,s)=\int_a^l\frac{dv}{v(s-v)}
+   =\frac1s\log\frac{l(s-a)}{(s-l)a}.
+\]
+Write $A=1-a-b$ and $L=1-a-2b$. We have $L\le b$ by
+$a+3b\ge1$. Integrating in $x$ gives zero for $L\le SV$,
+and otherwise gives
+\begin{align*}
+ J(A,L,S)&=\int_{SV}^{L}\frac{1/S-E/x}{A-x}\,dx\\
+ &=\left(\frac1S-\frac E A\right)\log\frac{A-SV}{A-L}
+   -\frac E A\log\frac L{SV}.
+\end{align*}
+Thus $L_4$ integrates $K(a,s)J(A,L,1+s)/(ab)$ against
+$da\,ds\,db$ on
+\[
+ 1/4\le a\le1/2,\quad 2a\le s\le1/(4V)-1,\quad
+ (1-a)/3\le b\le\min\{a,(1-a-SV)/2\}.
+\]
+The integral defining $J$ shows it decreases with $A$ and $S$
+and increases with $L$, since $1/S-E/x\ge0$ on its domain.
+
+Use cubes of side $h=1/2048$. For the $a$-cell with left endpoint
+$a_0$, start the $s$-cells at $2a_0$ and the $b$-cells at
+$(1-a_0-h)/3$ rounded down. Denote the other left endpoints by
+$s_0,b_0$. A cube need only be counted if
+\[
+ V(1+s_0)<1/4,\quad b_0\le a_0+h,\quad
+ 1-a_0-2b_0>V(1+s_0).
+\]
+These tests drop only empty cells up to boundary points.
+With $l_1=\min(1/2,(s_0+h)/2)$ the upper bound used for $K$ is
+\[
+ \frac1{s_0}\log\frac{l_1(s_0+h-a_0)}{(s_0-l_1)a_0}.
+\]
+For $J$ use the lower bound $1-(a_0+h)-(b_0+h)$ for $A$, the upper
+bound $1-a_0-2b_0$ for $L$, and $S=1+s_0$. The first of these bounds
+exceeds the second since $b_0>2h$. Dividing by $a_0b_0$ and using
+the entire cube gives an upper sum.
+
+\paragraph{The tail.}
+For $k=4,6,8$ retain only $v_i\ge1/4$ and their order, dropping
+their other restrictions, including $a\le v_k$. The ordered
+integral is $1/k!$ times the symmetric integral. For $SV\le1/4$
+put $B=3/4-3SV$. The remaining region is contained in
+\[
+ 1/4\le a\le1-3SV,\qquad
+ \frac{1-a}{3}\le b\le\frac{1-a-SV}{2},\qquad
+ SV\le x\le 1-a-2b .
+\]
+It has volume $B^3/108$ by two elementary integrations following
+the $x$ integration. Here $S\ge2$, so $a\le1-6V<0.554$ and
+\[
+ \frac{1}{ab(1-a-b-x)}\le\frac1{ab^2}
+ \le\frac9{a(1-a)^2}\le90.
+\]
+The last inequality follows by checking the endpoints $1/4,0.554$
+and the stationary point $1/3$. Since $1/S-E/x\le1/S$, this gives
+\[
+ L_{k+2}\le\frac1{k!}\int_{v_1,\ldots,v_k\ge1/4}
+ \frac{10(3/4-3VS)_+^3}{12S}\prod_{i=1}^k\frac{dv_i}{v_i}.
+\]
+Use mesh $h=1/1024$ and give each interval $[ih,(i+1)h)$,
+$i\ge256$, mass $1/i\ge\log(1+1/i)$. The integrand is decreasing
+in $S$, so evaluate it at $1+h\sum i$. The program obtains the combined
+masses at a given $\sum i$ by ordinary discrete convolution, discarding
+indices with $h\sum i\ge 2.5$, where the positive part vanishes.
+
+\paragraph{Reproduction and arithmetic.}
+Run \texttt{sh compile.sh} in the directory containing
+\texttt{cert.cpp}. The program uses a single CPU thread, a C++17
+compiler and IEEE 754 binary64 arithmetic with directed rounding.
+It checks upward rounding, gradual underflow, the input rational
+enclosures and the enclosure for $\sqrt3$. It evaluates lower
+bounds by negating an upward-rounded operation on suitably signed
+operands. Products and sums are separate operations. Logarithms use
+only arithmetic. For $1\le z\le4$ put $y=(z-1)/(z+1)$. Then
+\[
+ 0\le\tfrac12\log z-\sum_{i=0}^{n-1}\frac{y^{2i+1}}{2i+1}
+ \le\frac{2y^{2n+1}}{2n+1}
+\]
+because $y\le3/5$. The program checks the argument range, taking
+$n=32$ for $L_0$ and $n=12$ for the cubes. In evaluating $J$, it
+rounds the first product up and the subtracted product down.
+The asserted rational inequalities are
+\[
+ L_0>0.1833679966,\qquad L_2<0.0476213849,\qquad
+ L_4<0.0019447114,\qquad
+ \sum_{r\ge3}L_{2r}<0.0000717570 .
+\]
+Subtraction gives the lemma.
+\end{proof}
+
+\section{Two estimates for sums of divisibility errors}\label{sec:two}
+
+For the proof of Theorem~\ref{main} take a fixed nonnegative smooth
+function $W$ with support in $(0,1)$, $0\le W\le1$, of positive
+integral. Retain $X,H,Y,w_j,R_c$ of Section~\ref{sec:greaves}.
+Write $L=\log X$ and $t(a)=\log a/L$ for $a>0$.
+In particular $R_c$ always measures the error for the ordinary
+multiples of $c$. The two estimates in this section have different
+roles from Proposition~\ref{prop:rb-bilinear}, which supplied the
+uniform bilinear bound for the weighted lower sieve.
+
+We say that a product variable has exponent $u$ if its size is
+$X^{u+o(1)}$. On dyadic blocks we take the logarithm to base $X$
+of the lower endpoint. All exponent conditions invoking power
+savings hold with a fixed margin on the ranges in question. The
+constants in power savings may depend on that margin. Multiplicities
+bounded by a fixed-order divisor function, logarithms and separation
+factors $X^{o(1)}$ may be absorbed by slightly decreasing each saving.
+
+\begin{lemma}\label{lem:recip}
+Consider
+\[
+     \sum_{k\asymp K}\sum_{n\asymp N} a_k b_n R_{kn},
+       \qquad K=X^u,\quad N=X^{D-u},
+       \quad |a_k|,|b_n|\le X^{o(1)} .
+\]
+Assume $K,N\gg1$ and $D\le0.63$.
+This sum is $O(HX^{-c})$ for some $c>0$ if
+\begin{equation}\label{recip}
+       1-4\theta+2D<u<3\theta-2D.
+\end{equation}
+If the $k$ sum instead has a smooth compactly supported amplitude
+in $k/K$ with all the required derivatives bounded by $X^{o(1)}$,
+one may replace the upper restriction by $u<1-\theta$.
+The smooth version is understood to sum over all integers $k$
+with the specified cutoff, without additional arithmetic restrictions
+on $k$. All scaled supports are in fixed compact positive intervals.
+\end{lemma}
+
+\begin{proof}
+Use the Fourier transform with kernel $e(-xy)$, where
+$e(x)=\exp(2\pi i x)$. By Poisson summation
+\[
+     R_{kn}=\frac H{kn}\sum_{h\ne0}
+            \widehat W(Hh/(kn))e(-Xh/(kn)).
+\]
+It suffices to take positive frequencies on dyadic ranges
+$h\asymp B=X^b$, $0\le b\le D-\theta+\epsilon$, with
+$\epsilon$ sufficiently small. The other sign is identical by
+conjugation, and the tails are negligible by rapid decay.
+Set
+\[
+    P=XB/(KN)=X^{1+b-D},\qquad R=NB=X^{D-u+b}.
+\]
+We have $R/P=X^{2D-u-1}\ll X^{4\theta-2}$.
+For $D<\theta-\epsilon$ no block remains. The smooth weight
+in $Hh/(kn)$ can be separated by Mellin inversion after inserting
+a fixed compact cutoff in $(h/B)/((k/K)(n/N))$ equal to one on
+the range. Its derivatives of each fixed order in this argument
+are uniformly bounded, since $v^j\widehat W^{(j)}(v)$ is bounded
+for each $j$. Thus the separated factors have modulus at most one
+with an integrable coefficient of bounded $L^1$ norm. When applying
+stationary phase below, derivatives in $k/K$ can also be paid
+by using higher fixed orders of decay of the Mellin transform.
+
+Group by the distinct numbers $r=hN/(Bn)$, of size $\asymp1$ and
+spacing $\gg1/R$. Having removed the prefactor $H/(KN)$ and
+absorbed factors $K/k,N/n$ in the coefficients, the grouped
+coefficients $\alpha_r$ satisfy
+$\sum_r|\alpha_r|^2\ll R X^{o(1)}$. Indeed equal fractions give
+$hn'=h'n=O(R)$ with divisor-bounded multiplicities.
+
+Here is the sampling estimate we use. For $-1$ or $1/2$ as exponent
+$\nu$, let $v_r=r$ or $\sqrt r$, let $J\gg1$ and
+$|\beta_j|\le X^{o(1)}$. For any fixed nonzero $c_0$,
+\begin{equation}\label{sampling}
+ \left|\sum_r\alpha_r\sum_{j\asymp J}\beta_j
+          e(c_0P v_r(j/J)^\nu)\right|^2
+   \ll X^{o(1)}R^{3/2}\big(J^2+J\sqrt P\big).
+\end{equation}
+For this estimate all sizes are at most fixed powers of $X$.
+Apply Cauchy in $r$ and expand the unweighted squared sum.
+Put $A(v)=\sum_r e(c_0P v_r v)$. On a fixed bounded interval,
+\[
+ \int (|A|^2+P^{-2}|A'|^2)\ll R+R^2\log(2+R)/P
+                          \ll R X^{o(1)}
+\]
+by integration term by term and spacing. On partitioning the
+difference range of $(j/J)^\nu$ into cells of width $1/P$,
+the squared suprema of $|A|$ sum to $O(P R X^{o(1)})$.
+In fact on each cell integrate the derivative from a point where
+$|A|^2$ is at most the average and apply Cauchy.
+The sum of squared counts of ordered pairs with difference in
+each cell is $O(X^{o(1)}(J^2+J^4/P))$ by Robert and Sargos
+\cite[Theorem 2]{rb-rs} for power $\nu$. Subdivide into a bounded
+number of dyadic intervals with integer endpoints $M,2M$ before
+applying Cauchy, use tolerance $O(1/P)$ on the scaled powers, and
+treat bounded $J$ trivially. Cauchy over the cells proves
+\eqref{sampling}.
+
+Apply \eqref{sampling} with $J=K$, $\nu=-1$, $v_r=r$.
+After multiplying by $H/(KN)$ and dividing by $H$ the squared
+bound is $X^{o(1)}B^2R^{-1/2}(1+\sqrt P/K)$.
+Its two exponents are increasing in $b$. At $b=D-\theta$ they are
+\[
+      (u+2D-3\theta)/2,\qquad
+      (1-4\theta+2D-u)/2 .
+\]
+This proves the first assertion.
+
+For the second assertion, if $u\le(1-\theta)/2$ and the lower
+condition has a fixed margin, the upper condition in \eqref{recip}
+holds with at least that margin as well. Otherwise take
+$u>(1-\theta)/2$. The oscillatory $k$ sum now has the form
+\[
+   \sum_k A_0(k/K)e(P r K/k).
+\]
+We have chosen the positive sign for convenience. Poisson summation
+in $k$, followed by stationary phase, gives
+\begin{align}
+ \frac K{\sqrt P}\sum_{j\asymp J}
+         A_1(r,j/J)e(2\sqrt{P K rj})+O(X^{o(1)}P^{-1/2}),
+        \qquad J=P/K ,\label{sp:dual}
+\end{align}
+when $J$ is bounded below by a sufficiently small positive constant.
+For $J$ smaller than that constant, there are no stationary points
+and repeated integration by parts gives an arbitrarily large power
+saving. To verify \eqref{sp:dual}, the stationary integral after
+scaling is $K\int A_0(v)e(P(r/v+(j/J)v))\,\dd v$.
+The critical point is $\sqrt{rJ/j}$ with second derivative of the
+phase divided by $P$ bounded away from zero. The smooth leading
+amplitude, including the constant angle, has bounded derivatives of
+every fixed order up to $X^{o(1)}$. The single-frequency error is
+$O(X^{o(1)}KP^{-3/2})$, and the nonstationary tail is
+$O_A(X^{o(1)}K\sum_j(P+K|j|)^{-A})$. These statements follow
+also by the quadratic change of variable
+$\sqrt{(j/J)v}-\sqrt{r/v}$ and the Gaussian integral. Summation
+gives the stated remainder.
+
+Separate $A_1$ by smooth Fourier expansion and apply
+\eqref{sampling} with $v_r=\sqrt r$ and $\nu=1/2$.
+The normalized squared bound is now
+\[
+ X^{o(1)} B^2\frac P{K^2} R^{-1/2}(1+K/\sqrt P).
+\]
+As $P\le K^2 X^\epsilon$ in this case, we can keep the second
+term with an extra factor $O(X^{\epsilon/2})$. Its exponent
+at $b=D-\theta$ is $(1-4\theta+2D-u)/2$, and it is smaller
+at lower $b$. The normalized error term costs
+$O(X^{o(1)} B/(K\sqrt P))$, which saves a power since
+$D\le0.63$ and $u>(1-\theta)/2$. This proves the lemma,
+choosing $\epsilon$ small compared with the fixed margins.
+\end{proof}
+
+\paragraph{Separating the variables.}
+For use below we give the elementary details behind several
+applications of Lemma~\ref{lem:recip}. A product of a fixed
+number of integer variables with arbitrary bounded one-variable
+coefficients may be grouped using divisor bounds. To impose a
+comparison $A(\mathbf m)\le B(\mathbf n)$ on two groups of
+polynomial size, merge the ordered value lists and break ties in
+the specified order. For a list of size $R_0$, the expansion of
+the indicator of $1,\ldots,R_0$ on the cyclic group of order
+$2R_0+1$, evaluated at the rank difference, separates the two
+groups. Its normalized coefficients have total absolute value
+$O(\log(2R_0))$ by the geometric series. This covers strict
+inequalities, product intervals and comparisons of sums of
+logarithms. Coprimality separates by
+\[
+ \mathbf1_{(m,n)=1}=\int_0^1
+     \left(\sum_{u\mid m}\mu(u)e(ut)\right)
+     \left(\sum_{v\mid n}e(-vt)\right)\dd t .
+\]
+The separated factors have size $X^{o(1)}$. Smooth functions of
+logarithmic sizes on fixed compact regions may be separated by
+an absolutely convergent Fourier series after smooth extension.
+In applying this separation we first discard dyadic blocks disjoint
+from the support, so that each remaining block has an admissible
+point before the restrictions are expanded. All these observations
+are for the first, arbitrary-coefficient
+case of the lemma. In the smooth case we impose no such cutoffs
+on the freely summed variable and use fixed smooth partitions
+instead.
+
+
+\section{A complementary estimate for the marked primes}\label{sec:marked}
+
+From now on $z=dV=0.0388984848$, $v=dT=0.49503164304$,
+$t_0=dU=0.434497$, and $t(j)=\log j/L$, $L=\log X$.
+Define a nonnegative measure on the logarithmic sizes of primes by
+\[
+     \mathfrak M=\frac L{2Y}\sum_p S_p\,\delta_{t(p)} .
+\]
+We will bound its integral against $v-t$ over $[t_0,v)$.
+This is precisely the cost in Proposition~\ref{prop:greaves-main}.
+
+\subsection{The linear sieve input}
+
+We recall the well-factorable remainder form of the linear sieve,
+Friedlander and Iwaniec \cite[Theorem 12.20]{opera}, also stated
+in \cite[Definition 2.1 and Theorem 2.10]{lichtman}.
+At level $X^h$ a well-factorable sequence $\lambda$ admits for
+each $0\le h_1\le h$ a representation
+\[
+    \lambda=\lambda_1*\lambda_2,\qquad
+    \operatorname{supp}\lambda_i\subset[1,X^{h_i}],
+    \quad h_2=h-h_1,\quad |\lambda_i|\le1 .
+\]
+Here $*$ denotes Dirichlet convolution. Divisor-bounded coefficients
+instead of one-bounded coefficients would also suffice.
+For a finite nonnegative sequence $A_j$ write
+$A_m^*=\sum_{m\mid j} A_j$ and
+$S(A,X^\xi)=\sum_{(j,P(X^\xi))=1} A_j$.
+Use all primes and density $g(m)=1/m$. Suppose $h/\xi\ge2$
+and, for every well-factorable sequence of level $X^h$,
+\begin{equation}\label{wf}
+    \sum_{m\mid P(X^\xi)}\lambda(m)
+          (A_m^*-A_*/m)\ll H X^{-c}
+\end{equation}
+with uniform $c>0$ and reference mass $A_*=O(H)$.
+Then
+\begin{equation}\label{linear}
+ \frac{2A_*}L\mathcal L(h,\xi)+o(H/L)
+ \le S(A,X^\xi)\le
+ \frac{2A_*}L\mathcal U(h,\xi)+o(H/L),
+\end{equation}
+where $\mathcal U(h,\xi)=e^{-\gamma_E}F(h/\xi)/(2\xi)$ and
+$\mathcal L(h,\xi)=e^{-\gamma_E}f(h/\xi)/(2\xi)$,
+with $F,f$ the linear sieve functions. In the range used here
+their formulas are
+\begin{align}
+ \mathcal U(h,\xi)&=
+ \frac1h\left(1+\int_2^{\max(2,h/\xi-1)}
+                       \frac{\log(u-1)}{u}\,\dd u\right),
+   &2\le h/\xi\le 5,\label{uf}\\
+ \mathcal L(h,\xi)&=\frac1h\log(h/\xi-1),
+   &2\le h/\xi\le4.\label{lf}
+\end{align}
+For the lower estimate we take zero whenever $h\le2\xi$, by
+nonnegativity alone.
+
+Here are the hypotheses in this application. Mertens' product
+formula gives the dimension-one product condition with relative
+error $O(1/\log w)$ at lower endpoint $w\ge2$.
+The term with $m=1$ alone is allowed in \eqref{wf}, so replacing
+$A_*$ by $A_1^*$ in the remainders costs a power saving after
+summing with $1/m$. The sieve gives upper and lower main factors
+$F,f$, with error $O(\epsilon)$ inside the factors, and for fixed
+$\epsilon>0$ a bounded number of well-factorable remainder sums.
+Mertens' product is asymptotic to $e^{-\gamma_E}/(\xi L)$.
+First take $X\to\infty$, then $\epsilon\downarrow0$. The formulas
+follow from $sF(s)=2e^{\gamma_E}$ for $0<s\le3$,
+$sf(s)=0$ for $s\le2$, and $(sF(s))'=f(s-1)$,
+$(sf(s))'=F(s-1)$ above the respective cutoffs.
+Integer multiplicities suffice in the cited theorem. For real
+weights approximate them by $\lfloor J A_j\rfloor/J$ with $X$
+fixed and send $J$ to infinity. Only finitely many indices occur
+at fixed $X$, so errors tend uniformly to zero for all the allowed
+bounded coefficients. If distinct sequence entries are desired,
+separate copies by sufficiently large multiples of $P(X^\xi)$.
+
+\subsection{An interval of factor sizes on which the remainder is small}
+
+We use closed panels $[a,b]$ contained in one of the two
+ranges $[t_0,0.462]$ and $[0.462,0.48]$. Call these ranges I
+and II respectively. Define $J_*=+\infty$ on I and
+$J_*=(14\theta-2+a)/9$ on II. Put
+\begin{align}
+ e_0&=10^{-6},&
+ D_*&=\min(7\theta/4-1/4,\,4\theta-1-b/2,J_*)-e_0,\nonumber\\
+ B&=3\theta-2D_*-e_0,&
+ A&=1-4\theta+2D_* .\label{abcap}
+\end{align}
+We shall use only panels for which
+\begin{equation}\label{caps}
+ D_*>b,\quad D_*<4\theta-1-b/2,\quad
+ (1-\theta)/2<B<3\theta-2D_*,\quad
+ 5B>3b,\quad 2a>3B,\quad 2B-b>1/12.
+\end{equation}
+Notice $A+B=1-\theta-e_0$ and $B>A$. We also impose
+\[
+  (D_*-a)/2<z,\qquad
+  (D_*-a)/2<7\theta-1-4D_* \quad\text{on II}.
+\]
+The first of these conditions holds on both ranges.
+
+We will use \eqref{linear} on the complementary factor $j$ of $kj$,
+where $t(k)$ is in a very short but fixed interval $[a',b']$
+inside this panel. The upper sieve level exponent for $j$ is
+$h=D_*-b'$. We record the cases in which
+\begin{equation}\label{sumrk}
+       \sum_k f_k\sum_{m\mid P(X^\xi)}
+                         \lambda(m)R_{km}\ll H X^{-c}.
+\end{equation}
+We include fixed smooth logarithmic cutoffs on $k$ in $f_k$.
+On I, $\lambda$ is any well-factorable sequence of level $X^h$.
+On II, we also allow a separated product of two sequences supported
+on indices at most $X^{h/2}$, of size $X^{o(1)}$, combined by
+Dirichlet convolution. For such separated products we permit
+omission of the condition $m\mid P(X^\xi)$ in \eqref{sumrk}.
+We may sum or integrate the separated estimates with a further
+total weight $X^{o(1)}$.
+The restriction $m\mid P(X^\xi)$ amounts to prime support and
+squarefreeness of the two convolution factors, and their mutual
+coprimality. The latter can be separated by the integral in
+Section~\ref{sec:two}.
+
+First suppose $k=k_1 k_2$, where both $t(k_i)\le B$.
+The weights must separate across the two factors up to $X^{o(1)}$
+as described after Lemma~\ref{lem:recip}. In particular the choice
+of factors can be specified using a bounded number of comparisons
+between sums of logarithms. Take the larger factor as $k_1$,
+of exponent $u\ge t(k)/2$. At full level, choose a portion
+$h_1\in[0,h]$ such that
+\[
+                 A<u+h_1<3\theta-2D_*.
+\]
+This is possible uniformly when $b'-a'$ is sufficiently small.
+Indeed $u\le B$ and
+$u+h\ge D_*-b'/2-(b'-a')/2>A$ with a fixed margin by
+\eqref{caps}. One may subdivide the range of $u$ into fixed
+small intervals before making this choice. Use the representation
+of $\lambda$ for this split, grouping $k_1m_1$ and $k_2m_2$,
+where $m=m_1m_2$. On II with the prescribed equal split,
+choose $h_1$ from $0,h/2,h$, adding that many exponents from the
+two factors to $k_1$. This is possible because $u+h>A$,
+$u<3\theta-2D_*$ and $h/2$ is strictly less than the width
+$7\theta-1-4D_*$ of the permitted interval. Choose the first
+of the three values with $u+h_1>A$ at the nominal exponents.
+For uniform strict margins, the finitely many open intervals of
+admissibility cover the compact range of $u$, so one may subdivide
+again and choose a permitted value with a positive margin on
+each closed piece. If the actual joint product exponent is
+$D'\le D_*+o(1)$, the grouped first exponent drops from $u+h_1$
+by at most $D_*-D'+o(1)$. The lower endpoint of
+\eqref{recip} drops by $2(D_*-D')$, and its upper endpoint
+increases. Thus \eqref{recip} holds on all dyadic blocks with
+a fixed margin. This proves \eqref{sumrk} in this case.
+
+Second suppose $k=k_0 n$ with $n$ unrestricted and smooth in
+the summation, and $t(n)> A$ with a fixed margin.
+Group $k_0m$ against $n$. The smooth case of Lemma~\ref{lem:recip}
+proves \eqref{sumrk}, since $t(n)\le b<1-\theta$.
+Here the factor $n$ is constrained only by a smooth cutoff in
+$t(k)$, besides any smooth dyadic partition. Its derivatives on
+each scaled dyadic interval are uniformly bounded, and it can
+be separated from the other factors by smooth Fourier expansion
+in the logarithm, with summable constants after any fixed number
+of derivatives. A dyadic block intersecting the support has
+exponents within $O(1/L)$ of the permitted ones.
+
+\subsection{A prime weight with explicit excess}\label{sec:excess}
+
+On the small interval $[a',b']$ just used, let
+\[
+                s=b'-B,\qquad Z=a'-2s.
+\]
+For sufficiently fine subdivisions, $Z>0$, $Z<s<B$,
+$2Z>s$, $s+Z\le B$ and $a'-s>A$, by \eqref{caps}.
+All these inequalities except $s+Z\le B$ then have fixed strict
+margins for a given original panel. Set $c=8/3$ on I, $c=4$ on II, and $r_*=(c+2)/(3c)$.
+For a prime $q$ with $Z\le t(q)\le s$ write
+\[
+         r_q=\frac{s-t(q)}{s-Z},\qquad
+         w(q)=\min\big(1,(1-c)/3+cr_q\big).
+\]
+In particular $w(q)$ may be negative. The cap at one ensures
+a nonnegative excess on products of two primes.
+
+Construct a nonnegative arithmetic function $F_*(k)$ on
+$a'\le t(k)\le b'$ as follows.
+\begin{itemize}
+\item It equals one on primes.
+\item On products $k=qr$ of primes with $Z\le t(q)\le s$
+and $q<r$, it equals $1-w(q)$. Denote this semiprime term alone
+by $F_2(k)$. Here $t(r)\ge a'-s>s$.
+\item On products of three distinct primes with the logarithmic
+size of every prime in $[Z,s]$ it is
+\[
+        c\frac{t(k)-a'}{s-Z}+\sum_{q\mid k} c(r_q-r_*)_+.
+\]
+Denote the sum of positive parts alone, restricted to such
+products, by $F_3(k)$.
+\item It is zero otherwise.
+\end{itemize}
+In particular $F_*-F_2-F_3$ majorizes the indicator of primes.
+The first term for three-prime products is uniformly $O(b'-a')$ on each original
+panel, with a constant depending on that panel.
+
+We claim that $f_k=F_*(k)\psi(t(k))$ satisfies \eqref{sumrk}
+for any fixed smooth nonnegative $\psi$ supported in $(a',b')$.
+Start with the simpler function
+\begin{equation}\label{buch}
+ G_*(k)=\mathbf1_{(k,P(X^Z))=1}
+    \left(1-\sum_{\substack{q\mid k\\X^Z\le q\le X^s}}
+                        w(q)\right).
+\end{equation}
+The sum is over primes. Expand the indicator as a Möbius sum on
+divisors with prime factors below $X^Z$. In each term, call the
+divisor $\ell$. Start the marked product at one, or at $q$ in
+the subtracted terms. Adjoin the prime factors of $\ell$ in increasing
+order, stopping the first time the exponent of the marked product
+is at least $s$.
+If it reaches $s$, the exponent is at most $s+Z\le B$ and the
+complementary factor of $k$ has exponent at most $b'-s=B$.
+This is the first case of \eqref{sumrk}. If it never reaches
+$s$, the remaining variable is a free integer of exponent at
+least $a'-s>A$. This is the second case. In the latter case the
+restrictions on the marked product are independent of the free
+integer.
+
+For precision about separation in the first case, write
+$\ell=\ell_1\ell_2$, with $\ell_1$ the initial segment. The largest prime of
+$\ell_1$ is smaller than the smallest prime of $\ell_2$ when both
+are nonempty. The product through $\ell_1$ reaches $X^s$, whereas
+deleting its last prime leaves the product below $X^s$.
+These tests involve only the two groups and one comparison of
+prime factors. The case that $q$ alone reaches the threshold
+uses the empty initial segment. The coefficients within each
+group are divisor-bounded. In particular, no expansion with one
+separate summation variable per small prime is needed.
+The Möbius sign splits across $\ell_1,\ell_2$.
+
+It remains to replace \eqref{buch} by $F_*$. On squarefree $k$
+free of primes below $X^Z$, suppose $k$ has no divisor with
+exponent in $[s,B]$. A prime factor of exponent above $B$ cannot
+have two other prime factors, since $B+2Z>B+s=b'$.
+If there are four or more prime factors, the product of the
+two smallest has exponent at most $b'/2<B$ and at least
+$2Z>s$, a contradiction. Thus either $k$ is prime, or it has
+a small and a large prime factor, or it has three small factors.
+In the third case
+\[
+         1-\sum_{q\mid k}w(q)
+   =c\frac{t(k)-2s-Z}{s-Z}+\sum_{q\mid k}c(r_q-r_*)_+
+   =c\frac{t(k)-a'}{s-Z}+F_3(k).
+\]
+The two functions therefore agree in all these cases.
+They also both vanish if $k$ has a prime factor below $X^Z$.
+
+For the correction on squarefree $k$ having a divisor in $[s,B]$
+in exponent, take such a divisor and its complement. Both exponents
+are at most $B$. Since every prime factor is at least $X^Z$, only
+a bounded number of factors occurs. To see explicitly that the
+correction separates, list the distinct prime factors in increasing
+order, list subsets in a fixed order and use the first qualifying
+subset. All the selection tests and order tests are comparisons
+of the kind already proved separable. Values of $t(k)$ are sums
+of logarithms, and the other coefficients are bounded functions
+of the individual prime variables. The first case of
+\eqref{sumrk} applies.
+
+Finally, nonsquarefree $k$ on which either function is nonzero
+have a prime square divisor with prime at least $X^Z$. The actual
+sum of their contributions, with all divisor multiplicities, is
+\[
+       \ll X^{o(1)}\sum_{X^Z\le p\le X^{b'/2}}(H/p^2+1)
+                    \ll X^{o(1)}(H X^{-Z}+X^{b'/2}),
+\]
+which saves a power. Their main terms are
+$\ll H X^{-Z+o(1)}$ by summing the reciprocal multiples.
+This completes the proof of \eqref{sumrk} for $F_*$.
+
+\subsection{Two ways to recover the excess}
+
+Write $\langle F,V\rangle$ in this subsection for
+\[
+          \sum_{k,j} F(k)\psi(t(k))W((kj-X)/H) V(j),
+\]
+where $\psi$ is as above. We show how to bound the prime sum from
+above using $F_*$ while retaining lower estimates on the two
+nonnegative terms $F_2$ and $F_3$. On a small rectangle in the
+exponents of their factors, put $t=t(k)$.
+For $F_2$ mark the smaller prime, of exponent $u$. For a summand
+of $F_3$ mark its indicated prime, again of exponent $u$.
+Define
+\[
+ p=\begin{cases}
+          u,& F_2,\\
+          (t-u)/2,& F_3 ,
+      \end{cases}
+ \qquad
+ h_-(t,p)=\frac{3\theta-3t+p}{2}-e_0 .
+\]
+Here $p$ is a log coordinate, not a prime variable.
+We allow any divisor-bounded coefficients on the complementary
+factor $j$ up to exponent $h_-$, using the infimum of $h_-$ on
+each rectangle. If this exponent is nonpositive we use no lower
+estimate.
+
+To justify the allowed remainders, in $F_2$ separate the smaller
+prime and in $F_3$ separate the larger of the other two primes.
+Let $p'$ denote the exponent of the separated prime.
+Then $p'\ge p$, $p'\le s$. Group the remaining factors of $k$
+against the separated prime times the sieve modulus $m$.
+The first group has exponent $t-p'\ge a'-s>(1-\theta)/2$
+when the panel is sufficiently fine. At $D'=t+h_-(t,p)$ the upper
+endpoint of \eqref{recip} is $t-p+2e_0$ and so strictly exceeds
+$t-p'$. The lower endpoint is $1-\theta$ minus that upper
+endpoint, and is below $t-p'$. Decreasing the level improves both
+inequalities. Thus Lemma~\ref{lem:recip} proves \eqref{sumrk}
+for each of these restricted terms with arbitrary coefficients
+of size $X^{o(1)}$ up to the indicated reduced level. The
+separation of order and product tests uses the comparisons of
+Section~\ref{sec:two}. This also handles a choice between the
+two other primes in the triple case. Only the exponent bounds in
+\eqref{recip} require a fixed positive margin. The rank comparisons
+impose order exactly, even when prime factors are arbitrarily close.
+
+For example, take the supports of length at most $\eta=10^{-8}$
+with endpoint enlargements at most $\eta$. We obtain
+\[
+    Z\ge 2B-b-2\eta,\qquad
+    2Z-s\ge 5B-3b-5\eta,\qquad a'-s\ge B-\eta .
+\]
+For $p\le s=b'-B$ and $a'\le t\le b'$ the level difference satisfies
+\[
+ h-h_-(t,p)=\tfrac12(3t-2b'-B-p+e_0)
+ \ge (e_0-3\eta)/2=4.85\cdot 10^{-7}.
+\]
+These inequalities also apply on further subdivisions. The possible
+equality $s+Z=B$ is harmless since $B<3\theta-2D_*$ strictly.
+
+\paragraph{Range I.}
+On this range take $h=D_*-b'$, $s_0=13/4$, $\xi=h/s_0<z$.
+Let $J_\xi(j)=\mathbf1_{(j,P(X^\xi))=1}$. By positivity,
+\begin{equation}\label{switch}
+ \sum_p \psi(t(p)) S_p\le
+ \langle F_*,J_\xi\rangle-\langle F_2,J_\xi\rangle
+                         -\langle F_3,J_\xi\rangle ,
+\end{equation}
+where $p$ again runs over primes.
+For each $F$ in the three terms and the subdivisions described above,
+the error for multiples of $m$ in the sequence
+$A_j=\sum_k F(k)\psi(t(k)) W((kj-X)/H)$ is precisely
+$\sum_k F(k)\psi(t(k))R_{km}$, with reference mass
+$Y\sum_k F(k)\psi(t(k))/k$. For $F_*$ use \eqref{linear} with
+upper level $h$. For the other terms use the lower level $h_-$
+on each rectangle, keeping zero if $h_-\le2\xi$.
+At the limiting parameters we have $h_-(t,p)\le D_*-t$
+with a strict margin, since $p\le s_t=t-B$.
+For sufficiently fine partitions this gives $h_-/\xi<4$.
+
+\paragraph{Range II.}
+Write $\rho=h/2$, where $h=D_*-b'$ as before. For $0<w\le\rho$
+let $V_w(j)=\sum_{r\mid j}\lambda_r(w)$ denote the minimizing
+ordinary Selberg divisor polynomial supported on squarefree
+$r\le X^w$, with $\lambda_1(w)=1$. In detail, put
+\[
+ G_w=\sum_{r\le X^w}\frac{\mu^2(r)}{\varphi(r)},\quad
+ \lambda_r(w)=\frac{\mu(r)r}{\varphi(r)G_w}
+       \sum_{l\le X^w/r,\ (l,r)=1}\frac{\mu^2(l)}{\varphi(l)}
+                      \quad(r\le X^w).
+\]
+Extend $\lambda_r(w)$ by zero for $r>X^w$.
+Then $G_w\sim wL$, by the harmonic summation proved in the next
+section. Writing $Q(V,W)$ for the quadratic pairing of the
+two coefficient vectors with matrix $1/[r,r']$, we have
+\begin{equation}\label{nested}
+ Q(V_\rho,V_w)=Q(V_\rho,V_\rho)=1/G_\rho,\qquad
+ Q(V_w,V_w)=1/G_w .
+\end{equation}
+Indeed for a divisor vector $\lambda$ the coordinates
+$y_l=\sum_{l\mid r}\lambda_r/r$ diagonalize the matrix with
+weights $\varphi(l)$. The displayed formula is the inversion
+of $y_l=\mu(l)/(\varphi(l)G_w)$ on the squarefree support.
+This proves \eqref{nested} by summation on the smaller support.
+
+On sifted $j$ the square $V_\rho(j)^2$ is one since $\rho<z$.
+Replace every $J_\xi$ on the right of \eqref{switch} by
+$V_\rho^2$. The new inequality follows directly from nonnegativity
+of $F_*-F_2-F_3$ and of the square. The main term for $F_*$ uses
+$Q(V_\rho,V_\rho)$. We verify that the upper remainder is covered
+by the equal split in range II. After expansion the modulus is
+$m=[r_1,r_2]$. Put $g=(r_1,r_2)$, $r=r_1$ and $l=r_2/g$.
+Then $m=rl$, $r,l\le X^\rho$, $(r,l)=1$, and the coefficient
+at $r,l$ is
+\[
+       \lambda_r(\rho)\sum_{g\mid r}\lambda_{gl}(\rho).
+\]
+This is a sum or integral of separated coefficients with the
+required bounds. Indeed in $\lambda_{gl}$ separate $\mu(gl)$
+and $gl/\varphi(gl)$ using $(g,l)=1$. In its inner sum fix the
+auxiliary variable $j'$ with total absolute weight at most
+$\sum_{j'\le X^\rho}\mu^2(j')/\varphi(j')=G_\rho$ before the
+division by $G_\rho$. Separate the restrictions
+$(j',g)=(j',l)=1$ and $gj'l\le X^\rho$ by one-variable
+indicators and the rank comparison in Section~\ref{sec:two}.
+The sum over $g\mid r$ now stays inside the first coefficient
+and costs only a divisor bound. Impose $(r,l)=1$ by the same
+coprimality integral as before. This proves the asserted separation
+also when the two sieve divisors have common prime factors.
+
+For each nonnegative part of $F_2,F_3$ let $h'$ be the permitted
+lower exponent on its rectangle. If $h'\le\rho$, use zero.
+Otherwise set $w=\min(\rho,h'-\rho)$ and use the pointwise bound
+\begin{equation}\label{second-square}
+      V_\rho^2\ge 2(w/\rho)V_\rho V_w-(w/\rho)^2 V_w^2.
+\end{equation}
+The moduli on the right have exponent at most $\rho+w\le h'$.
+All coefficients after expansion are divisor-bounded up to
+$X^{o(1)}$, so the lower remainders are covered by the previous
+argument with $p'$. By \eqref{nested}, the main term of
+\eqref{second-square} in density units is
+$w/(\rho^2 L)+o(1/L)$. This is the reason for retaining the
+same square in the two excess terms. Bounding its two contributions
+separately by absolute values would lose the positive lower bound.
+
+\subsection{The integral on one panel}
+
+For fixed $t$ in the original panel put
+\[
+ s_t=t-B,\quad Z_t=2B-t,\quad W_t=s_t-Z_t=2t-3B,
+ \quad h_t=D_*-t,\quad q_t(x)=s_t-W_t x .
+\]
+The upper and lower prices in units of $2/L$ are
+\[
+ U_t=\begin{cases}
+     \mathcal U(h_t,h_t/s_0),&\mathrm{I},\\
+     1/h_t,&\mathrm{II},
+ \end{cases}\quad
+ L_t(p)=\begin{cases}
+    \mathcal L(h_-(t,p),h_t/s_0),&\mathrm{I},\\
+    (2h_-(t,p)/h_t-1)_+/h_t,&\mathrm{II}.
+ \end{cases}
+\]
+These formulas apply for $p\le s_t$, so $h_-(t,p)\le h_t$.
+The prices are nonnegative and the lower price is nondecreasing
+in $p$ in the range used. For I this follows from
+$x/(x-1)>\log(x-1)$ on $2\le x\le13/4$.
+
+Define
+\begin{align*}
+ P_t&=U_t/t,\\
+ Q_t&=W_t\int_0^{r_*}
+  \frac{c(r_*-x)\big(U_t-L_t(q_t(x))\big)}
+       {q_t(x)(B+W_t x)}\,\dd x,\\
+ R_t&=\frac{W_t^2}2\int_{r_*}^1
+  \frac{c(x-r_*)(1-x)\big(U_t-L_t(s_t-W_t(1-x)/2)\big)}
+       {q_t(x)s_t(s_t-W_t(1-x))}\,\dd x .
+\end{align*}
+We claim
+\begin{equation}\label{price}
+ \limsup_{X\to\infty}\int_{[a,b]}(v-t)\,\dd\mathfrak M(t)
+             \le\int_a^b(v-t)(P_t+Q_t+R_t)\,\dd t .
+\end{equation}
+Here are the density and limiting details. On fixed compact
+intervals inside $(0,\infty)$ the measures
+$\sum_p p^{-1}\delta_{t(p)}$ tend weakly to $\dd u/u$ by Mertens.
+The convergence holds for products by rectangular approximation,
+with repeated primes negligible on these ranges. Thus
+$\sum_k F_*(k)\psi(t(k))/k=O(1)$ as required in the upper
+and lower comparisons. The prime contribution gives $P_t$.
+In the semiprime term the smaller prime is unique.
+Its limiting weight is $c(r_*-x)_+$ under
+$u=q_t(x)$, and $t-u=B+W_t x$, giving $Q_t$.
+
+For the three-prime part the term $c(t-a')/(s-Z)$ has total
+mass tending to zero as the subdivision is refined. Indeed the
+logarithms in the triple integral are bounded below by $Z$,
+their sum is in an interval of length $b'-a'$, and this term
+is itself $O(b'-a')$. For the other terms list the three
+distinct primes in all orders and divide by six. Summing over
+the three possible marks leaves the factor $1/2$. With
+$t$ fixed, use $q_t(x)$ for the indicated logarithm and
+$s_t-W_t y$, $s_t-W_t(1-x-y)$ for the other two.
+The admissible triangle is $x,y\ge0$, $x+y\le1$ and the
+Jacobian for the first two coordinates at fixed total is $W_t^2$.
+The mark costs $c(x-r_*)_+$. The product of the other two
+coordinates is at least $s_t(s_t-W_t(1-x))$ by concavity in
+$y$. Their larger coordinate is at least their average.
+Integrating the upper bound over $0\le y\le1-x$ gives $R_t$.
+
+To justify these limiting integrals use a smooth partition of
+unity in $t$ with supports in intervals of length at most
+$\delta$, bounded overlap and sum at most one off the panel.
+Use a small enlargement of the original panel at its two ends.
+All strict margins persist for sufficiently small enlargements.
+At fixed subdivision first take $X\to\infty$ with fixed
+parameters in the two sieves. Then refine the lower rectangles
+and let $\delta$ decrease to zero. The limiting prices are
+continuous even at the switch to zero, and all denominators
+here are uniformly separated from zero for each original panel.
+In the integrals from the shorter intervals the parameters differ
+from the limiting ones by $O(\delta)$, and the boundary
+hyperplanes have measure zero. Equivalently one can integrate
+at each $t$ and apply bounded convergence to the other
+coordinates, since the partitions sum to one and all the
+bounding functions are uniformly bounded. The additional
+nonnegative factor $v-t$ is included by continuous approximation.
+This proves \eqref{price} with no uniformity assumption on
+the errors for a growing family of rectangles.
+
+
+\section{The upper range by a two-variable Selberg square}\label{sec:shaped}
+
+For $0.48\le a<b\le v$ put
+\[
+ C=(4\theta-1-b)/2-e_0,\quad A=C/2,\quad
+ G=A^2-\int_z^A(2A-2s)\log(s/z)\,\dd s.
+\]
+Here $z<A<2z$, $C<a$, $b<1-\theta$.
+We claim
+\begin{equation}\label{shaped}
+ \limsup_{X\to\infty}\int_{[a,b]}(v-t)\,\dd\mathfrak M(t)
+             \le \int_a^b\frac{v-t}{2G}\,\dd t .
+\end{equation}
+This uses a divisor support adapted to the two different factors.
+
+Replace the marked prime $p$ by an integer $k$ with logarithmic
+weight $\psi(t(k))$, a fixed smooth nonnegative majorant of
+$(v-t)\mathbf1_{[a,b]}(t)$ supported on an arbitrarily small
+enlargement of $[a,b]$. For the two factors $k,j$ use the square
+\[
+ \left(\sum_{r\mid k,\ s\mid j}\lambda_{r,s}\right)^2.
+\]
+The support $\mathcal D$ consists of pairs of squarefree integers
+$r,s$ with $rs^2\le X^C$ and all prime factors of $s$ below
+$X^z$. Require $\lambda_{1,1}=1$. No coprimality between $r$
+and $s$ is required. For a counted pair with $k$ prime and
+$(j,P(X^z))=1$, the square equals one, since $X^C<k$.
+The resulting sum of $\psi(t(k))W((kj-X)/H)$ times this
+square is therefore an upper bound for the unnormalized weighted
+prime sum.
+
+For the main term, put
+\[
+       G_X=\sum_{(r,s)\in\mathcal D}
+                            \frac{1}{\varphi(r)\varphi(s)} .
+\]
+The minimum over $\lambda$ of
+\[
+       \sum_{r,s,r',s'}\frac{\lambda_{r,s}\lambda_{r',s'}}
+                                 {[r,r'][s,s']}
+\]
+is $1/G_X$. Indeed with
+$y_{u,w}=\sum_{u\mid r,w\mid s}\lambda_{r,s}/(rs)$ this form
+is $\sum\varphi(u)\varphi(w)y_{u,w}^2$ and the constraint is
+$\sum\mu(u)\mu(w)y_{u,w}=1$. The support is closed under
+coordinatewise division so inversion is exact. Cauchy gives equality
+for $y_{u,w}=\mu(u)\mu(w)/(G_X\varphi(u)\varphi(w))$.
+Inversion also gives
+$|\lambda_{r,s}|\le rs/(\varphi(r)\varphi(s))=X^{o(1)}$
+by writing the extending multiples as $ru,sw$ and enlarging their
+remaining sum to $G_X$.
+
+We have $G_X=(G+o(1))L^2$. Without the restriction on the
+prime factors of $s$ the limiting normalized measure of
+$(t(r),t(s))$ is ordinary area on $u+2w\le C$, $u,w\ge0$,
+of area $C^2/4=A^2$. To see this, the Dirichlet series of
+$\mu^2(n)/\varphi(n)$ at $s'$ has Euler factors
+$1+p^{-s'}/(p-1)$. Removing $\zeta(1+s')$ leaves a series
+absolutely convergent at zero and of value one there.
+Thus harmonic summation and dominated convergence give the
+length measure in one variable. Products of intervals and step
+approximation give the area assertion, uniformly for translates
+of the triangle in a fixed compact region. Since $A<2z$, the
+excluded $s$ has just one prime divisor of size at least $X^z$.
+Removing this prime translates the second coordinate by $w=t(p)$,
+with coefficient $1/(p-1)$. The remaining part cannot contain $p$
+since it is smaller than $X^z$. Mertens and the same area
+calculation give excluded area
+$\int_z^A(C-2w)^2\,\dd w/(4w)$, equal by integration by
+parts to the subtracted integral in $G$.
+
+It remains to value the sum with the chosen square. In its
+expansion let $l=[r,r']$ and $m=[s,s']$. The summed coefficients
+at these two moduli are divisor-bounded up to $X^{o(1)}$.
+Write $k=li$. The sum over $j$ divisible by $m$ equals
+\[
+                 Y/(lmi)+R_{lmi}.
+\]
+Summing the main term with weight $\psi(t(li))$ over $i$ gives
+\[
+       \frac{Y}{lm}\left(L\int\psi(t)\,\dd t+O(l X^{-a'})\right)
+\]
+by integral comparison, where $a'<a$ is a lower support endpoint.
+As $l\le X^{2C}$ and $2C<a'$ here, the total error saves a power
+using the harmonic sums in $l,m$. The total main term is
+$YL(\int\psi)/G_X$.
+
+To bound the remainder, write $\alpha=t(l)$, $\beta=t(m)$,
+$t=t(li)$. We have
+\[
+     \alpha+2\beta\le2C<4\theta-1-t
+\]
+with a fixed margin by choosing the support enlargement less
+than $e_0$. The variable $i$ is smooth with exponent
+$u=t-\alpha$, and $D=t+\beta$ is the joint exponent.
+Thus $u>1-4\theta+2D$ and $u<1-\theta$.
+Also $D\le b+e_0+C<0.63$. Apply the smooth version of
+Lemma~\ref{lem:recip} on dyadic blocks of $l,m,i$, grouping
+$lm$ into one variable. The factor $\psi(t(li))$ separates by
+Fourier inversion in $t(li)$ and the fixed smooth partition in
+$i$ permits the stated stationary-phase estimates. Its amplitude
+derivatives cost only polynomial powers of the Fourier parameter
+which are absorbed by the rapid decay of the transform of $\psi$.
+The total remainder is $O(HX^{-c})$ for some $c>0$.
+Multiply by $L/(2Y)$ and take majorants with integrals tending
+to $\int_a^b(v-t)\,\dd t$. This proves \eqref{shaped}.
+
+
+\section{The quantitative comparison}\label{sec:pricing}
+
+Here are the details of the rational arithmetic in
+\texttt{arithmetic.py}. Divide each of $[t_0,0.462]$,
+$[0.462,0.48]$, $[0.48,v]$ into 750 equal closed panels using
+its own interval length. Overlaps at endpoints cause no undercount
+because the original prime costs are nonnegative. All strict
+parameter checks in Sections~\ref{sec:marked} and \ref{sec:shaped}
+hold on these panels.
+
+On I the integral in \eqref{uf} has upper endpoint $9/4$.
+For $w=u-2$ use the rational majorant
+\[
+    e_* =\int_0^{1/4}
+        (w-w^2/2+w^3/3)(1-w/2+w^2/4)\,\frac{\dd w}2
+              <1/64 .
+\]
+Both factors majorize the corresponding nonnegative functions
+by the alternating series estimate. Write $h_0=D_*-b$,
+$h_1=D_*-a$. On the panel, use
+$U_t\le P=(1+e_*)/h_0$ on I, $U_t\le P=1/h_0$ on II.
+For any lower bound $p_0$ on the supplied coordinate $p$ let
+\[
+          h'=(3\theta-3b+p_0)/2-e_0.
+\]
+A lower bound on $L_t(p)$ is
+\begin{equation}\label{Lprice}
+ \mathcal B(p_0)=
+ \begin{cases}
+   0,&\mathrm{I},\quad s_0h'\le2h_1,\\
+   \displaystyle\frac2{h'}\sum_{j=0}^3
+      \frac{(1-2h_1/(s_0 h'))^{2j+1}}{2j+1},
+                   &\mathrm{I},\quad s_0h'>2h_1,\\
+   (2h'/h_1-1)_+/h_1,&\mathrm{II}.
+ \end{cases}
+\end{equation}
+For I use monotonicity of \eqref{lf} on the indicated range
+and the first four positive terms for $\log(s_0 h'/h_1-1)$.
+For II the function $(2w/h-1)_+/h$ increases with $w$
+and decreases with $h$ on the positive branch $h/2<w\le h$.
+
+Write $w_0=2a-3B$, $w_1=2b-3B$.
+For $Q_t$, split $[0,r_*]$ into 128 equal intervals $[l,r]$.
+Use
+\[
+   p_0=a-B-w_1 r,\qquad p_1=B+w_0l .
+\]
+The bounds $q_t(x)\ge p_0$, $B+W_tx\ge p_1$ hold on the cell.
+Thus its charge is at most
+\[
+  \frac{w_1(P-\mathcal B(p_0))}{p_0p_1}
+                    c(r-l)\left(r_*-\frac{r+l}{2}\right).
+\]
+For $R_t$, divide $[r_*,1]$ into 128 equal intervals.
+Use $p_0=a-B-w_1r$ as before, and
+\[
+ p_2=a-B-w_1(1-l)/2,\quad p_3=a-B-w_1(1-l),\qquad
+ J(x)=\frac{1-r_*}{2}x^2-\frac{x^3}3 .
+\]
+The charge on this cell is at most
+\[
+  \frac{w_1^2(P-\mathcal B(p_2))}{2p_0(a-B)p_3}
+          c\big(J(r-r_*)-J(l-r_*)\big).
+\]
+In both estimates the linear or quadratic numerator in $x$
+has been integrated exactly. All denominators are positive
+and the subtracted amounts are bounded by $P$. Use $P/a$
+for the prime charge. Multiply each of the three charges by
+$(b-a)(v-(a+b)/2)$, the integral of $v-t$.
+
+For \eqref{shaped} compute
+\[
+     G=A^2-\big(A^2\log(A/z)-3A^2/2+2Az-z^2/2\big).
+\]
+For $x\ge1$ set $r=(x-1)/(x+1)$. Truncation at
+$j=0,\ldots,m-1$ of $2\sum r^{2j+1}/(2j+1)$ underestimates
+$\log x$ by at most $2r^{2m+1}/((2m+1)(1-r^2))$.
+Use $m=10$ for $G$ and $m=50$ for the lower bound on
+$\mathcal G$.
+
+Each inner integral just bounded is rounded up cell by cell
+in units of $10^{-14}$. Each panel contribution for each term
+is rounded up separately after multiplication by the exact panel
+mass. The resulting bounds, in units of $10^{-14}$, are
+\[
+\begin{array}{lr}
+\hline
+\mathcal G\text{ rounded down}& 9\,582\,389\,789\,272\\
+\text{Prime, I}& 4\,699\,549\,972\,419\\
+\text{Pair, I}&266\,720\,321\,412\\
+\text{Triple, I}&5\,350\,261\,844\\
+\text{Prime, II}&2\,954\,512\,183\,091\\
+\text{Pair, II}&161\,373\,839\,314\\
+\text{Triple, II}&5\,941\,547\,517\\
+\text{Two-variable bound on }[0.48,v]&1\,452\,275\,112\,986\\
+\hline
+\text{Lower bound for the difference}&36\,666\,550\,689\\
+\hline
+\end{array}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take any fixed smooth $W$ supported in $(0,1)$ with
+$0\le W\le1$ and positive integral. The last table proves that
+the lower main coefficient of Proposition~\ref{prop:greaves-main}
+exceeds the limiting upper bound on its subtracted term by
+more than $0.00036$. The remaining $o(1)$ tends to zero for
+these fixed choices, so for all sufficiently large real $X$
+the count is at least
+\[
+            \frac{2Y\cdot0.0003}{(T-E)d\log X}\gg H/\log X.
+\]
+The support of $W$ excludes both endpoints. The argument for
+nonsquarefree integers in Proposition~\ref{prop:greaves-main}
+uses the count with multiplicities. This proves the assertion.
+\end{proof}
+
+\paragraph{Reproduction.}
+The finite calculations are the integral estimate of
+Lemma~\ref{lem:gr-integral} and this last comparison.
+Use the included C++17 source \texttt{cert.cpp} with directed
+rounding, and run \texttt{python3 -E -B arithmetic.py} with
+assertions enabled. No tables of primes or zeta zeros enter
+these computations. The two calculations certify the constants
+of an asymptotic argument. They do not compute an initial value
+of $X$ for Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\bibitem{il} H. Iwaniec and M. Laborde,
+\href{https://www.numdam.org/articles/10.5802/aif.848/}{$P_2$ in short intervals},
+Ann. Inst. Fourier (Grenoble) 31 (1981), no. 4, 37--56.
+\bibitem{wu} J. Wu,
+\href{https://doi.org/10.1007/s11425-010-4039-y}{Almost primes in short intervals},
+Sci. China Math. 53 (2010), 2511--2524.
+\bibitem{hzli} H.-Z. Li,
+\href{https://www.sciengine.com/doi/pdf/24f4c4ca33c64e14bb528deed60a9962}{Almost primes in short intervals},
+Sci. China Ser. A 37 (1994), 1428--1441.
+\bibitem{opera} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. 57 (2010),
+Theorem 12.20.
+\bibitem{lichtman} J. D. Lichtman,
+\href{https://doi.org/10.2140/ant.2025.19.1}{A modification of the
+linear sieve, and the count of twin primes},
+Algebra Number Theory 19 (2025), no. 1.
+See also \href{https://arxiv.org/pdf/2109.02851}{the preprint},
+Definition 2.1 and Theorem 2.10.
+\bibitem{ls} N. Z. Li and Z. Shen, Our Proof Project,
+\href{https://github.com/Our-Proof/The-global-1-plus-2-Goldbach-conjecture/blob/main/Global_1_2.pdf}
+{The global $1+2$ Goldbach conjecture}, 2026, Sections 2.1--2.2.
+\bibitem{yu} Y. Yu,
+\href{https://github.com/yy5652-hash/chen-1plus2-grh/blob/main/all-even/main.tex}
+{Chen's theorem for every even $N\ge4$ via a deterministic recursion
+on integer moduli}, 2026. The last two items motivated
+the switch and its cutoff rule. Their Goldbach results are not
+inputs to any theorem here.
+\bibitem{rb-rs}
+O. Robert and P. Sargos,
+\href{https://perso.univ-st-etienne.fr/rool6510/robert-2006-crelle.pdf#page=12}{Three-dimensional exponential sums with monomials},
+J. Reine Angew. Math. \textbf{591} (2006), 1--20,
+Theorem 2 and Lemma 8.
+
+\bibitem{gr-hr1}
+H. Halberstam and H.-E. Richert,
+\href{https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.zamlynska-c0a95af3-191d-4e35-b438-8381f2040c42/c/bcp_17_1_08.pdf}{A weighted sieve of Greaves' type I},
+Banach Center Publ. \textbf{17} (1985), 155--182.
+
+\bibitem{gr-hr2}
+H. Halberstam and H.-E. Richert,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/104905}{A weighted sieve of Greaves' type II},
+Banach Center Publ. \textbf{17} (1985), 183--215.
+
+\end{thebibliography}
+\end{document}
